@@ -12,13 +12,21 @@ och innehåller ingen CLV-logik.
 
 OBS: inofficiellt flöde, formatet kan ändras utan förvarning.
 
-betOffer-schemat (bekräftat mot propsbot/nba.py:95-148, samma fält för
-alla Kambi-bolag): varje betOffer har en `criterion.englishLabel` (vilken
-marknad) och en lista `outcomes` med `participant` (spelarnamn),
-`participantId`, `line`/`odds` i tusendelar och `type` ("OT_OVER"/"OT_UNDER").
-`market_map` är en funktion `criterion_label -> marknadssträng | None` som
-callern ger in - formengine/stats/-modulerna äger vilka marknader som finns
-per sport, inte adaptern.
+betOffer-schemat (bekräftat mot propsbot/nba.py:95-148 OCH den sport-
+oberoende `propsbot/sources/kambi_public.py:95-139`, samma fält för alla
+Kambi-bolag och sporter): varje betOffer har en `criterion.englishLabel`
+(vilken marknad) och en lista `outcomes` med `participant` (spelarnamn),
+`participantId`, `odds` i tusendelar och antingen:
+- ett eget `line` i tusendelar + `type` ("OT_OVER"/"OT_UNDER") - NBA-stilen
+  (explicit över/under-par), eller
+- inget `line` alls och en enda utfallsrad per spelare ("yes"-liknande,
+  t.ex. målskytt-marknader) där linjen i stället ligger inbäddad i
+  criterion-labeln ("To have 2+ shots" -> linje 1,5).
+
+`market_map` är en funktion `criterion_label -> (marknad, fast_linje) | None`
+som callern ger in - formengine/stats/-modulerna äger vilka marknader som
+finns per sport, inte adaptern. `fast_linje` är `None` när outcome:s egen
+`line` ska användas (NBA-stilen).
 """
 from __future__ import annotations
 
@@ -28,7 +36,7 @@ from datetime import datetime
 
 from ..schema import Book, Game, Odds, PropLine, Sport, Team
 
-MarketMap = Callable[[str], str | None]
+MarketMap = Callable[[str], tuple[str, float | None] | None]
 
 Fetcher = Callable[[str, dict | None], dict | None]
 
@@ -108,9 +116,17 @@ class KambiAdapter:
             ))
         return games
 
-    def player_props(self, book: Book, game: Game, market_map: MarketMap) -> list[PropLine]:
-        """Spelarprops (over/under) för en match. `market_map` avgör vilka
-        criterion-labels som är relevanta och vad de heter i formengine."""
+    def player_props(self, book: Book, game: Game, market_map: MarketMap, *,
+                      integer_line_policy: str = "shift") -> list[PropLine]:
+        """Spelarprops för en match. `market_map` avgör vilka criterion-labels
+        som är relevanta och vad de heter i formengine (se MarketMap ovan).
+
+        `integer_line_policy` avgör vad en heltalslinje på outcome-nivå betyder:
+        - "shift" (standard, fotbollens "minst N"-trösklar): N -> över N-0,5.
+        - "skip" (NBA-regeln, se propsbot/nba.py:139-144): en heltalslinje kan
+          sluta i push, vilket tidigare felaktigt räknades som vinst för över
+          och överskattade sannolikheten - sådana linjer hoppas i stället över.
+        """
         offering = OFFERING_BY_BOOK[book]
         raw = self._get(offering, f"betoffer/event/{game.id}.json",
                          {"includeParticipants": "true"})
@@ -120,23 +136,24 @@ class KambiAdapter:
         now = time.time()
         for bet_offer in raw.get("betOffers", []):
             label = (bet_offer.get("criterion", {}) or {}).get("englishLabel", "") or ""
-            market = market_map(label.strip())
-            if not market:
+            mapped = market_map(label.strip())
+            if not mapped:
                 continue
+            market, fixed_line = mapped
             for outcome in bet_offer.get("outcomes", []):
-                if outcome.get("status", "OPEN") != "OPEN":
+                if outcome.get("status", "OPEN") != "OPEN" or outcome.get("odds") is None:
                     continue
-                if outcome.get("odds") is None or outcome.get("line") is None:
+                price = outcome["odds"] / 1000.0
+                if price <= 1.0:
                     continue
                 player_id = outcome.get("participantId")
                 player = outcome.get("participant")
                 if not player or not player_id:
                     continue
-                side = self._outcome_side(outcome)
-                if side is None:
+                line = self._outcome_line(outcome, fixed_line, integer_line_policy)
+                if line is None:
                     continue
-                line = outcome["line"] / 1000.0
-                price = outcome["odds"] / 1000.0
+                side = self._outcome_side(outcome)
                 key = (str(player_id), market, line, side)
                 props.setdefault(key, []).append(Odds(book=book, price=price, fetched_ts=now))
 
@@ -154,11 +171,23 @@ class KambiAdapter:
         return out
 
     @staticmethod
-    def _outcome_side(outcome: dict) -> str | None:
+    def _outcome_side(outcome: dict) -> str:
         kind = (outcome.get("type") or "").upper()
-        label = (outcome.get("englishLabel") or outcome.get("label") or "").lower()
-        if kind == "OT_OVER" or label == "over":
-            return "over"
-        if kind == "OT_UNDER" or label == "under":
+        label = (outcome.get("englishLabel") or outcome.get("label") or "").strip().lower()
+        if kind == "OT_UNDER" or label in ("under", "no"):
             return "under"
-        return None
+        return "over"  # OT_OVER, "over", "yes", eller spelaren själv (t.ex. målskytt-marknader)
+
+    @staticmethod
+    def _outcome_line(outcome: dict, fixed_line: float | None, integer_line_policy: str) -> float | None:
+        raw_line = outcome.get("line")
+        if raw_line is not None:
+            line = raw_line / 1000.0
+            if abs(line - round(line)) < 1e-9:
+                if integer_line_policy == "skip":
+                    return None
+                line -= 0.5
+            return line
+        if fixed_line is not None:
+            return fixed_line
+        return 0.5  # t.ex. en ren målskytt-marknad utan uttalad linje
