@@ -18,7 +18,7 @@ def test_market_for_label_maps_core_markets_and_excludes_periods() -> None:
 
 def test_parse_nhl_boxscore_builds_logs_for_players_with_toi() -> None:
     labels = ["TOI", "G", "A", "PTS", "SOG"]
-    athlete = {"athlete": {"id": "p1"}, "didNotPlay": False,
+    athlete = {"athlete": {"id": "p1", "displayName": "p1"}, "didNotPlay": False,
                "stats": ["18:30", "1", "2", "3", "4"]}
     raw = {"boxscore": {"players": [
         {"team": {"id": "H"}, "statistics": [{"labels": labels, "athletes": [athlete]}]},
@@ -34,8 +34,10 @@ def test_parse_nhl_boxscore_builds_logs_for_players_with_toi() -> None:
 
 def test_parse_nhl_boxscore_skips_zero_toi_and_dnp() -> None:
     labels = ["TOI", "G", "A", "PTS", "SOG"]
-    dnp = {"athlete": {"id": "p1"}, "didNotPlay": True, "stats": ["0:00", "0", "0", "0", "0"]}
-    zero = {"athlete": {"id": "p2"}, "didNotPlay": False, "stats": ["0:00", "0", "0", "0", "0"]}
+    dnp = {"athlete": {"id": "p1", "displayName": "p1"}, "didNotPlay": True,
+           "stats": ["0:00", "0", "0", "0", "0"]}
+    zero = {"athlete": {"id": "p2", "displayName": "p2"}, "didNotPlay": False,
+            "stats": ["0:00", "0", "0", "0", "0"]}
     raw = {"boxscore": {"players": [
         {"team": {"id": "H"}, "statistics": [{"labels": labels, "athletes": [dnp, zero]}]},
     ]}}

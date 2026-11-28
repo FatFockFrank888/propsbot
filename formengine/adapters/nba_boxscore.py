@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from ..schema import Game, GameLog, Sport, Team
 from .espn import EspnAdapter
+from .names import name_key
 
 BASE_STAT_LABELS = {
     "points": "PTS", "rebounds": "REB", "assists": "AST",
@@ -70,9 +71,12 @@ def parse_nba_boxscore(raw: dict, game: Game) -> list[GameLog]:
                 minutes = _minutes_value(by_label.get("MIN"))
                 if not minutes:
                     continue
-                player_id = str((athlete_row.get("athlete") or {}).get("id") or "")
-                if not player_id:
+                # name_key, inte ESPN:s athlete-id - samma nyckel som Kambis
+                # spelarprops (adapters/names.py), annars matchar de aldrig ihop.
+                display_name = (athlete_row.get("athlete") or {}).get("displayName") or ""
+                if not display_name:
                     continue
+                player_id = name_key(display_name)
 
                 base_values = {stat: _stat_value(by_label.get(label))
                                 for stat, label in BASE_STAT_LABELS.items()}

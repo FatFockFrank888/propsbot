@@ -13,6 +13,7 @@ import re
 
 from ..schema import Game, GameLog, Sport, Team
 from .espn import EspnAdapter
+from .names import name_key
 
 STAT_NAMES = {
     "goal": ("totalGoals", "goals"),
@@ -82,9 +83,12 @@ def parse_football_roster(raw: dict, game: Game) -> list[GameLog]:
             subbed_in = bool(entry.get("subbedIn"))
             if not (started or subbed_in):
                 continue
-            player_id = str((entry.get("athlete") or {}).get("id") or "")
-            if not player_id:
+            # name_key, inte ESPN:s athlete-id - samma nyckel som Kambis spelarprops
+            # (adapters/names.py), annars matchar de aldrig ihop.
+            display_name = (entry.get("athlete") or {}).get("displayName") or ""
+            if not display_name:
                 continue
+            player_id = name_key(display_name)
             minutes = minutes_from_espn(entry)
             if not minutes:
                 continue

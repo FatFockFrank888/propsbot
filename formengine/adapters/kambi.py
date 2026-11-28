@@ -35,6 +35,7 @@ from collections.abc import Callable
 from datetime import datetime
 
 from ..schema import Book, Game, Odds, PropLine, Sport, Team
+from .names import name_key
 
 MarketMap = Callable[[str], tuple[str, float | None] | None]
 
@@ -146,15 +147,19 @@ class KambiAdapter:
                 price = outcome["odds"] / 1000.0
                 if price <= 1.0:
                     continue
-                player_id = outcome.get("participantId")
                 player = outcome.get("participant")
-                if not player or not player_id:
+                # Kambis participantId är ett internt odds-id som aldrig sammanfaller
+                # med ESPN:s athlete-id - spelaridentiteten är namnet, inte id:t
+                # (se adapters/names.py). participantId krävs ändå som ett enkelt
+                # kvalitetsfilter: saknas det är outcome:et en lagmarknad, inte en spelare.
+                if not player or not outcome.get("participantId"):
                     continue
+                player_id = name_key(player)
                 line = self._outcome_line(outcome, fixed_line, integer_line_policy)
                 if line is None:
                     continue
                 side = self._outcome_side(outcome)
-                key = (str(player_id), market, line, side)
+                key = (player_id, market, line, side)
                 props.setdefault(key, []).append(Odds(book=book, price=price, fetched_ts=now))
 
         out = []
