@@ -103,6 +103,41 @@ class EspnAdapter:
                     seen[game.id] = game
         return list(seen.values())
 
+    def summary(self, sport: Sport, event_id: str, league: str | None = None) -> dict | None:
+        """Rått svar från ESPN:s `summary` - matchdata inkl. boxscore (`boxscore.players`)."""
+        path = self._league_path(sport, league)
+        return self._fetch(f"{SITE_BASE}/{path}/summary", {"event": event_id})
+
+    def completed_team_games(self, sport: Sport, team_id: str, before: float,
+                              league: str | None = None,
+                              max_games: int | None = None) -> list[tuple[float, str, str | None, bool | None]]:
+        """Lagets avslutade matcher före `before`: (start_ts, event_id, opponent_id, is_home),
+        nyast först. Källa: `teams/{id}/schedule` (samma som propsbot/nba_model.py:214)."""
+        path = self._league_path(sport, league)
+        raw = self._fetch(f"{SITE_BASE}/{path}/teams/{team_id}/schedule", None)
+        if not raw:
+            return []
+        rows: list[tuple[float, str, str | None, bool | None]] = []
+        for event in raw.get("events", []) or []:
+            competition = (event.get("competitions") or [{}])[0]
+            status = (competition.get("status") or event.get("status") or {}).get("type", {})
+            try:
+                start = _to_ts(event["date"])
+            except (KeyError, ValueError, TypeError):
+                continue
+            if not status.get("completed") or start >= before:
+                continue
+            opponent_id, is_home = None, None
+            for competitor in competition.get("competitors", []) or []:
+                cid = str(competitor.get("id") or (competitor.get("team") or {}).get("id") or "")
+                if cid == str(team_id):
+                    is_home = competitor.get("homeAway") == "home"
+                elif cid:
+                    opponent_id = cid
+            rows.append((start, str(event.get("id")), opponent_id, is_home))
+        rows.sort(key=lambda row: row[0], reverse=True)
+        return rows[:max_games] if max_games else rows
+
     def injuries(self, sport: Sport, league: str | None = None) -> dict[str, tuple[InjuryStatus, str]]:
         """name_key -> (InjuryStatus, fritextkommentar). Tom dict vid saknad/trasig data."""
         path = self._league_path(sport, league)
