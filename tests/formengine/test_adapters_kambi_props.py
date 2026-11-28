@@ -131,3 +131,41 @@ def test_football_player_props_zero_or_negative_price_is_ignored() -> None:
     fixture = {"betOffers": [_offer("To score", [_outcome("A", "p1", "", None, 1000)])]}  # odds == 1.0
     adapter = KambiAdapter(fetch=lambda u, p: fixture)
     assert adapter.player_props(Book.PAF, FOOTBALL_GAME, football_market_for_label) == []
+
+
+def test_nba_player_props_rejects_team_handicap_outcomes_without_over_under_label() -> None:
+    """Bugg hittad i riktig shadow-körning 28/11: en matchs laghandicap-marknad
+    (två lag som utfall, ingen over/under-etikett) föll igenom som "over" och
+    laget blev tolkat som spelare ("Richmond Spiders" m.fl.). Den typen av
+    outcome saknar en fixed_line (NBA-markets ger alltid fixed_line=None), så
+    den ska nu avvisas helt istället för att anta "over"."""
+    fixture = {"betOffers": [_offer("Points", [
+        _outcome("Richmond Spiders", "team1", "OT_ONE", -14500, 1900),
+        _outcome("Virginia Military Institute Keydets", "team2", "OT_TWO", 14500, 1900),
+    ])]}
+    adapter = KambiAdapter(fetch=lambda u, p: fixture)
+    assert adapter.player_props(Book.PAF, NBA_GAME, nba_market_for_label, integer_line_policy="skip") == []
+
+
+def test_games_uses_nba_specific_path_not_generic_basketball() -> None:
+    """Bugg hittad i riktig shadow-körning 28/11: "basketball/all" gav även
+    NCAA-collegematcher. Måste vara "basketball/nba" (propsbot/nba.py:76)."""
+    seen = {}
+
+    def fetch(url, params):
+        seen["url"] = url
+        return {"events": []}
+
+    KambiAdapter(fetch=fetch).games(Book.PAF, Sport.NBA, hours_ahead=24)
+    assert "/listView/basketball/nba/all/all/matches.json" in seen["url"]
+
+
+def test_games_football_path_matches_confirmed_production_url() -> None:
+    seen = {}
+
+    def fetch(url, params):
+        seen["url"] = url
+        return {"events": []}
+
+    KambiAdapter(fetch=fetch).games(Book.PAF, Sport.FOOTBALL, hours_ahead=24)
+    assert "/listView/football/all/all/all/matches.json" in seen["url"]

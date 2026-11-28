@@ -158,6 +158,11 @@ bolag stöds med Paf som primär.
    och ett separat godkännande – boten kör fortfarande skarpt på `main`/`data` och ska
    göra det tills vidare. Detta steg är alltså inte klart och ska inte köras förrän
    shadow-resultaten är granskade.
+   **Beslutat i förväg (2026-11-28):** formengine ska vid skarp övergång återanvända
+   den befintliga `TELEGRAM_TOKEN`-hemligheten och Telegram-gruppen/-grupperna, inte
+   skapa en ny bot/grupp från scratch. Exakt kanaluppdelning (samma struktur som
+   `main`/`tier`/`live`/`oddsvakt`, eller en egen kanal i samma grupp) är inte beslutad
+   än - avgörs närmare cutover.
 
 ## Verifiering
 - Enhetstester per modul vartefter den byggs (`pytest tests/formengine/test_x.py -q`),

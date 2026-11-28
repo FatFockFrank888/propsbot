@@ -53,9 +53,13 @@ OFFERING_BY_BOOK = {
 }
 
 SPORT_PATH = {
-    Sport.FOOTBALL: "football",
-    Sport.HOCKEY: "icehockey",
-    Sport.NBA: "basketball",
+    # Bekräftat exakt mot propsbot/nba.py:76 (basketball/nba) och
+    # propsbot/sources/kambi_public.py:62 (football/all). NBA utan ligasegment
+    # ("basketball/all") gav NCAA-collegematcher också - hittat i en riktig
+    # shadow-körning 28/11 (lag som "Richmond Spiders" dök upp som "spelare").
+    Sport.FOOTBALL: "football/all",
+    Sport.HOCKEY: "icehockey/nhl",  # samma mönster som NBA - OVERIFIERAT, se nhl_markets.py
+    Sport.NBA: "basketball/nba",
 }
 
 
@@ -90,7 +94,7 @@ class KambiAdapter:
         """Matcher som inte startat än, inom `hours_ahead` timmar."""
         offering = OFFERING_BY_BOOK[book]
         sport_path = SPORT_PATH[sport]
-        raw = self._get(offering, f"listView/{sport_path}/all/all/all/matches.json",
+        raw = self._get(offering, f"listView/{sport_path}/all/all/matches.json",
                          {"useCombined": "true"})
         if not raw:
             return []
@@ -155,10 +159,12 @@ class KambiAdapter:
                 if not player or not outcome.get("participantId"):
                     continue
                 player_id = name_key(player)
+                side = self._outcome_side(outcome, fixed_line)
+                if side is None:
+                    continue
                 line = self._outcome_line(outcome, fixed_line, integer_line_policy)
                 if line is None:
                     continue
-                side = self._outcome_side(outcome)
                 key = (player_id, market, line, side)
                 props.setdefault(key, []).append(Odds(book=book, price=price, fetched_ts=now))
 
@@ -176,12 +182,24 @@ class KambiAdapter:
         return out
 
     @staticmethod
-    def _outcome_side(outcome: dict) -> str:
+    def _outcome_side(outcome: dict, fixed_line: float | None) -> str | None:
+        """None = okänt utfallstyp (t.ex. ett lags handicap/spread-utfall,
+        som ÄVEN DET kan ha en participantId) - hoppas över.
+
+        Hittad bugg (28/11, riktig shadow-körning): utan explicit typkrav
+        föll laghandicap-marknader igenom som "over" och "spelaren" blev
+        laget ("Richmond Spiders" m.fl.). `fixed_line` (satt av market_map
+        bara för enkelriktade tröskelmarknader som målskytt) är nu det ENDA
+        som tillåter att anta "over" utan en uttalad over/under/yes-etikett."""
         kind = (outcome.get("type") or "").upper()
         label = (outcome.get("englishLabel") or outcome.get("label") or "").strip().lower()
+        if kind == "OT_OVER" or label in ("over", "yes"):
+            return "over"
         if kind == "OT_UNDER" or label in ("under", "no"):
             return "under"
-        return "over"  # OT_OVER, "over", "yes", eller spelaren själv (t.ex. målskytt-marknader)
+        if fixed_line is not None:
+            return "over"  # enkelriktad tröskelmarknad (t.ex. målskytt) - utfallet ÄR spelaren
+        return None
 
     @staticmethod
     def _outcome_line(outcome: dict, fixed_line: float | None, integer_line_policy: str) -> float | None:
