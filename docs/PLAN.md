@@ -106,32 +106,45 @@ bolag stöds med Paf som primär.
   blir huvudmått på modellkvalitet istället för CLV.
 
 ## Byggplan
-0. **Arkiv & scaffolding** ✅ *(denna commit)* – Snapshot av `data`-grenen i branchen
+0. **Arkiv & scaffolding** ✅ *(klar)* – Snapshot av `data`-grenen i branchen
    `archive/clv-era-data-2026-11-28`. Skelett för `formengine/` med gemensamt schema
-   (`Game`/`Team`/`PlayerStatus`/`PropLine`/`Odds`/`InjuryStatus`/`Leg`) för
+   (`Game`/`Team`/`PlayerStatus`/`PropLine`/`Odds`/`InjuryStatus`/`GameLog`/`Leg`) för
    NBA/fotboll/NHL. Gamla planeringsdokument flyttade till `docs/archive/`.
-1. **Dataadaptrar:** ESPN-baserad statistikadapter per sport. Bolagsadaptrar
-   Paf (primär) / Svenska Spel / ATG efter adapter-spike. Deterministiska testfixtures,
-   ingen live-nätverkstrafik i tester.
-2. **Statistikmotor per sport:** `hit_rate.py`, `minutes.py` (NBA: baseline + blowout-risk
-   + back-to-back + lagkamrat-skift, portering av `p_blowout`/`blowout_minutes`),
-   `injury.py` (status → rotationspåverkan), `football.py`/`hockey.py` (speltid/roll/
-   aktionstakt + skador + matchbild, portering av `poisson_over`/`nb_over`/`prob_over`),
-   `stability.py` (stickprovskrav, variansfilter, signalflaggor). Portera `devig.py`/
-   `calibration.py` omskrivna, nytestade.
-3. **Parlaymotor:** `quality_gate.py`, `correlation.py`, `builder.py` – enbart 2- eller
-   3-legs, korrelationsjusterad sannolikhet.
-4. **Staking:** `kelly.py` – låg fractional Kelly, hårt tak per parlay och dagligt
-   exponeringstak, i `settings.json` under `formengine.staking.*`, dokumenterat i
-   PARAMETRAR.md.
-5. **Rapportering/shadow:** `shadow.py` loggar varje kandidatben (även avslagna + varför),
-   varje parlay och föreslagen insats till en `[SHADOW]`-märkt dry-run-kanal + egen
-   CSV-yta – inte skarpa `data`-grenen. Nytt meddelandeformat utan CLV-språk.
-   Riktmärke för att avsluta shadow-perioden: ~100 avgjorda parlayben eller 4–6 veckor,
-   användaren gör sista avstämningen.
-6. **Skarp övergång & upprensning:** Koppla in `formengine` i `bevaka.yml` istället för
-   den gamla kedjan. Rensa då den skarpa `data`-grenens gamla ledger/CSV-state (redan
-   arkiverad i steg 0). Ta bort CLV-moduler. Uppdatera README/PARAMETRAR/CLAUDE.md.
+1. **Dataadaptrar** ✅ *(matchlistor, NBA-props, skadestatus – klart)* – `KambiAdapter`
+   (Paf/Svenska Spel/ATG, samma öppna flöde, bekräftat mot `diagnos/`-filerna på
+   data-grenen) och `EspnAdapter` (NBA/NHL/fotboll-schema + skadestatus). **Kvarstår:**
+   historiska gamelogs (per-match-rader för `hit_rate`/`minutes`) saknar fortfarande en
+   riktig ESPN-adapter – `pipeline/engine.py` tar emot dem via en injicerad
+   `logs_provider` tills den är byggd. Fotbolls-/hockey-marknadsmappning (Kambi
+   criterion-labels → marknadsnamn) är inte byggd än, bara NBA:s.
+2. **Statistikmotor per sport** ✅ – `hit_rate.py`, `minutes.py` (portering av
+   `p_blowout`/`blowout_minutes` + ny back-to-back/lagkamrat-omfördelning),
+   `injury.py`, `stability.py`, `count_stats.py` (portering av `poisson_over`/
+   `nb_over`) med `football.py`/`hockey.py` ovanpå, `evaluate.py` som binder ihop allt
+   till `Leg`. **Ej porterat:** `devig.py`/`calibration.py` – bedömdes inte nödvändiga
+   för kärnlogiken och är avsiktligt uteslutna för att hålla scope rimligt; läggs till
+   om/när backtest-kalibrering mot verkligt facit blir nästa steg.
+3. **Parlaymotor** ✅ – `quality_gate.py`, `correlation.py` (samma match/spelare
+   utesluts), `builder.py` (enbart 2-/3-legs, `ValueError` på allt annat).
+4. **Staking** ✅ – `kelly.py` (låg fractional Kelly + hårda tak), `config.py` läser
+   `formengine_kelly_fraction`/`formengine_max_stake_fraction_per_parlay`/
+   `formengine_max_daily_exposure_fraction` ur `settings.json` (tillagda, dokumenterade
+   i PARAMETRAR.md), `parlay_stake.py`.
+5. **Rapportering/shadow** ✅ *(mekanik klar, period ej startad)* – `format.py`
+   (CLV-fritt meddelandeformat), `shadow_log.py` (loggar ALLA ben, kvalificerade och
+   avslagna, till lokala CSV:er – rör aldrig `data`-grenen), `shadow_notify.py`
+   (`[SHADOW]`-prefix, skickar bara via en explicit injicerad sender – ingen riktig
+   Telegram/ntfy-koppling gjord). `pipeline/engine.py` kopplar samman hela cykeln,
+   testad med fejkade providers. **Den faktiska shadow-perioden (riktig schemaläggning,
+   riktig dry-run-kanal, historiska gamelogs) har inte startats** – det är nästa steg,
+   och kräver att adapter-luckan i steg 1 täcks först.
+6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
+   `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
+   bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
+   `oddsvakt.py`/gamla `parlays.py`) kräver per planen ovan en genomförd shadow-period
+   och ett separat godkännande – boten kör fortfarande skarpt på `main`/`data` och ska
+   göra det tills vidare. Detta steg är alltså inte klart och ska inte köras förrän
+   shadow-resultaten är granskade.
 
 ## Verifiering
 - Enhetstester per modul vartefter den byggs (`pytest tests/formengine/test_x.py -q`),
