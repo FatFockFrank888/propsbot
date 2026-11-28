@@ -87,6 +87,25 @@ class PropLine:
 
 
 @dataclass(frozen=True)
+class GameLog:
+    """En historisk match-rad för en spelare, för en given stat.
+
+    `stat` använder samma namngivning som `PropLine.market` (t.ex. "points",
+    "shots_on_target") så att statistikmotorn kan slå upp rätt historik för
+    en given lina.
+    """
+
+    game_id: str
+    player_id: str
+    stat: str
+    value: float
+    minutes_played: float | None
+    is_home: bool
+    opponent_id: str
+    game_ts: float
+
+
+@dataclass(frozen=True)
 class SignalFlag:
     """Ett explicit, läsbart skäl till varför ett ben kvalificerar sig (eller inte)."""
 
