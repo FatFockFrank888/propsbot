@@ -110,13 +110,15 @@ bolag stöds med Paf som primär.
    `archive/clv-era-data-2026-11-28`. Skelett för `formengine/` med gemensamt schema
    (`Game`/`Team`/`PlayerStatus`/`PropLine`/`Odds`/`InjuryStatus`/`GameLog`/`Leg`) för
    NBA/fotboll/NHL. Gamla planeringsdokument flyttade till `docs/archive/`.
-1. **Dataadaptrar** ✅ *(matchlistor, NBA-props, skadestatus – klart)* – `KambiAdapter`
-   (Paf/Svenska Spel/ATG, samma öppna flöde, bekräftat mot `diagnos/`-filerna på
-   data-grenen) och `EspnAdapter` (NBA/NHL/fotboll-schema + skadestatus). **Kvarstår:**
-   historiska gamelogs (per-match-rader för `hit_rate`/`minutes`) saknar fortfarande en
-   riktig ESPN-adapter – `pipeline/engine.py` tar emot dem via en injicerad
-   `logs_provider` tills den är byggd. Fotbolls-/hockey-marknadsmappning (Kambi
-   criterion-labels → marknadsnamn) är inte byggd än, bara NBA:s.
+1. **Dataadaptrar** ✅ *(matchlistor, NBA-props, skadestatus, NBA-gamelogs – klart)* –
+   `KambiAdapter` (Paf/Svenska Spel/ATG, samma öppna flöde, bekräftat mot
+   `diagnos/`-filerna på data-grenen) och `EspnAdapter` (NBA/NHL/fotboll-schema +
+   skadestatus + lagets avslutade matcher + boxscore). `nba_boxscore.py` omvandlar
+   ESPN:s boxscore till `GameLog` (bas-stats + pra/pr/ra/pa) och komponerar en
+   konkret `logs_provider` (`recent_game_logs_for_team`) åt `pipeline/engine.py`.
+   **Kvarstår:** fotbolls-/hockey-marknadsmappning (Kambi criterion-labels →
+   marknadsnamn) och motsvarande gamelog-parsning för fotboll/hockey är inte byggda
+   än, bara NBA:s.
 2. **Statistikmotor per sport** ✅ – `hit_rate.py`, `minutes.py` (portering av
    `p_blowout`/`blowout_minutes` + ny back-to-back/lagkamrat-omfördelning),
    `injury.py`, `stability.py`, `count_stats.py` (portering av `poisson_over`/
@@ -135,9 +137,10 @@ bolag stöds med Paf som primär.
    avslagna, till lokala CSV:er – rör aldrig `data`-grenen), `shadow_notify.py`
    (`[SHADOW]`-prefix, skickar bara via en explicit injicerad sender – ingen riktig
    Telegram/ntfy-koppling gjord). `pipeline/engine.py` kopplar samman hela cykeln,
-   testad med fejkade providers. **Den faktiska shadow-perioden (riktig schemaläggning,
-   riktig dry-run-kanal, historiska gamelogs) har inte startats** – det är nästa steg,
-   och kräver att adapter-luckan i steg 1 täcks först.
+   testad med fejkade providers; NBA kan nu i princip köras mot riktig ESPN/Kambi-data
+   (steg 1 är klart för NBA). **Den faktiska shadow-perioden (riktig schemaläggning,
+   riktig dry-run-kanal) har inte startats** – det är nästa steg och ett separat beslut,
+   inte något som görs automatiskt bara koden finns.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
