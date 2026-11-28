@@ -13,7 +13,7 @@ def _stat(name, value):
 
 def _entry(athlete_id, starter=False, subbed_in=False, subbed_out=False, plays=None, stats=None):
     return {
-        "athlete": {"id": athlete_id},
+        "athlete": {"id": athlete_id, "displayName": athlete_id},
         "starter": starter, "subbedIn": subbed_in, "subbedOut": subbed_out,
         "plays": plays or [], "stats": stats or [],
     }

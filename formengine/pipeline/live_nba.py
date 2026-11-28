@@ -14,6 +14,7 @@ from __future__ import annotations
 import time
 from collections.abc import Callable
 
+from ..adapters import match_resolve
 from ..adapters.espn import EspnAdapter
 from ..adapters.kambi import KambiAdapter
 from ..adapters.merge import merge_prop_lines
@@ -46,9 +47,22 @@ def build_props_provider(kambi: KambiAdapter) -> Callable[[Game], list[PropLine]
 def build_logs_and_minutes(
         espn: EspnAdapter, games: list[Game], before: float | None = None,
 ) -> tuple[Callable[[str, str], list[GameLog]], Callable[[PropLine], float | None]]:
-    """Hämtar historik en gång per lag för alla matcher i cykeln (inte per spelare)."""
+    """Hämtar historik en gång per lag för alla matcher i cykeln (inte per spelare).
+
+    `games` kommer från Kambi och har bara interna platshållar-id:n för lag
+    (`"{event_id}:home"` m.m.) - INTE ESPN:s egna numeriska lag-id:n, som
+    krävs för att slå upp historik (`teams/{id}/schedule`). Varje match
+    slås därför först ihop mot ESPN:s egen matchlista på lagnamn + tid
+    (adapters/match_resolve.py, samma princip som
+    propsbot/nba_model.py:121-128) för att hitta de riktiga ESPN-id:na.
+    """
     before = time.time() if before is None else before
-    team_ids = {team.id for game in games for team in (game.home, game.away)}
+    espn_games = espn.schedule(Sport.NBA, hours_ahead=48.0, now=before)
+    team_ids: set[str] = set()
+    for game in games:
+        resolved = match_resolve.resolve_espn_team_ids(game, espn_games)
+        if resolved:
+            team_ids.update(resolved)
 
     raw_logs: list[GameLog] = []
     for team_id in team_ids:

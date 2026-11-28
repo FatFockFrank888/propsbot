@@ -38,7 +38,7 @@ def test_nba_player_props_builds_over_and_under_lines() -> None:
     assert len(lines) == 2
     by_side = {line.side: line for line in lines}
     assert by_side["over"].line == 24.5
-    assert by_side["over"].player_id == "p1"
+    assert by_side["over"].player_id == "lebron james"  # name_key, inte Kambis participantId
     assert by_side["over"].best_odds().price == 1.85
     assert by_side["under"].best_odds().price == 1.95
 

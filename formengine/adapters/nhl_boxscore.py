@@ -10,6 +10,7 @@ ett riktigt ESPN NHL-summary-svar innan detta används skarpt.
 from __future__ import annotations
 
 from ..schema import Game, GameLog
+from .names import name_key
 
 BASE_STAT_LABELS = {
     "goals": "G", "assists": "A", "points": "PTS", "shots_on_goal": "SOG",
@@ -60,9 +61,12 @@ def parse_nhl_boxscore(raw: dict, game: Game) -> list[GameLog]:
                 toi = _toi_minutes(by_label.get("TOI"))
                 if not toi:
                     continue
-                player_id = str((athlete_row.get("athlete") or {}).get("id") or "")
-                if not player_id:
+                # name_key, inte ESPN:s athlete-id - samma nyckel som Kambis
+                # spelarprops (adapters/names.py), annars matchar de aldrig ihop.
+                display_name = (athlete_row.get("athlete") or {}).get("displayName") or ""
+                if not display_name:
                     continue
+                player_id = name_key(display_name)
                 for stat, label in BASE_STAT_LABELS.items():
                     value = _stat_value(by_label.get(label))
                     logs.append(GameLog(game_id=game.id, player_id=player_id, stat=stat, value=value,

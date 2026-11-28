@@ -12,7 +12,7 @@ def _athlete(player_id, minutes, pts, reb, ast, threes, stl, blk, started=True, 
     labels = ["MIN", "PTS", "REB", "AST", "3PT", "STL", "BLK"]
     stats = [minutes, str(pts), str(reb), str(ast), f"{threes}-7", str(stl), str(blk)]
     return {
-        "athlete": {"id": player_id, "displayName": f"Player {player_id}"},
+        "athlete": {"id": player_id, "displayName": player_id},
         "starter": started, "didNotPlay": dnp, "stats": stats,
     }, labels
 
