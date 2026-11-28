@@ -1,4 +1,4 @@
-"""Matchlistor från Kambis öppna oddsflöde.
+"""Matchlistor och spelarprops från Kambis öppna oddsflöde.
 
 Paf, Svenska Spel och ATG körs alla på Kambis plattform - samma JSON,
 bara olika "offering"-kod. Bekräftat genom att jämföra
@@ -10,9 +10,15 @@ på data-grenen (CLV-erans självdiagnos): samma event-id:n, samma schema.
 `OddsQuote`/CLV-flödet - den här modulen pratar enbart formengine.schema
 och innehåller ingen CLV-logik.
 
-OBS: inofficiellt flöde, formatet kan ändras utan förvarning. Denna modul
-hämtar bara MATCHLISTOR (Fas 1, steg 1). Att slå upp spelarprops/odds per
-match (betOffers) läggs till i ett senare steg av Fas 1 - se docs/PLAN.md.
+OBS: inofficiellt flöde, formatet kan ändras utan förvarning.
+
+betOffer-schemat (bekräftat mot propsbot/nba.py:95-148, samma fält för
+alla Kambi-bolag): varje betOffer har en `criterion.englishLabel` (vilken
+marknad) och en lista `outcomes` med `participant` (spelarnamn),
+`participantId`, `line`/`odds` i tusendelar och `type` ("OT_OVER"/"OT_UNDER").
+`market_map` är en funktion `criterion_label -> marknadssträng | None` som
+callern ger in - formengine/stats/-modulerna äger vilka marknader som finns
+per sport, inte adaptern.
 """
 from __future__ import annotations
 
@@ -20,7 +26,9 @@ import time
 from collections.abc import Callable
 from datetime import datetime
 
-from ..schema import Book, Game, Sport, Team
+from ..schema import Book, Game, Odds, PropLine, Sport, Team
+
+MarketMap = Callable[[str], str | None]
 
 Fetcher = Callable[[str, dict | None], dict | None]
 
@@ -99,3 +107,58 @@ class KambiAdapter:
                 league=event.get("group", ""),
             ))
         return games
+
+    def player_props(self, book: Book, game: Game, market_map: MarketMap) -> list[PropLine]:
+        """Spelarprops (over/under) för en match. `market_map` avgör vilka
+        criterion-labels som är relevanta och vad de heter i formengine."""
+        offering = OFFERING_BY_BOOK[book]
+        raw = self._get(offering, f"betoffer/event/{game.id}.json",
+                         {"includeParticipants": "true"})
+        if not raw:
+            return []
+        props: dict[tuple[str, str, float, str], list[Odds]] = {}
+        now = time.time()
+        for bet_offer in raw.get("betOffers", []):
+            label = (bet_offer.get("criterion", {}) or {}).get("englishLabel", "") or ""
+            market = market_map(label.strip())
+            if not market:
+                continue
+            for outcome in bet_offer.get("outcomes", []):
+                if outcome.get("status", "OPEN") != "OPEN":
+                    continue
+                if outcome.get("odds") is None or outcome.get("line") is None:
+                    continue
+                player_id = outcome.get("participantId")
+                player = outcome.get("participant")
+                if not player or not player_id:
+                    continue
+                side = self._outcome_side(outcome)
+                if side is None:
+                    continue
+                line = outcome["line"] / 1000.0
+                price = outcome["odds"] / 1000.0
+                key = (str(player_id), market, line, side)
+                props.setdefault(key, []).append(Odds(book=book, price=price, fetched_ts=now))
+
+        out = []
+        for (player_id, market, line, side), odds_list in props.items():
+            out.append(PropLine(
+                id=f"{game.id}:{player_id}:{market}:{line}:{side}",
+                game=game,
+                market=market,
+                line=line,
+                side=side,
+                player_id=player_id,
+                odds=tuple(odds_list),
+            ))
+        return out
+
+    @staticmethod
+    def _outcome_side(outcome: dict) -> str | None:
+        kind = (outcome.get("type") or "").upper()
+        label = (outcome.get("englishLabel") or outcome.get("label") or "").lower()
+        if kind == "OT_OVER" or label == "over":
+            return "over"
+        if kind == "OT_UNDER" or label == "under":
+            return "under"
+        return None

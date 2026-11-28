@@ -15,7 +15,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 
-from ..schema import Game, Sport, Team
+from ..schema import Game, InjuryStatus, Sport, Team
 
 Fetcher = Callable[[str, dict | None], dict | None]
 
@@ -25,6 +25,22 @@ SPORT_PATH = {
 }
 
 SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports"
+
+_STATUS_TEXT = {
+    "out": InjuryStatus.OUT,
+    "doubtful": InjuryStatus.DOUBTFUL,
+    "questionable": InjuryStatus.QUESTIONABLE,
+    "day-to-day": InjuryStatus.QUESTIONABLE,
+    "probable": InjuryStatus.PROBABLE,
+}
+
+
+def _status_from_text(text: str) -> InjuryStatus:
+    return _STATUS_TEXT.get(text.strip().lower(), InjuryStatus.AVAILABLE)
+
+
+def _name_key(name: str) -> str:
+    return "".join(ch for ch in name.lower() if ch.isalnum())
 
 
 def _to_ts(iso: str) -> float:
@@ -86,3 +102,20 @@ class EspnAdapter:
                 if now_ts < game.start_ts < now_ts + hours_ahead * 3600:
                     seen[game.id] = game
         return list(seen.values())
+
+    def injuries(self, sport: Sport, league: str | None = None) -> dict[str, tuple[InjuryStatus, str]]:
+        """name_key -> (InjuryStatus, fritextkommentar). Tom dict vid saknad/trasig data."""
+        path = self._league_path(sport, league)
+        raw = self._fetch(f"{SITE_BASE}/{path}/injuries", None)
+        out: dict[str, tuple[InjuryStatus, str]] = {}
+        if not raw:
+            return out
+        for team in raw.get("injuries") or []:
+            for item in team.get("injuries") or []:
+                name = (item.get("athlete") or {}).get("displayName", "")
+                if not name:
+                    continue
+                status_text = item.get("status") or (item.get("type") or {}).get("description") or ""
+                comment = " ".join(str(item.get(k) or "") for k in ("shortComment", "longComment")).strip()
+                out[_name_key(name)] = (_status_from_text(status_text), comment)
+        return out
