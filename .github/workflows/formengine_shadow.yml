@@ -6,7 +6,11 @@ name: formengine-shadow
 # skickar inga riktiga Telegram/ntfy-notiser till de befintliga kanalerna -
 # ntfy-sändningen går till en egen topic (formengine_shadow_ntfy_topic i
 # settings.json), tom som standard (ingen push skickas förrän den sätts).
-# Resultaten laddas upp som ett workflow-artefakt (CSV), inte som en commit.
+#
+# Resultaten sparas i den HELT EGNA grenen "shadow-data" (skapad separat,
+# aldrig ihopslagen med "data") - på användarens begäran ska shadow-systemet
+# inte blandas ihop med den skarpa botens data/Sheet/sida alls. Laddas även
+# upp som workflow-artefakt (90 dagar) som extra backup.
 
 on:
   schedule:
@@ -14,7 +18,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: formengine-shadow
@@ -33,13 +37,35 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Kör shadow-cykel (NBA, Paf/Svenska Spel/ATG + ESPN)
-        run: python -m formengine.pipeline.run_shadow
+      - name: Hämta shadow-data-grenen (helt egen, aldrig ihopslagen med "data")
+        run: |
+          git config user.name "formengine-shadow"
+          git config user.email "formengine-shadow@users.noreply.github.com"
+          if git fetch --depth 1 origin shadow-data:shadow-data 2>/dev/null; then
+            git worktree add shadow_state shadow-data
+          else
+            git worktree add --orphan -b shadow-data shadow_state
+          fi
 
-      - name: Ladda upp shadow-logg
+      - name: Kör shadow-cykel (NBA, Paf/Svenska Spel/ATG + ESPN)
+        run: python -m formengine.pipeline.run_shadow --output shadow_state/shadow_output
+
+      - name: Spara shadow-logg till shadow-data-grenen
+        if: always()
+        run: |
+          cd shadow_state
+          git add -A
+          git commit -q -m "shadow $(date -u +%FT%TZ)" || echo "inget nytt"
+          for i in 1 2 3; do
+            git push -q origin shadow-data && break
+            git fetch -q --deepen=50 origin shadow-data && git rebase -q -X theirs FETCH_HEAD \
+              || { git rebase --abort 2>/dev/null; echo "kunde inte spara"; break; }
+          done
+
+      - name: Ladda upp shadow-logg (artefakt, extra backup)
         uses: actions/upload-artifact@v4
         with:
           name: formengine-shadow-output
-          path: shadow_output/
+          path: shadow_state/shadow_output/
           retention-days: 90
           if-no-files-found: ignore
