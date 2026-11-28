@@ -95,3 +95,14 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 | Sides/totals: oddsram | 1,40–6,50 | Nivåerna (A/B/C) har sina egna oddsramar ovanpå. |
 | Sides/totals: utklassning | över på totalen stoppas vid risk > 40 % | P(/marginal/ > 15) ur Pinnacles spread (marginal ~ Normal(spread, 12,5)). 40 % ≈ spread 11,5: tempot går ner och startarna sätter sig. |
 
+
+## Formmotorn (formengine/) - nya parametrar
+
+Dessa styr enbart den nya motorn (se docs/PLAN.md), inte den gamla CLV-baserade
+kedjan ovan. Läses via `formengine/staking/config.py:load_staking_config()`.
+
+| Parameter (settings.json) | Värde | Förklaring |
+|---|---|---|
+| `formengine_kelly_fraction` | 0.15 | Hur stor andel av fullt Kelly som faktiskt satsas (låg fractional Kelly, 0,10x–0,25x rekommenderat). |
+| `formengine_max_stake_fraction_per_parlay` | 0.02 | Hårt tak per enskild parlay, andel av bankroll. Gäller oavsett vad Kelly-formeln ger. |
+| `formengine_max_daily_exposure_fraction` | 0.06 | Hårt tak för total insats över alla parlayer samma dag. Överskott skalas ner proportionellt. |
