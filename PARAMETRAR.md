@@ -106,3 +106,4 @@ kedjan ovan. Läses via `formengine/staking/config.py:load_staking_config()`.
 | `formengine_kelly_fraction` | 0.15 | Hur stor andel av fullt Kelly som faktiskt satsas (låg fractional Kelly, 0,10x–0,25x rekommenderat). |
 | `formengine_max_stake_fraction_per_parlay` | 0.02 | Hårt tak per enskild parlay, andel av bankroll. Gäller oavsett vad Kelly-formeln ger. |
 | `formengine_max_daily_exposure_fraction` | 0.06 | Hårt tak för total insats över alla parlayer samma dag. Överskott skalas ner proportionellt. |
+| `formengine_shadow_ntfy_topic` | "" (tom) | ntfy-topic för shadow-notiser ([SHADOW]-märkta, se `.github/workflows/formengine_shadow.yml`). Tom = notiserna loggas bara i workflow-outputen, ingen push skickas. Sätt till en egen topic och prenumerera i ntfy-appen för att se shadow-parlayer live - använd INTE den skarpa `ntfy_topic`. |

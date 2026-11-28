@@ -140,10 +140,17 @@ bolag stöds med Paf som primär.
    avslagna, till lokala CSV:er – rör aldrig `data`-grenen), `shadow_notify.py`
    (`[SHADOW]`-prefix, skickar bara via en explicit injicerad sender – ingen riktig
    Telegram/ntfy-koppling gjord). `pipeline/engine.py` kopplar samman hela cykeln,
-   testad med fejkade providers; NBA kan nu i princip köras mot riktig ESPN/Kambi-data
-   (steg 1 är klart för NBA). **Den faktiska shadow-perioden (riktig schemaläggning,
-   riktig dry-run-kanal) har inte startats** – det är nästa steg och ett separat beslut,
-   inte något som görs automatiskt bara koden finns.
+   testad med fejkade providers. **Shadow-perioden för NBA är nu faktiskt igång** –
+   `.github/workflows/formengine_shadow.yml` körs var 30:e minut, hämtar riktig
+   data från Paf/Svenska Spel/ATG (Kambi) + ESPN via `pipeline/live_nba.py` och
+   `pipeline/run_shadow.py`, loggar till ett workflow-artefakt (`shadow_output/`,
+   90 dagars sparande) och skickar valfritt `[SHADOW]`-notiser via en egen
+   ntfy-topic (`formengine_shadow_ntfy_topic`, tom som standard – ingen push
+   skickas förrän den sätts). Rör inte `data`-grenen eller `bevaka.yml`.
+   Känd förenkling: `minutes_provider` i `live_nba.py` använder bara ett enkelt
+   medelvärde av senaste 5 matchernas minuter, inte den fulla blowout-/B2B-/
+   lagkamrat-modellen i `stats/minutes.py` – det kräver matchbildsdata som inte
+   är ihopkopplad än. Fotboll/hockey körs inte i shadow-workflowet ännu.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
