@@ -1,0 +1,79 @@
+"""Riktig NBA-koppling för shadow-cykeln: Kambi (Paf/Svenska Spel/ATG) + ESPN.
+
+Används av CLI-entrypointen `formengine.pipeline.run_shadow`. Gör riktiga
+nätverksanrop när den körs - importeras bara av entrypointen, aldrig av
+tester (de testar providers separat med fejkade fetch-funktioner).
+
+Minutes-provider här är en enkel baseline (medel av senaste 5 matchers
+minuter) - den fulla minutmodellen (blowout/B2B/lagkamrat-skift i
+stats/minutes.py) kräver per-match matchbildsdata som inte är ihopkopplad
+än. Det är ett känt, uttalat första-version-förenkling, inte en bugg.
+"""
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+
+from ..adapters.espn import EspnAdapter
+from ..adapters.kambi import KambiAdapter
+from ..adapters.merge import merge_prop_lines
+from ..adapters.nba_boxscore import recent_game_logs_for_team
+from ..adapters.nba_markets import market_for_label
+from ..schema import Book, Game, GameLog, InjuryStatus, PropLine, Sport
+
+NBA_BOOKS = (Book.PAF, Book.SVENSKA_SPEL, Book.ATG)
+
+
+def build_games_provider(kambi: KambiAdapter, hours_ahead: float = 30.0) -> Callable[[], list[Game]]:
+    def provider() -> list[Game]:
+        by_id: dict[str, Game] = {}
+        for book in NBA_BOOKS:
+            for game in kambi.games(book, Sport.NBA, hours_ahead):
+                by_id.setdefault(game.id, game)
+        return list(by_id.values())
+    return provider
+
+
+def build_props_provider(kambi: KambiAdapter) -> Callable[[Game], list[PropLine]]:
+    def provider(game: Game) -> list[PropLine]:
+        lines: list[PropLine] = []
+        for book in NBA_BOOKS:
+            lines.extend(kambi.player_props(book, game, market_for_label, integer_line_policy="skip"))
+        return merge_prop_lines(lines)
+    return provider
+
+
+def build_logs_and_minutes(
+        espn: EspnAdapter, games: list[Game], before: float | None = None,
+) -> tuple[Callable[[str, str], list[GameLog]], Callable[[PropLine], float | None]]:
+    """Hämtar historik en gång per lag för alla matcher i cykeln (inte per spelare)."""
+    before = time.time() if before is None else before
+    team_ids = {team.id for game in games for team in (game.home, game.away)}
+
+    raw_logs: list[GameLog] = []
+    for team_id in team_ids:
+        raw_logs.extend(recent_game_logs_for_team(espn, team_id, before=before, max_games=20))
+    # Ett lags fetch innehåller även motståndarnas spelare för samma match - om
+    # motståndaren också hämtas separat (de spelar en annan match i cykeln) skulle
+    # samma match annars räknas två gånger. Deduplicera på (match, spelare, stat).
+    dedup = {(g.game_id, g.player_id, g.stat): g for g in raw_logs}
+    all_logs = list(dedup.values())
+
+    def logs_provider(player_id: str, market: str) -> list[GameLog]:
+        return [g for g in all_logs if g.player_id == player_id]
+
+    def minutes_provider(prop: PropLine) -> float | None:
+        if prop.player_id is None:
+            return None
+        rows = [g for g in all_logs if g.player_id == prop.player_id and g.minutes_played is not None]
+        rows.sort(key=lambda g: g.game_ts, reverse=True)
+        recent = [g.minutes_played for g in rows[:5]]
+        return sum(recent) / len(recent) if recent else None
+
+    return logs_provider, minutes_provider
+
+
+def build_injury_provider(espn: EspnAdapter) -> Callable[[], dict[str, tuple[InjuryStatus, str]]]:
+    def provider() -> dict[str, tuple[InjuryStatus, str]]:
+        return espn.injuries(Sport.NBA)
+    return provider

@@ -1,0 +1,45 @@
+name: formengine-shadow
+
+# Shadow-körning för den nya motorn (formengine/, docs/PLAN.md). Hämtar
+# RIKTIG data från Paf/Svenska Spel/ATG (Kambi) + ESPN och loggar förslag,
+# men skriver ALDRIG till den skarpa data-grenen, rör inte bevaka.yml och
+# skickar inga riktiga Telegram/ntfy-notiser till de befintliga kanalerna -
+# ntfy-sändningen går till en egen topic (formengine_shadow_ntfy_topic i
+# settings.json), tom som standard (ingen push skickas förrän den sätts).
+# Resultaten laddas upp som ett workflow-artefakt (CSV), inte som en commit.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formengine-shadow
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Kör shadow-cykel (NBA, Paf/Svenska Spel/ATG + ESPN)
+        run: python -m formengine.pipeline.run_shadow
+
+      - name: Ladda upp shadow-logg
+        uses: actions/upload-artifact@v4
+        with:
+          name: formengine-shadow-output
+          path: shadow_output/
+          retention-days: 90
+          if-no-files-found: ignore

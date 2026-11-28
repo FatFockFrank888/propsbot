@@ -1,0 +1,99 @@
+"""CLI: kör en shadow-cykel mot riktig NBA-data (Paf/Svenska Spel/ATG + ESPN).
+
+    python -m formengine.pipeline.run_shadow
+
+Skriver ENDAST till den lokala shadow-loggen (standard: shadow_output/,
+styrbart med --output) och skickar [SHADOW]-notiser via ntfy till en EGEN
+topic (`formengine_shadow_ntfy_topic` i settings.json) - aldrig den skarpa
+`ntfy_topic` eller Telegram-chattarna. Om ingen shadow-topic är satt
+skrivs notiserna bara till stdout. Rör aldrig `data`-grenen eller
+`bevaka.yml`. Se docs/PLAN.md Fas 5.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from ..adapters.espn import EspnAdapter
+from ..adapters.http import JsonClient
+from ..adapters.kambi import KambiAdapter
+from ..reporting.shadow_log import ShadowLogger
+from ..staking.config import load_staking_config
+from . import live_nba
+from .engine import run_shadow_cycle
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_BANKROLL = 1000.0
+
+
+def load_settings(path: Path) -> dict:
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def make_ntfy_sender(topic: str):
+    def send(message: str) -> None:
+        if not topic:
+            print(message)
+            return
+        try:
+            req = urllib.request.Request(
+                f"https://ntfy.sh/{topic}", data=message.encode("utf-8"),
+                headers={"Title": "Formmotorn (shadow)"},
+            )
+            urllib.request.urlopen(req, timeout=10)
+        except (urllib.error.URLError, OSError) as exc:
+            print(f"[shadow-notify] kunde inte skicka: {exc}", file=sys.stderr)
+    return send
+
+
+def run(settings_path: Path, output_dir: Path) -> int:
+    settings = load_settings(settings_path)
+    staking_config = load_staking_config(settings)
+    bankroll = float(settings.get("bankroll", DEFAULT_BANKROLL))
+    shadow_topic = settings.get("formengine_shadow_ntfy_topic", "")
+
+    kambi_client = JsonClient(cache_dir=REPO_ROOT / ".cache_formengine_kambi", ttl_s=120.0)
+    espn_client = JsonClient(cache_dir=REPO_ROOT / ".cache_formengine_espn", ttl_s=1800.0)
+    kambi = KambiAdapter(fetch=kambi_client.get)
+    espn = EspnAdapter(fetch=espn_client.get)
+
+    games = live_nba.build_games_provider(kambi)()
+    props_provider = live_nba.build_props_provider(kambi)
+    logs_provider, minutes_provider = live_nba.build_logs_and_minutes(espn, games)
+    injury_provider = live_nba.build_injury_provider(espn)
+
+    logger = ShadowLogger(output_dir)
+    sender = make_ntfy_sender(shadow_topic)
+
+    staked = run_shadow_cycle(
+        games_provider=lambda: games,
+        props_provider=props_provider,
+        logs_provider=logs_provider,
+        injury_provider=injury_provider,
+        minutes_provider=minutes_provider,
+        shadow_logger=logger,
+        shadow_sender=sender,
+        bankroll=bankroll,
+        staking_config=staking_config,
+    )
+    print(f"Shadow-cykel klar: {len(games)} matcher, {len(staked)} parlayer föreslagna "
+          f"(loggat i {output_dir}).")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--settings", type=Path, default=REPO_ROOT / "settings.json")
+    parser.add_argument("--output", type=Path, default=REPO_ROOT / "shadow_output")
+    args = parser.parse_args(argv)
+    return run(args.settings, args.output)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
