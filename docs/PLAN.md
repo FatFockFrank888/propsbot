@@ -33,11 +33,13 @@ Beslutat i dialog med användaren:
 - **Namn:** Arbetsnamn **"Formmotorn"**, paket `formengine/`.
 
 ## Mål
-En ny motor (`formengine/`) som för NBA, fotboll och NHL enbart producerar **2-legs och
-3-legs parlayer**, poängsatta på träffsäkerhet/förväntade minuter/skaderotation/matchbild
-(ingen CLV/edge/closing-line-logik eller -terminologi någonstans i kod eller notiser),
-staplade med låg fractional Kelly och hårda tak per parlay och per dag – körd mot
-Paf/Svenska Spel/ATG, lanserad i full insyn-shadow-läge innan skarp drift.
+En ny motor (`formengine/`) som för NBA, fotboll och NHL rankar och staplar
+**singlar** (uppdaterat beslut 2026-11-28, se Fas 3 – ursprungsplanen var enbart
+2-/3-legs parlayer), poängsatta på träffsäkerhet/förväntade minuter/skaderotation/
+matchbild (ingen CLV/edge/closing-line-logik eller -terminologi någonstans i kod
+eller notiser), staplade med låg fractional Kelly och hårda tak per ben och per dag
+– körd mot Paf/Svenska Spel/ATG, lanserad i full insyn-shadow-läge innan skarp drift.
+Parlaybyggaren (2-/3-legs) finns kvar som valfritt tillägg, inte huvudprodukten.
 
 ## Kritisk diagnos
 - Repot är inte ett tomt blad: `propsbot/quant/` har kalibrering (Platt/isotonisk),
@@ -129,8 +131,15 @@ bolag stöds med Paf som primär.
    till `Leg`. **Ej porterat:** `devig.py`/`calibration.py` – bedömdes inte nödvändiga
    för kärnlogiken och är avsiktligt uteslutna för att hålla scope rimligt; läggs till
    om/när backtest-kalibrering mot verkligt facit blir nästa steg.
-3. **Parlaymotor** ✅ – `quality_gate.py`, `correlation.py` (samma match/spelare
-   utesluts), `builder.py` (enbart 2-/3-legs, `ValueError` på allt annat).
+3. **Parlaymotor** ✅ *(finns, men inte längre huvudläget)* – `quality_gate.py`,
+   `correlation.py` (samma match/spelare utesluts), `builder.py` (enbart 2-/3-legs,
+   `ValueError` på allt annat, rankat/begränsat efter en riktig körning gav 585 000
+   kombinationer ur 849 ben - se risklistan). **Beslut 2026-11-28:** efter en riktig
+   shadow-körning beslutade användaren att **singlar är huvudläget**, inte parlayer -
+   lättare att utvärdera om modellen håller (ett ben, ett utfall) och användaren
+   bygger själv ihop en parlay hos sitt bolag om hen vill. `pipeline/engine.py`
+   staplar nu de `max_singles` (standard 20) mest övertygande kvalificerade benen
+   som singlar; parlaybyggaren körs bara om `include_parlays=True` sätts explicit.
 4. **Staking** ✅ – `kelly.py` (låg fractional Kelly + hårda tak), `config.py` läser
    `formengine_kelly_fraction`/`formengine_max_stake_fraction_per_parlay`/
    `formengine_max_daily_exposure_fraction` ur `settings.json` (tillagda, dokumenterade
