@@ -32,16 +32,33 @@ def _best_price(leg: Leg, book: Book | None) -> float | None:
     return odds.price if odds else None
 
 
+def _leg_conviction(leg: Leg) -> float:
+    """Hur övertygande benet är på egen hand - avstånd från myntkast (0,5)."""
+    return abs(leg.model_probability - 0.5)
+
+
 def build_parlays(legs: list[Leg], *, sizes: tuple[int, ...] = ALLOWED_SIZES,
-                   book: Book | None = None, **quality_thresholds) -> list[Parlay]:
+                   book: Book | None = None, max_legs_considered: int = 30,
+                   max_parlays: int = 10, **quality_thresholds) -> list[Parlay]:
+    """`max_legs_considered` och `max_parlays` finns för att en hel NBA-omgång
+    (hundratals kvalificerade ben) annars ger en kombinatorisk explosion -
+    en riktig körning (28/11) gav 585 000 "parlayer" ur 849 ben, vilket även
+    gjorde varje enskild insats meningslös (dagstaket delas på alla). Enbart
+    de `max_legs_considered` mest övertygande benen (längst från 50/50)
+    kombineras, och bara de `max_parlays` bästa (högst förväntat värde)
+    returneras - en riktig rekommendationslista, inte varje matematiskt
+    giltig kombination."""
     for size in sizes:
         if size not in ALLOWED_SIZES:
             raise ValueError(f"endast 2- eller 3-legs parlayer stöds, fick size={size}")
 
     qualifying = quality_gate.filter_qualifying(legs, **quality_thresholds)
+    qualifying.sort(key=_leg_conviction, reverse=True)
+    pool = qualifying[:max_legs_considered]
+
     parlays: list[Parlay] = []
     for size in sizes:
-        for combo in combinations(qualifying, size):
+        for combo in combinations(pool, size):
             if correlation.has_any_correlation(combo):
                 continue
             prices = [_best_price(leg, book) for leg in combo]
@@ -51,4 +68,6 @@ def build_parlays(legs: list[Leg], *, sizes: tuple[int, ...] = ALLOWED_SIZES,
             decimal_odds = math.prod(prices)
             parlays.append(Parlay(legs=combo, combined_probability=probability,
                                    combined_decimal_odds=decimal_odds))
-    return parlays
+
+    parlays.sort(key=lambda p: p.combined_probability * p.combined_decimal_odds, reverse=True)
+    return parlays[:max_parlays]

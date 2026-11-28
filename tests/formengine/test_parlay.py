@@ -99,3 +99,22 @@ def test_build_parlays_excludes_unqualifying_legs() -> None:
     weak = _leg("g1", "p1", hit_rate_val=0.3)
     good = _leg("g2", "p2")
     assert build_parlays([weak, good], sizes=(2,)) == []
+
+
+def test_build_parlays_caps_pool_and_output_size_for_large_slates() -> None:
+    """Bugg hittad i riktig körning (28/11): 849 ben gav 585 000 "parlayer",
+    vilket spädde ut insatsen per parlay till praktiskt taget noll (dagstaket
+    delas på alla). Med gott om ben ska bara ett litet, rankat urval komma ut."""
+    legs = [_leg(f"g{i}", f"p{i}", model_probability=0.5 + (i % 20) * 0.01) for i in range(80)]
+    parlays = build_parlays(legs, max_legs_considered=30, max_parlays=10)
+    assert len(parlays) <= 10
+    # Resultatet ska vara rankat fallande efter förväntat värde.
+    evs = [p.combined_probability * p.combined_decimal_odds for p in parlays]
+    assert evs == sorted(evs, reverse=True)
+
+
+def test_build_parlays_small_slate_unaffected_by_caps() -> None:
+    legs = [_leg(f"g{i}", f"p{i}") for i in range(4)]
+    parlays = build_parlays(legs, sizes=(2,), max_legs_considered=30, max_parlays=10)
+    assert len(parlays) > 0
+    assert len(parlays) <= 10
