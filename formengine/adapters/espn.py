@@ -1,0 +1,88 @@
+"""Matchschema från ESPN:s publika scoreboard-API (ingen nyckel).
+
+  site.api.espn.com/apis/site/v2/sports/{sport-path}/scoreboard?dates=YYYYMMDD
+
+NBA och NHL har en enda ESPN-liga-path (`basketball/nba`, `hockey/nhl`).
+Fotboll kräver en explicit ESPN-ligakod (t.ex. "eng.1", "esp.1") eftersom
+ESPN inte har en samlad "football"-liga - se `league` i `schedule()`.
+
+Detta är enbart matchschemat (Fas 1, steg 1). Boxscore/spelarstatistik för
+hit-rate/minutes-motorn (Fas 2) och skadestatus (`injury.py`) läggs till i
+ett senare steg av Fas 1 - se docs/PLAN.md.
+"""
+from __future__ import annotations
+
+from collections.abc import Callable
+from datetime import datetime, timedelta, timezone
+
+from ..schema import Game, Sport, Team
+
+Fetcher = Callable[[str, dict | None], dict | None]
+
+SPORT_PATH = {
+    Sport.NBA: "basketball/nba",
+    Sport.HOCKEY: "hockey/nhl",
+}
+
+SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports"
+
+
+def _to_ts(iso: str) -> float:
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()
+
+
+class EspnAdapter:
+    """Hämtar kommande matcher från ESPN:s scoreboard, en dag i taget."""
+
+    def __init__(self, fetch: Fetcher) -> None:
+        self._fetch = fetch
+
+    def _league_path(self, sport: Sport, league: str | None) -> str:
+        if sport is Sport.FOOTBALL:
+            if not league:
+                raise ValueError("fotboll kräver en explicit ESPN-ligakod, t.ex. 'eng.1'")
+            return f"soccer/{league}"
+        return SPORT_PATH[sport]
+
+    def schedule_for_day(self, sport: Sport, day: str, league: str | None = None) -> list[Game]:
+        """`day` på formen YYYYMMDD (ESPN:s eget format), lokal-ish dag i UTC."""
+        path = self._league_path(sport, league)
+        raw = self._fetch(f"{SITE_BASE}/{path}/scoreboard", {"dates": day})
+        if not raw:
+            return []
+        games: list[Game] = []
+        for event in raw.get("events", []):
+            competitions = event.get("competitions") or [{}]
+            competitors = {c.get("homeAway"): c.get("team", {}) for c in competitions[0].get("competitors", [])}
+            if "home" not in competitors or "away" not in competitors:
+                continue
+            try:
+                start = _to_ts(event["date"])
+            except (KeyError, ValueError, TypeError):
+                continue
+            home = competitors["home"]
+            away = competitors["away"]
+            games.append(Game(
+                id=str(event.get("id")),
+                sport=sport,
+                start_ts=start,
+                home=Team(id=str(home.get("id")), name=home.get("displayName", "")),
+                away=Team(id=str(away.get("id")), name=away.get("displayName", "")),
+                league=event.get("season", {}).get("slug", "") if isinstance(event.get("season"), dict) else "",
+            ))
+        return games
+
+    def schedule(self, sport: Sport, hours_ahead: float, league: str | None = None,
+                 now: float | None = None) -> list[Game]:
+        """Matcher inom `hours_ahead` timmar framåt, oavsett vilken ESPN-dag de hamnar på
+        (ESPN:s dagar är i amerikansk tid, så en match kan ligga på "dagens" eller
+        "morgondagens" ESPN-datum beroende på tidszon - båda hämtas och slås ihop)."""
+        now_dt = datetime.now(timezone.utc) if now is None else datetime.fromtimestamp(now, tz=timezone.utc)
+        now_ts = now_dt.timestamp()
+        seen: dict[str, Game] = {}
+        for offset in (0, 1):
+            day = (now_dt + timedelta(days=offset)).strftime("%Y%m%d")
+            for game in self.schedule_for_day(sport, day, league=league):
+                if now_ts < game.start_ts < now_ts + hours_ahead * 3600:
+                    seen[game.id] = game
+        return list(seen.values())
