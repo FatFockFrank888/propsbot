@@ -9,6 +9,11 @@ from ..schema import GameLog, InjuryStatus, Leg, PropLine
 from . import hit_rate, injury, stability
 
 _BLEND_WINDOWS = ("l5", "l10", "l20", "season")
+# Ett ändligt stickprov ska aldrig ge 0 % eller 100 % - klipp bort ytterkanterna
+# så att en kort perfekt serie inte tolkas som matematisk säkerhet (påverkar
+# även Kelly-insatsen nedströms, som kräver sannolikhet strikt mellan 0 och 1).
+_MIN_PROBABILITY = 0.02
+_MAX_PROBABILITY = 0.98
 
 
 def _blended_probability(windows: dict[str, tuple[float, int]]) -> float:
@@ -16,7 +21,8 @@ def _blended_probability(windows: dict[str, tuple[float, int]]) -> float:
     weight_total = sum(n for key, (rate, n) in windows.items() if key in _BLEND_WINDOWS)
     if weight_total == 0:
         return 0.5
-    return weighted_sum / weight_total
+    blended = weighted_sum / weight_total
+    return min(max(blended, _MIN_PROBABILITY), _MAX_PROBABILITY)
 
 
 def evaluate_leg(prop: PropLine, logs: list[GameLog], injury_status: InjuryStatus,
