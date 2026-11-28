@@ -116,9 +116,12 @@ bolag stöds med Paf som primär.
    skadestatus + lagets avslutade matcher + boxscore). `nba_boxscore.py` omvandlar
    ESPN:s boxscore till `GameLog` (bas-stats + pra/pr/ra/pa) och komponerar en
    konkret `logs_provider` (`recent_game_logs_for_team`) åt `pipeline/engine.py`.
-   **Kvarstår:** fotbolls-/hockey-marknadsmappning (Kambi criterion-labels →
-   marknadsnamn) och motsvarande gamelog-parsning för fotboll/hockey är inte byggda
-   än, bara NBA:s.
+   Fotboll har nu samma täckning (`football_markets.py`, `football_boxscore.py`,
+   minuter via bytesklockan). **Hockey (NHL) är byggt men OVERIFIERAT** –
+   `nhl_markets.py`/`nhl_boxscore.py` finns, men NHL togs bort ur repot 12/11 innan
+   ombyggnaden, så det finns ingen lokal referenskod att bekräfta Kambi-etiketter
+   eller ESPN:s boxscore-schema mot. Antagandet (samma mall som NBA) måste stämmas
+   av mot ett riktigt NHL-event innan det används i en shadow- eller skarp körning.
 2. **Statistikmotor per sport** ✅ – `hit_rate.py`, `minutes.py` (portering av
    `p_blowout`/`blowout_minutes` + ny back-to-back/lagkamrat-omfördelning),
    `injury.py`, `stability.py`, `count_stats.py` (portering av `poisson_over`/
