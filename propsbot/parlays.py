@@ -184,15 +184,20 @@ def write_parlay_csv(parlays: list[dict], out_dir: Path) -> None:
                        p.get("resultat_kr", ""), av])
 
 
+NOT_BOOKABLE = ("borta", "under")   # borta: oddset försvunnet. under: finns kvar men redan under
+                                     # spela-från-gränsen - combo_odds/combo_p skulle då räkna på ett
+                                     # pris som inte längre går att få, precis lika fel som "borta".
+
+
 def _gone_idents(root: Path) -> set[str]:
-    """Idents som oddsvakt.py redan sett försvinna (status 'borta') - ett ben vars odds är borta ska
-    aldrig bakas in i en ny parlay, även om den ursprungliga raden i bokföringen fortfarande står som
-    'öppen' (ledgerns status ändras bara vid avgörande, inte när oddset försvinner före matchstart)."""
+    """Idents som oddsvakt.py redan sett bli obokbara (status 'borta' eller 'under') - ett sådant ben
+    ska aldrig bakas in i en ny parlay, även om den ursprungliga raden i bokföringen fortfarande står
+    som 'öppen' (ledgerns status ändras bara vid avgörande, inte när oddset rör sig före matchstart)."""
     try:
         d = json.loads((root / "site" / "oddsvakt.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return set()
-    return {ident for ident, w in (d.get("bevakningar") or {}).items() if w.get("status") == "borta"}
+    return {ident for ident, w in (d.get("bevakningar") or {}).items() if w.get("status") in NOT_BOOKABLE}
 
 
 def run(root: Path, bets: list[dict], settings: dict, notify: bool = True, log=print) -> list[dict]:

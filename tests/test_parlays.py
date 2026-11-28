@@ -137,3 +137,16 @@ def test_run_excludes_legs_oddsvakt_marked_gone(tmp_path):
         a["ident"]: {"status": "borta"}}}), encoding="utf-8")
     out = run(tmp_path, [a, b], {"ntfy_topic": "t"}, notify=False, log=lambda *_: None)
     assert out == []                                 # a är borta, bara b kvar - inget att kombinera med
+
+
+def test_run_excludes_legs_fallen_under_spela_fran(tmp_path):
+    """Samma hål fast med status 'under': oddset finns kvar men är redan sämre än spela-från-gränsen -
+    lika obokbart som 'borta' för en ny parlay."""
+    a = leg()
+    b = leg(ident="nba|m2|p2", match_id="m2", spelare="Y")
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "oddsvakt.json").write_text(json.dumps({"bevakningar": {
+        a["ident"]: {"status": "under"}}}), encoding="utf-8")
+    out = run(tmp_path, [a, b], {"ntfy_topic": "t"}, notify=False, log=lambda *_: None)
+    assert out == []
