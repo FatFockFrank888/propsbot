@@ -134,3 +134,36 @@ def test_run_shadow_cycle_include_parlays_opt_in_still_available(tmp_path) -> No
 
     assert len(logger.read_parlays()) == 1
     assert any("PARLAY" in m for m in sent)
+
+
+def test_run_shadow_cycle_excludes_stable_legs_with_poor_hit_rate(tmp_path) -> None:
+    """Bugg hittad i riktig körning (28/11): både över- och undersidan av
+    samma lina dök upp som "rekommenderade singlar" samtidigt, en av dem
+    med hit_rate 0,0 - _top_qualifying_singles kollade bara leg.qualifies
+    (stabilitet + inte OUT), inte quality_gate.py:s hit-rate-tröskel."""
+    games = [_game("g1")]
+    # Spelaren missar lite oftare 20.5 än hen klarar den -> låg hit rate men
+    # ändå en "stabil", jämn serie (ingen extrem outlier).
+    logs = [
+        GameLog(game_id=f"g{i}", player_id="p1", stat="points",
+                 value=19.0 if i % 3 else 22.0, minutes_played=30.0,
+                 is_home=True, opponent_id="opp", game_ts=float(i))
+        for i in range(15)
+    ]
+    props_by_game = {games[0]: [_prop(games[0], "p1")]}
+    logger = ShadowLogger(tmp_path)
+
+    staked = run_shadow_cycle(
+        games_provider=lambda: games,
+        props_provider=lambda g: props_by_game[g],
+        logs_provider=lambda player_id, market: logs,
+        injury_provider=lambda: {},
+        minutes_provider=lambda prop: 30.0,
+        shadow_logger=logger,
+        shadow_sender=lambda msg: None,
+        bankroll=1000.0,
+    )
+
+    assert staked == []
+    logged = logger.read_legs()
+    assert any(float(r["hit_rate"]) < 0.55 for r in logged)
