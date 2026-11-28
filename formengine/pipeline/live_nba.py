@@ -11,6 +11,7 @@ stats/minutes.py) kräver per-match matchbildsdata som inte är ihopkopplad
 """
 from __future__ import annotations
 
+import sys
 import time
 from collections.abc import Callable
 
@@ -26,10 +27,19 @@ NBA_BOOKS = (Book.PAF, Book.SVENSKA_SPEL, Book.ATG)
 
 
 def build_games_provider(kambi: KambiAdapter, hours_ahead: float = 30.0) -> Callable[[], list[Game]]:
+    """Ett bolags nätverksfel (timeout, 5xx) får aldrig stoppa hela cykeln -
+    de andra bolagens matcher räcker för att köra vidare. Se live_nba-kommentar
+    i run_shadow.py-loggen 2026-11-28: en enda Kambi-timeout kraschade annars
+    allt, trots att två av tre bolag redan hade svarat."""
     def provider() -> list[Game]:
         by_id: dict[str, Game] = {}
         for book in NBA_BOOKS:
-            for game in kambi.games(book, Sport.NBA, hours_ahead):
+            try:
+                games = kambi.games(book, Sport.NBA, hours_ahead)
+            except Exception as exc:  # nätverksfel för ETT bolag ska inte stoppa resten
+                print(f"[live_nba] {book.value}: kunde inte hämta matcher ({exc})", file=sys.stderr)
+                continue
+            for game in games:
                 by_id.setdefault(game.id, game)
         return list(by_id.values())
     return provider
@@ -39,7 +49,11 @@ def build_props_provider(kambi: KambiAdapter) -> Callable[[Game], list[PropLine]
     def provider(game: Game) -> list[PropLine]:
         lines: list[PropLine] = []
         for book in NBA_BOOKS:
-            lines.extend(kambi.player_props(book, game, market_for_label, integer_line_policy="skip"))
+            try:
+                lines.extend(kambi.player_props(book, game, market_for_label, integer_line_policy="skip"))
+            except Exception as exc:  # nätverksfel för ETT bolag/match ska inte stoppa resten
+                print(f"[live_nba] {book.value} {game.id}: kunde inte hämta props ({exc})", file=sys.stderr)
+                continue
         return merge_prop_lines(lines)
     return provider
 

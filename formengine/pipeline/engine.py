@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from ..adapters.names import name_key
 from ..parlay.builder import ALLOWED_SIZES, Parlay, build_parlays
 from ..reporting.shadow_log import ShadowLogger
 from ..reporting.shadow_notify import Sender, notify_staked_parlay
@@ -27,13 +28,21 @@ InjuryProvider = Callable[[], dict[str, tuple[InjuryStatus, str]]]
 MinutesProvider = Callable[[PropLine], float | None]
 
 
-def _name_key(player_id: str) -> str:
-    return "".join(ch for ch in player_id.lower() if ch.isalnum())
-
-
 def evaluate_candidate_legs(games: list[Game], props_provider: PropsProvider,
                              logs_provider: LogsProvider, injury_provider: InjuryProvider,
-                             minutes_provider: MinutesProvider) -> list[Leg]:
+                             minutes_provider: MinutesProvider,
+                             shadow_logger: ShadowLogger | None = None) -> list[Leg]:
+    """`prop.player_id` är redan `name_key(spelarnamn)` (adapters.names, satt av
+    varje odds-adapter). Skadestatus-dicten nyckeln är också name_key (satt av
+    EspnAdapter.injuries) - båda MÅSTE använda exakt samma normalisering
+    (accenter, "Efternamn, Förnamn") för att matcha, annars missas t.ex.
+    Dončić/Jokić tyst. Ett eget, enklare namn-stripp här hade varit precis det
+    slags bugg - därför återanvänds adapters.names.name_key rakt av.
+
+    Loggar varje ben DIREKT när det utvärderas (om `shadow_logger` ges) - inte
+    efter att hela listan är klar - så en krasch senare i en match (t.ex. ett
+    bolags nätverksfel) inte tappar bort redan utvärderade ben för tidigare
+    matcher i samma körning."""
     injuries = injury_provider()
     legs: list[Leg] = []
     for game in games:
@@ -41,9 +50,12 @@ def evaluate_candidate_legs(games: list[Game], props_provider: PropsProvider,
             if prop.player_id is None:
                 continue
             logs = logs_provider(prop.player_id, prop.market)
-            status, _comment = injuries.get(_name_key(prop.player_id), (InjuryStatus.AVAILABLE, ""))
+            status, _comment = injuries.get(name_key(prop.player_id), (InjuryStatus.AVAILABLE, ""))
             expected_minutes = minutes_provider(prop)
-            legs.append(evaluate_leg(prop, logs, status, expected_minutes))
+            leg = evaluate_leg(prop, logs, status, expected_minutes)
+            legs.append(leg)
+            if shadow_logger is not None:
+                shadow_logger.log_leg(leg)
     return legs
 
 
@@ -56,9 +68,8 @@ def run_shadow_cycle(*, games_provider: GamesProvider, props_provider: PropsProv
     """En full shadow-cykel: utvärderar allt, loggar allt, skickar enbart
     [SHADOW]-märkta meddelanden via den injicerade sendern."""
     games = games_provider()
-    legs = evaluate_candidate_legs(games, props_provider, logs_provider, injury_provider, minutes_provider)
-    for leg in legs:
-        shadow_logger.log_leg(leg)
+    legs = evaluate_candidate_legs(games, props_provider, logs_provider, injury_provider,
+                                    minutes_provider, shadow_logger=shadow_logger)
 
     qualifying_count = sum(1 for leg in legs if leg.qualifies)
     if qualifying_count < 2:

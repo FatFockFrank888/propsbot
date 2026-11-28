@@ -107,3 +107,46 @@ def test_build_injury_provider_delegates_to_espn() -> None:
     espn = EspnAdapter(lambda u, p: fixture)
     injuries = build_injury_provider(espn)()
     assert injuries["xy"][0] is InjuryStatus.OUT
+
+
+def test_build_games_provider_survives_one_book_network_failure() -> None:
+    now = time.time()
+    soon = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now + 3600))
+    fixture = {"events": [_kambi_event(1, soon)]}
+
+    def fetch(url, params):
+        if "/paf/" in url:
+            raise RuntimeError("timeout")
+        return fixture
+
+    kambi = KambiAdapter(fetch=fetch)
+    games = build_games_provider(kambi)()
+    assert len(games) == 1  # svenskaspel/atg svarade trots att paf kraschade
+
+
+def test_build_games_provider_returns_empty_when_all_books_fail() -> None:
+    def fetch(url, params):
+        raise RuntimeError("timeout")
+
+    kambi = KambiAdapter(fetch=fetch)
+    assert build_games_provider(kambi)() == []
+
+
+def test_build_props_provider_survives_one_book_network_failure() -> None:
+    game = Game(id="1", sport=Sport.NBA, start_ts=time.time() + 3600,
+                home=Team(id="1h", name="H"), away=Team(id="1a", name="A"))
+    fixture = {"betOffers": [{
+        "criterion": {"englishLabel": "Points"},
+        "outcomes": [{"participant": "A", "participantId": "p1", "type": "OT_OVER",
+                      "line": 20500, "odds": 1900, "status": "OPEN"}],
+    }]}
+
+    def fetch(url, params):
+        if "/atg/" in url:
+            raise RuntimeError("timeout")
+        return fixture
+
+    kambi = KambiAdapter(fetch=fetch)
+    props = build_props_provider(kambi)(game)
+    assert len(props) == 1
+    assert len(props[0].odds) == 2  # paf + svenskaspel, atg kraschade
