@@ -18,6 +18,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from ..adapters.names import name_key
+from ..parlay import quality_gate
 from ..parlay.builder import ALLOWED_SIZES, Parlay, build_parlays, leg_conviction
 from ..reporting.shadow_log import ShadowLogger
 from ..reporting.shadow_notify import Sender, notify_staked_leg, notify_staked_parlay
@@ -65,8 +66,14 @@ def evaluate_candidate_legs(games: list[Game], props_provider: PropsProvider,
     return legs
 
 
-def _top_qualifying_singles(legs: list[Leg], max_singles: int) -> list[Leg]:
-    qualifying = [leg for leg in legs if leg.qualifies]
+def _top_qualifying_singles(legs: list[Leg], max_singles: int, **quality_thresholds) -> list[Leg]:
+    """Bugg hittad i riktig körning (28/11): använde bara `leg.qualifies`
+    (stabilitet + inte OUT) och missade därmed quality_gate.py:s hit-rate-
+    tröskel helt - både över- och undersidan av samma lina (en med
+    hit_rate 0,0) kunde då dyka upp bland "rekommenderade singlar" samtidigt.
+    quality_gate.filter_qualifying() är samma spärr parlaybyggaren redan
+    använder - återanvänds här istället för en egen, svagare variant."""
+    qualifying = quality_gate.filter_qualifying(legs, **quality_thresholds)
     qualifying.sort(key=leg_conviction, reverse=True)
     return qualifying[:max_singles]
 
