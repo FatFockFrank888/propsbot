@@ -32,8 +32,9 @@ def _best_price(leg: Leg, book: Book | None) -> float | None:
     return odds.price if odds else None
 
 
-def _leg_conviction(leg: Leg) -> float:
-    """Hur övertygande benet är på egen hand - avstånd från myntkast (0,5)."""
+def leg_conviction(leg: Leg) -> float:
+    """Hur övertygande benet är på egen hand - avstånd från myntkast (0,5).
+    Delas med pipeline/engine.py (rankar singlar på samma sätt)."""
     return abs(leg.model_probability - 0.5)
 
 
@@ -53,7 +54,7 @@ def build_parlays(legs: list[Leg], *, sizes: tuple[int, ...] = ALLOWED_SIZES,
             raise ValueError(f"endast 2- eller 3-legs parlayer stöds, fick size={size}")
 
     qualifying = quality_gate.filter_qualifying(legs, **quality_thresholds)
-    qualifying.sort(key=_leg_conviction, reverse=True)
+    qualifying.sort(key=leg_conviction, reverse=True)
     pool = qualifying[:max_legs_considered]
 
     parlays: list[Parlay] = []

@@ -10,10 +10,13 @@ import time
 from pathlib import Path
 
 from ..schema import Leg
+from ..staking.leg_stake import StakedLeg
 from ..staking.parlay_stake import StakedParlay
 
 LEG_FIELDS = ["ts", "game_id", "player_id", "market", "side", "line", "hit_rate",
               "sample_size", "model_probability", "qualifies", "injury_status", "flags"]
+SINGLE_FIELDS = ["ts", "game_id", "player_id", "market", "side", "line", "book", "odds",
+                  "hit_rate", "sample_size", "model_probability", "stake_fraction", "stake_amount"]
 PARLAY_FIELDS = ["ts", "size", "combined_probability", "combined_decimal_odds",
                   "stake_fraction", "stake_amount", "player_ids"]
 
@@ -23,8 +26,10 @@ class ShadowLogger:
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
         self._legs_path = self.directory / "legs.csv"
+        self._singles_path = self.directory / "singles.csv"
         self._parlays_path = self.directory / "parlays.csv"
         self._ensure_header(self._legs_path, LEG_FIELDS)
+        self._ensure_header(self._singles_path, SINGLE_FIELDS)
         self._ensure_header(self._parlays_path, PARLAY_FIELDS)
 
     @staticmethod
@@ -41,6 +46,19 @@ class ShadowLogger:
                leg.qualifies, leg.injury_status.value, flags]
         with self._legs_path.open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(row)
+
+    def log_single(self, staked: StakedLeg, now: float | None = None) -> None:
+        now = time.time() if now is None else now
+        leg = staked.leg
+        row = [now, leg.prop.game.id, leg.prop.player_id, leg.prop.market, leg.prop.side,
+               leg.prop.line, staked.book.value, staked.odds, leg.hit_rate, leg.sample_size,
+               leg.model_probability, staked.stake_fraction, staked.stake_amount]
+        with self._singles_path.open("a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(row)
+
+    def read_singles(self) -> list[dict]:
+        with self._singles_path.open(newline="", encoding="utf-8") as f:
+            return list(csv.DictReader(f))
 
     def log_parlay(self, staked: StakedParlay, now: float | None = None) -> None:
         now = time.time() if now is None else now

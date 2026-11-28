@@ -1,10 +1,11 @@
 import time
 
 from formengine.parlay.builder import Parlay
-from formengine.reporting.format import format_leg, format_staked_parlay
+from formengine.reporting.format import format_leg, format_staked_leg, format_staked_parlay
 from formengine.reporting.shadow_log import ShadowLogger
-from formengine.reporting.shadow_notify import SHADOW_PREFIX, notify_staked_parlay
+from formengine.reporting.shadow_notify import SHADOW_PREFIX, notify_staked_leg, notify_staked_parlay
 from formengine.schema import Book, Game, InjuryStatus, Leg, Odds, PropLine, SignalFlag, Sport, Team
+from formengine.staking.leg_stake import StakedLeg
 from formengine.staking.parlay_stake import StakedParlay
 
 GAME = Game(id="g1", sport=Sport.NBA, start_ts=time.time() + 3600,
@@ -23,6 +24,10 @@ def _leg(qualifies: bool = True) -> Leg:
 def _staked() -> StakedParlay:
     parlay = Parlay(legs=(_leg(), _leg()), combined_probability=0.4, combined_decimal_odds=3.5)
     return StakedParlay(parlay=parlay, stake_fraction=0.015, stake_amount=15.0)
+
+
+def _staked_single() -> StakedLeg:
+    return StakedLeg(leg=_leg(), book=Book.PAF, odds=1.9, stake_fraction=0.012, stake_amount=12.0)
 
 
 def test_format_leg_has_no_clv_language_and_shows_status() -> None:
@@ -73,3 +78,28 @@ def test_notify_staked_parlay_prefixes_shadow_and_calls_injected_sender() -> Non
     assert len(sent) == 1
     assert sent[0].startswith(SHADOW_PREFIX)
     assert "PARLAY" in sent[0]
+
+
+def test_format_staked_leg_shows_stake_odds_and_book() -> None:
+    text = format_staked_leg(_staked_single())
+    assert "SINGEL" in text
+    assert "12" in text
+    assert "1.90" in text
+    assert "paf" in text.lower()
+
+
+def test_shadow_logger_logs_singles(tmp_path) -> None:
+    logger = ShadowLogger(tmp_path)
+    logger.log_single(_staked_single())
+    rows = logger.read_singles()
+    assert len(rows) == 1
+    assert rows[0]["player_id"] == "pl1"
+    assert rows[0]["book"] == "paf"
+
+
+def test_notify_staked_leg_prefixes_shadow_and_calls_injected_sender() -> None:
+    sent = []
+    notify_staked_leg(_staked_single(), sender=sent.append)
+    assert len(sent) == 1
+    assert sent[0].startswith(SHADOW_PREFIX)
+    assert "SINGEL" in sent[0]

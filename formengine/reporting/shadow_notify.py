@@ -8,12 +8,19 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from ..staking.leg_stake import StakedLeg
 from ..staking.parlay_stake import StakedParlay
-from .format import format_staked_parlay
+from .format import format_staked_leg, format_staked_parlay
 
 Sender = Callable[[str], None]
 
 SHADOW_PREFIX = "[SHADOW] "
+
+
+def notify_staked_leg(staked: StakedLeg, sender: Sender) -> str:
+    message = SHADOW_PREFIX + format_staked_leg(staked)
+    sender(message)
+    return message
 
 
 def notify_staked_parlay(staked: StakedParlay, sender: Sender) -> str:
