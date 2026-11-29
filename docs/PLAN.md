@@ -205,6 +205,27 @@ bolag stöds med Paf som primär.
    mellan CI-körningar (actions/cache, unik nyckel -> alltid restore-keys-
    fallback; `JsonClient`:s egen mtime-koll avgör fräschhet så en gammal
    cache är ofarlig).
+
+   **Fortfarande avbruten efter trådpoolen (tredje riktiga körningen,
+   2026-11-29):** 189 ben loggade, fortfarande `cancelled`. Den riktiga
+   grundorsaken var aldrig nätverkslatens - det var `min_interval_s`
+   (artighetspausen) i sig, som gäller globalt per anropsSTART oavsett
+   trådantal. Med alla ligor globalt (användaren vill ha full bredd, t.ex.
+   MLS) blir antalet Kambi-anrop (matcher × 3 bolag) stort nog att även en
+   perfekt överlappad väntetid inte räcker - paceringen ensam närmar sig
+   25 minuters-gränsen. Presenterade tre alternativ för användaren
+   (lätta på paceringen / egen längre CI-budget / smalna av ligorna igen /
+   dela upp över flera körningar) - användaren bad om en rekommendation,
+   fick **dela upp över flera körningar** (ingen ökad risk mot Kambi, ingen
+   minskad bredd) och valde den. Löst genom liga-rotation: hela
+   liga-universumet (topp-5 + `settings.json`:s `playable_books`, 22 ligor
+   i ESPN-kod, `live_football.ESPN_LEAGUES`) delas upp i 4 "shards" baserat
+   på väggklockan (`current_shard_leagues()`, inget sparat tillstånd
+   behövs mellan CI-körningar) - varje 30-minuterscykel täcker bara EN
+   shard, så full bredd (inklusive MLS) täcks över ~2 timmar i stället för
+   varje cykel. `build_games_provider` filtrerar nu Kambis matcher mot den
+   här cykelns shard INNAN props hämtas (annars hade hela vinsten ätits
+   upp), inte bara i historik-uppslaget.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i

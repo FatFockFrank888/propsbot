@@ -69,13 +69,20 @@ def run(settings_path: Path, output_dir: Path) -> int:
 
     total_games = 0
     total_staked = 0
-    # Fotboll sist: Kambis "football/all" täcker ALLA ligor globalt (med
-    # avsikt - se live_football.py), vilket gör den klart dyrast i nätverkstid.
-    # NBA/hockey ska alltid hinna klart även om fotboll blir avbruten av
-    # CI-tidsgränsen (hände på riktigt 29/11, se formengine_shadow.yml).
+    # Fotboll kräver espn för liga-shard-filtreringen (live_football.py) -
+    # övriga sporter bygger matchlistan av kambi ensamt.
+    games_builders = {
+        "NBA": lambda: live_nba.build_games_provider(kambi)(),
+        "hockey": lambda: live_hockey.build_games_provider(kambi)(),
+        "fotboll": lambda: live_football.build_games_provider(kambi, espn)(),
+    }
+    # Fotboll sist: även med liga-rotation (se live_football.py) är den
+    # klart dyrast i nätverkstid. NBA/hockey ska alltid hinna klart även om
+    # fotboll blir avbruten av CI-tidsgränsen (hände på riktigt 29/11, se
+    # formengine_shadow.yml).
     for sport_name, live in (("NBA", live_nba), ("hockey", live_hockey), ("fotboll", live_football)):
         try:
-            games = live.build_games_provider(kambi)()
+            games = games_builders[sport_name]()
             props_provider = live.build_props_provider(kambi)
             logs_provider, minutes_provider = live.build_logs_and_minutes(espn, games)
             injury_provider = live.build_injury_provider(espn)
