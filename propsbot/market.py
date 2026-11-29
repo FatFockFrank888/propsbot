@@ -73,9 +73,41 @@ def _pois_pmf(lam: float, kmax: int = 15) -> np.ndarray:
     return np.exp(logp)
 
 
-def _outcome_probs(lh: float, la: float) -> tuple[float, float, float, np.ndarray]:
+def dixon_coles_tau(x: int, y: int, lam: float, mu: float, rho: float) -> float:
+    """Dixon & Coles (1997) lågmålskorrigering: oberoende Poisson underskattar
+    0-0/1-1 och överskattar 1-0/0-1 något i fotboll. `rho` är ligans/periodens
+    egna skattade korrelationsparameter - 0,0 ger exakt oberoende Poisson
+    (identisk med innan denna funktion fanns).
+
+    OBS tecken (lätt att blanda ihop): NEGATIVT rho (originalpapprets skattning
+    för engelsk fotboll var ca -0,1) höjer P(0-0) och P(1-1), sänker P(1-0) och
+    P(0-1) - det är den empiriska riktningen man vill ha. Positivt rho ger
+    motsatt effekt. Verifierat numeriskt, se tests/test_market.py.
+
+    Måste skattas mot egen historik innan den sätts till något annat än 0,0
+    i skarp drift - se docs/MODEL_AUDIT.md."""
+    if x == 0 and y == 0:
+        return 1.0 - lam * mu * rho
+    if x == 0 and y == 1:
+        return 1.0 + lam * rho
+    if x == 1 and y == 0:
+        return 1.0 + mu * rho
+    if x == 1 and y == 1:
+        return 1.0 - rho
+    return 1.0
+
+
+def _outcome_probs(lh: float, la: float, rho: float = 0.0) -> tuple[float, float, float, np.ndarray]:
+    """`rho=0,0` (standard) ger exakt tidigare beteende - oberoende Poisson,
+    ingen Dixon-Coles-korrigering. Sätt `rho` explicit för att slå på den,
+    se `dixon_coles_tau`."""
     ph, pa = _pois_pmf(lh), _pois_pmf(la)
     grid = np.outer(ph, pa)
+    if rho != 0.0:
+        for x in (0, 1):
+            for y in (0, 1):
+                grid[x, y] *= dixon_coles_tau(x, y, lh, la, rho)
+        grid = grid / grid.sum()
     home = np.tril(grid, -1).sum()
     away = np.triu(grid, 1).sum()
     draw = np.trace(grid)
