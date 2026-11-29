@@ -58,8 +58,16 @@ tas upp separat under NHL, eftersom det är den enda plats NHL-kod finns kvar.
   marknadsvikt är 0 sedan 15/11.
 - **Startelva:** Fungerar faktiskt - `fb_minutes.py` har CONFIRMED_XI/BENCH/
   UNKNOWN-status med spärr (`lineup_required=True` för props, 55 min fallback-väntan).
-- **Dokumentationskonflikt hittad:** `strength.py` säger 1u = 0,2 % av kassan,
-  CLAUDE.md säger 1u = 1 %.
+- **Rättat efter närmare granskning (var INTE en bugg):** `strength.py`:s
+  `U = 0,002` och `live.py`:s egna `UNIT = 0,002` är ett internt skalfaktor-
+  implementationsdetalj som aldrig ändrades - och ska inte ändras. Den riktiga
+  insatsen (`live_stake`/`d.stake`, en andel av kassan) räknas likadant som
+  innan 24/11. Det som ändrades 24/11 var bara VISNINGS-enheten: notisens
+  `u_new = u_old × 0,2` (`free_scan.py:679`) omskalar bara den VISADE
+  enhetssiffran så den läses rätt under den nya "1u = 1 %"-konventionen -
+  den faktiska risken per spel är orörd. CLAUDE.md:s "1u = 1 %" beskriver
+  alltså visningskonventionen, inte en ändrad risknivå. Ingen kodändring
+  behövs eller rekommenderas här.
 
 ### Delad matte-infrastruktur (`propsbot/quant/`, sport-oberoende)
 Redan på plats och mer sofistikerad än CLV-eran antydde: devigging (power/
@@ -98,12 +106,21 @@ Google Sheet (`sheet/propsbot_ark.gs`) läser dem via `IMPORTDATA(...&v=timestam
    lågkostnads-ersättning redan på plats.
 
 ### NHL
-1. **Koppla in redan skriven kod (hög prioritet, nästan gratis):** `stats/hockey.py`:s
-   rate/60-opponent-factor-Poisson-modell är REDAN SKRIVEN men oanvänd i
-   `live_hockey.py`. Att koppla in den är den enskilt billigaste uppgraderingen
-   i hela denna audit.
-2. **Fixa `logs_provider`-buggen** (marknadsfilter saknas) - måste göras INNAN
-   någon rate-modell byggs ovanpå, annars blandas stats.
+1. **Rättat efter närmare granskning:** `stats/hockey.py` är INTE ett bortglömt
+   quick-win att "bara koppla in" - `evaluate_leg` (`stats/evaluate.py`) använder
+   ren empirisk träffandel (`hit_rate.py`) för ALLA tre sporter, och
+   `stats/football.py` är LIKA oanvänd som `stats/hockey.py`. Det är ett
+   medvetet, enhetligt designval i formengine (hela poängen var att lämna
+   parametriska modeller för ren historisk statistik), inte en NHL-specifik
+   lucka. Att införa ett eget rate/60-Poisson-spår för NHL (eller lägga till
+   kontextmultiplikatorer generellt) är en RIKTIG arkitekturändring som
+   förtjänar sin egen Mål/diagnos/plan-presentation - inte något att bulta in
+   under ett brett godkännande.
+2. **Ingen `logs_provider`-bugg kvar att fixa:** `live_nba.py`, `live_football.py`
+   OCH `live_hockey.py` har alla exakt samma mönster (`logs_provider` ignorerar
+   `market`-parametern) - inte ett hockey-specifikt missat marknadsfilter.
+   `hit_rate.hit_rate_windows` filtrerar redan internt på `stat`, så det är
+   konsekvent och ofarligt i alla tre, inte en bugg att fixa.
 3. **MoneyPuck publika CSV:er (hög prioritet för xG):** MoneyPuck erbjuder
    faktiskt GRATIS nedladdningsbara CSV:er (skater/goalie/team xG och
    skottdata) - det är rimligt att hämta DESSA färdiga xG/GSAx-tal direkt
@@ -122,10 +139,16 @@ Google Sheet (`sheet/propsbot_ark.gs`) läser dem via `IMPORTDATA(...&v=timestam
    över säsonger. Inte rimligt med dagens gratis-endpoints.
 
 ### Fotboll
-1. **Dixon-Coles tau-korrigering (högst prioritet, billigast, störst gap):**
-   dagens Poisson-grid saknar HELT lågmål-korrigeringen (0-0/1-0/0-1/1-1).
-   Det är en ren matte-tillägg på en handfull rader i `market.py`, testbar
-   direkt mot kända referensvärden - kräver ingen ny data.
+1. **Dixon-Coles tau-korrigering - IMPLEMENTERAD som opt-in (2026-11-29):**
+   `dixon_coles_tau()` + ett `rho`-argument på `_outcome_probs()` i
+   `propsbot/market.py`, default `rho=0,0` (exakt tidigare beteende,
+   bevisat identiskt i test). Testad mot referensformeln och mot den
+   empiriskt korrekta riktningen (negativt rho höjer P(0-0)/P(1-1)) -
+   se `tests/test_market.py`. **INTE påslagen i skarp drift** - `rho` måste
+   skattas mot vår egen historik innan den sätts till något annat än 0, annars
+   gissar vi en magisk konstant på riktiga pengar. Nästa steg (kräver eget
+   godkännande): skatta `rho` per liga ur historiska resultat, validera med
+   `quant/walk_forward.py` innan den eventuellt kopplas in i `lambdas_from_1x2_total`.
 2. **Egen tidsviktad lagstyrka (medel, meningsfullt):** idag är Pinnacles egna
    odds HELA grunden för matchlinje-lambdas (ingen egen historik-anpassning).
    En riktig decay-viktad attack-/försvarsstyrka per lag (samma mönster som
