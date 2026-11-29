@@ -11,7 +11,15 @@
 2. Var kritisk och oberoende. Försvara inte trösklar som data motsäger. Ändra inte trösklar på ROI ensamt (brus), använd CLV + ROI och minst ~150 avgjorda.
 3. Inga falska notiser, inga skrivningar till skarpt Sheet/data-gren från tester. Telegram testas bara torrt.
 4. `settings.json` är enda sanningen för parametrar. Uppdatera PARAMETRAR.md/README när värden ändras.
-5. Commit/push bara på uppdragets gren. Ingen PR utan begäran.
+5. Commit/push direkt till `main` (28/11: inget gren+PR-steg längre – ändringar ska gå live direkt, användaren vill inte klicka merge varje gång).
+
+## Arbetssätt för större uppgifter (fr.o.m. 29/11)
+1. **Underagenter**: för bred research, oberoende delproblem eller flera perspektiv samtidigt - kör flera Claude-sessioner/subagents parallellt ("Launch X sub-agents to handle this") istället för att göra allt sekventiellt själv.
+2. **Skriv en implementation spec innan större bygge**: en detaljerad plan (mål, avgränsning, beslut) innan kod skrivs, så fel antaganden fångas tidigt istället för i efterhand.
+3. **Intervjua mig**: för oklara/komplexa uppgifter - ställ frågor för att få fram kraven innan specen skrivs, sammanfatta tillbaka som en spec för godkännande (samma princip som Regel 2 ovan, men med frågor istället för att gissa).
+4. **Verifiera innan bygge (tre lager)**: uppdaterad CLAUDE.md/dokumentation, rätt verktyg påslagna, och tydliga punkter där en människa måste validera innan något går vidare (särskilt skarpa ändringar, se Regel 1-3 ovan).
+5. **Bygg en skill utifrån en konversation**: när ett arbetssätt upprepas, destillera det till en återanvändbar skill (med en "gotchas"-sektion) istället för att återupprepa samma instruktioner varje gång.
+6. **Automatisera med stor försiktighet**: bara uppgifter som inte kräver "smak"/omdöme och där 80 %-bra resultat är acceptabelt. Annars: AI som stöd i processen, inte full automation.
 
 ## Fakta om repot
 - Fotboll + NBA. NHL borttagen 12/11 (för hög p mot Kambi). Notiser: Telegram + ntfy (`propsbot/notify.py`).

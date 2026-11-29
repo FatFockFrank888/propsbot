@@ -18,11 +18,7 @@
   "regions": "uk,eu",
   "bookmakers": [],
   "playable_books": [
-    "svenskaspel",
-    "betmgm",
-    "expekt",
-    "atg",
-    "unibet"
+    "paf"
   ],
   "sharp_book": "pinnacle",
   "kambi_hint_prefixes": [
@@ -238,6 +234,7 @@
   "football_kelly_scale": 0.5,
   "sides_lineup_gate": false,
   "sides_enabled": true,
+  "fouls_enabled": true,
   "sides_live": false,
   "sides_markets": [
     "1x2",
@@ -264,7 +261,7 @@
   "lineup_lookup_minutes": 150,
   "sides_low_limit": 2000,
   "sides_low_limit_extra_edge": 0.01,
-  "sides_extra_leagues": true,
+  "sides_extra_leagues": false,
   "sides_extra_hours": 12,
   "sides_extra_max_events": 150,
   "live_odds_window": [
@@ -294,6 +291,11 @@
   "tier_2u_edge": 0.09,
   "tier_3u_edge": 1.0,
   "tier_3u_max_edge": 0.2,
+  "tier_stake_min_kr": 15.0,
+  "tier_stake_mid_kr": 30.0,
+  "tier_stake_max_kr": 45.0,
+  "parlay_stake_min_kr": 10.0,
+  "parlay_stake_max_kr": 20.0,
   "tier_notify_max_age_s": 3600,
   "nba_sides_enabled": true,
   "nba_sides_min_edge": 0.03,
@@ -315,10 +317,7 @@
   ],
   "corners_half_life_days": 120,
   "corners_shrink_k": 6.0,
-  "tier_notify": [
-    "A",
-    "B"
-  ],
+  "tier_notify": [],
   "tier_ntfy_topic": "propsbot-tier-ab-8f44db",
   "live_ntfy_topic": "propsbot-live-28c022",
   "oddsvakt_on": true,
@@ -348,5 +347,10 @@
   ],
   "oddspapi_schedule_ttl_h": 24,
   "model_level": "marknad",
-  "consensus_margin_auto": true
+  "consensus_margin_auto": true,
+  "formengine_kelly_fraction": 0.15,
+  "formengine_max_stake_fraction_per_parlay": 0.02,
+  "formengine_max_daily_exposure_fraction": 0.06,
+  "formengine_shadow_ntfy_topic": "",
+  "parlay_on": false
 }

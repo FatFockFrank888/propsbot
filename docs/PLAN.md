@@ -1,244 +1,261 @@
-# PLAN – marknadsankrad residualmodell (granskning av `docs/MODEL_SPEC.md`)
+# Plan: Nytt spelanalyssystem & spelmotor från scratch ("Formmotorn")
 
-2026-11-26. Ingen kod är ändrad. Planen följer Regel 2 (Mål, Kritisk diagnos, Valt upplägg + förkastade alternativ,
-Risker, Byggplan) och **väntar på godkännande**. Fotbollens spelarprops har en egen plan: `docs/PLAN_FOOTBALL_PROPS.md`.
-Siffrorna kommer från grenen `data` (ögonblicksbild 26/11) och testsviten (250 gröna).
+> Ersätter den gamla CLV/edge-baserade planen, se `docs/archive/PLAN_CLV_ERA.md` och
+> `docs/archive/PLAN_FOOTBALL_PROPS_CLV_ERA.md` för historik. Denna plan är godkänd
+> av användaren 2026-11-28 och styr ombyggnaden av `formengine/`.
 
-## Status 2026-11-26
+## Kontext
+Propsbot är en live produktionsbot (cron var 10:e minut via `.github/workflows/bevaka.yml`,
+riktiga Telegram/ntfy-notiser, publicering till `data`-grenen → Sheet) vars kärnlogik är
+byggd kring CLV/edge mot marknaden (`clv_signal.py`, `skarp_clv.py`, `skarp_bakat.py`,
+`oddsvakt.py`, CLV-rader i `msg.py`). Beslut: lämna CLV/edge-jakt helt och bygga en ny
+motor som enbart värderar spel utifrån historisk träffsäkerhet, förväntade minuter/speltid,
+skade- och rotationskontext och matchbild – med en strikt 2-/3-legs parlaymotor och låg
+fractional Kelly med hårda tak.
 
-| Fas | Status | Filer |
-|---|---|---|
-| 1 Devig | klar | `propsbot/quant/devig.py`, `tests/test_quant_devig.py` |
-| 2 Walk-forward | klar | `propsbot/quant/walk_forward.py`, `tests/test_quant_walk_forward.py` |
-| 3 Dataset | klar | `propsbot/quant/dataset.py`, `tests/test_quant_dataset.py` |
-| 4 Residual + kalibrering | klar | `propsbot/quant/residual.py`, `calibration.py`, `tests/test_quant_residual.py` |
-| 5 Spridning | klar | `propsbot/quant/dispersion.py`, `tests/test_quant_dispersion.py` |
-| 6 Kelly | klar, skugga i tiers (`kelly_pct`, `kelly_u`) | `propsbot/quant/kelly.py`, `tests/test_quant_kelly.py`, `tests/test_quant_shadow.py` |
-| 7 Utvärdering | klar, körd på NBA | `propsbot/quant/evaluate.py`, `tools/quant_report.py`, `KVANTRAPPORT_NBA_2026-11-26.md` |
-| 8 Skugginkoppling NBA (p_resid) | byggs inte (grinden ej uppfylld) | Både den linjära residualen (+0,0032, CI över 0) och LightGBM är sämre än eller lika med marknaden. Utvärderingen 3/12 kör om testet |
-| 9 LightGBM | klar offline, ingen produktion | `propsbot/quant/residual_gbm.py` (valfri lightgbm), `tools/gbm_experiment.py`, `tests/test_quant_residual_gbm.py` (hoppas över utan lightgbm). 5 374 ben / 44 matcher: +0,0014 mot marknaden (CI −0,006 … +0,011) |
+Beslutat i dialog med användaren:
+- **Sporter:** NBA + fotboll + NHL byggs **alla direkt** (NHL återinförs trots att den
+  stängdes av 12/11 för hög marginal mot Kambi – marginalen omvalideras mot de bolag som
+  faktiskt används innan NHL-ben går live).
+- **Bolag:** Paf (~90 % av spelet), Svenska Spel, ATG. Allt kontrolleras noga – riktiga
+  pengar ligger på dessa tre.
+- **Återbruk:** Ny modulstruktur/namngivning, inget CLV-språk eller CLV-kopplad kod kvar –
+  men ren sport-agnostisk matte (devigging, kalibreringskurvor, walk-forward-split,
+  Poisson/NB-över-sannolikhet, blowout-minutmodell) porteras in omskriven och nytestad,
+  inte återuppfunnen från noll.
+- **Gammal data:** Arkiverad i branchen `archive/clv-era-data-2026-11-28` (snapshot av
+  `data`-grenen som den såg ut 2026-11-28, inkl. `benlogg_avgjorda.json`, `bokforing_*.json`,
+  `espn/*`, `diagnos/*`, `site/csv/*`). Den **skarpa `data`-grenen rensas inte förrän vid
+  skarp övergång (Fas 6)** – den gamla boten kör fortfarande live däremellan och måste
+  fungera utan avbrott tills `formengine` är shadow-validerad.
+- **Lansering:** Shadow/dry-run-period med full insyn i allt motorn tar fram (inga riktiga
+  notiser/insatser) innan den kopplas in i `bevaka.yml` på riktigt.
+- **Namn:** Arbetsnamn **"Formmotorn"**, paket `formengine/`.
 
-Ändrat kriterium i fas 4: "brusfeatures ger |medel delta_logit| < 0,02" byttes mot "< 3 standardfel för interceptet".
-0,02 låg under samplingsbruset (SE ≈ 0,017 vid n = 15 000). Log-loss-villkoret står kvar.
+## Mål
+En ny motor (`formengine/`) som för NBA, fotboll och NHL rankar och staplar
+**singlar** (uppdaterat beslut 2026-11-28, se Fas 3 – ursprungsplanen var enbart
+2-/3-legs parlayer), poängsatta på träffsäkerhet/förväntade minuter/skaderotation/
+matchbild (ingen CLV/edge/closing-line-logik eller -terminologi någonstans i kod
+eller notiser), staplade med låg fractional Kelly och hårda tak per ben och per dag
+– körd mot Paf/Svenska Spel/ATG, lanserad i full insyn-shadow-läge innan skarp drift.
+Parlaybyggaren (2-/3-legs) finns kvar som valfritt tillägg, inte huvudprodukten.
 
-## 0. Sammanfattning
+## Kritisk diagnos
+- Repot är inte ett tomt blad: `propsbot/quant/` har kalibrering (Platt/isotonisk),
+  dispersion (negbinom), walk-forward-split och Kelly-matte som i grunden är ren statistik,
+  inte CLV-specifik. `propsbot/nba_minutes.py` har en fristående blowout-riskmodell
+  (`p_blowout`, `blowout_minutes`) och `propsbot/player_model.py` har Poisson/NB-över-
+  sannolikhet (`poisson_over`, `nb_over`, `prob_over`) – värda att porta rent.
+- CLV/edge-logiken är koncentrerad och identifierbar: `clv_signal.py`, `skarp_clv.py`,
+  `skarp_bakat.py`, `oddsvakt.py`:s larm-trigger, `parlays.py`:s anrop till
+  `quant_kelly.stake`, CLV-raderna i `msg.py`, samt `evaluate.py`:s `clv_pp`/`promote`.
+  Går att rensa bort riktat.
+- Dagens parlaybyggare (`parlays.py:62`) tillåter 2–4 ben och saknar helt
+  korrelationskontroll – måste byggas nytt oavsett återbruksbeslut.
+- Insatslogiken har redan glidit från CLAUDE.md:s dokumenterade platta "tier/enhet"-modell
+  till kontinuerliga kr-belopp (commits 28/11) – nya staking-modulen räknar rakt i
+  bankroll-%, ingen återinförd tier/enhet-abstraktion.
+- Kodens bolagsadaptrar (Kambi/Pinnacle/Odds API) mappar inte uttryckligen mot de verkliga
+  bolagen (Paf/Svenska Spel/ATG). `data`-grenens `diagnos/kambi_paf_*` och
+  `diagnos/kambi_svenskaspel_*` visar att Paf och Svenska Spel redan nås via Kambis
+  plattform i dagens kod – återanvänds som referens för adapter-spiken, inte rakt av.
+  ATG saknar motsvarande diagnosfil och behöver en egen spike.
+- NHL stängdes av för en specifik, dokumenterad kvantitativ anledning (för hög marginal
+  mot Kambi). Att bygga den tillbaka kräver att marginalen omtestas specifikt mot
+  Paf/Svenska Spel/ATG.
 
-Stora delar av specen finns redan: power-devig, negativ binomial, en marknadsankrad logit-blandning, CLV mot skarp
-stängning och ¼ Kelly. Det verkliga gapet ligger inte i LightGBM. Det ligger på fyra andra ställen:
-
-1. **Marknadens p för Kambi är ensidig och troligen för hög.** Konsensusspåret visar p 43,6 % mot utfall 37,3 %
-   (n = 51, för litet för en slutsats men åt samma håll som tidigare). Att anta en hold på 7–9 % som specen gör
-   räcker inte. Marginalen måste skattas.
-2. **Insatsen tar inte hänsyn till oddset.** Tiers ger 1/2/3u efter edge. Mätt på 1 209 tier-spel är insatsen
-   0,6 × ¼ Kelly vid odds 1,4–2, men 2,3 × ¼ Kelly vid odds 3–6,5. Vi överspelar långa odds och underspelar korta.
-   Dessutom saknas matchtak sedan 18/11, och 3u = 3 % ligger över specens tak på 2–2,5 %.
-3. **Det finns för lite data för en trädmodell.** NBA har cirka 1 150 avgjorda rader, men bara 623 med både `p_modell`
-   och `p_marknad` och 332 med faktorfält. Fotbollens benlogg har 0 avgjorda (start 25/11). LightGBM med 10+ features
-   på några hundra rader per marknad lär sig brus.
-4. **Valideringen har ingen gemensam ram.** Varje modul har sin egen hållout på "nyaste 30 %"
-   (`nba_kalibrering.py:40`, `benlogg.py`). Ingen delning grupperar per match, och inget test bevisar att data inte läcker.
-
-Rekommendationen är att bygga specens struktur som ett **delpaket `propsbot/quant/`** i skuggläge:
-devig → walk-forward → logit-linjär residual med offset (= `init_score`) → Platt-kalibrering → Kelly.
-LightGBM och isotonisk kalibrering kommer in bakom en n-grind när datan räcker.
-
----
-
-## 1. Gap- och konfliktgranskning
-
-| # | Specen | Vårt nuläge (fil:rad) | Bedömning | Stöder flödena det? |
-|---|---|---|---|---|
-| 1 | Power-devig för tvåsidiga par | `market.py:34` `devig_power` (bisektion av k i [0,5; 3]). Används för Pinnacle-par (`market.py:208`), NBA-kombinationer (`nba.py:282`) och stege-k (`line_adjust.py:57`, `min_power_k_shots` = 1,2) | **Finns.** k returneras inte, inget skydd mot odds ≤ 1, n = 1 eller summa < 1 (arb), och inget test för n > 2 | Ja för Pinnacle, DK/bet365 (OddsPapi) och tvåsidiga Kambi-linjer |
-| 2 | Ensidiga priser (ingår inte i specen för de generella propsen) | `market.py:157` marginalkurva m(odds) = bas + lutning·(odds−2). `estimate_one_sided_margin` (ridge mot prior). Pinnacle ensidigt fast 1,04 (`market.py:31`). Konsensusmarginal 7 % kalibreras i `benlogg.py` | **Konflikt med specens antagande.** De flesta spelbara Kambi-priserna är ensidiga ("2+ skott"), så power-metoden går inte att använda på dem. Den antagna marginalen verkar för låg (punkt 1 i §0) | Kalibrering mot utfall finns i benloggen, men n = 0 avgjorda |
-| 3 | `base_logit` = marknadens no-vig-logit | `prop_market_prob` (`market.py:197`) blandar Pinnacle och Kambi i logit med vikter. NBA-stacken `nba_minutes.py:163` = σ(a + b_m·logit p_modell + b_k·logit p_marknad) | **Finns som linjär variant.** Prior (0, 0, 1) motsvarar "lita på marknaden" (400 obs). Det är specens residualidé med en linjär modell i stället för träd | — |
-| 4 | LightGBM med `init_score` | Inte installerat (`requirements.txt`: numpy, pytest, openpyxl) | **Saknas, och bör inte vara först** (§2.3) | Data: NBA cirka 330–620 rader med features, fotboll 0 |
-| 5 | NB med α skattad ur residualer | Spelarprops: fast `NB_SHAPE` skott 6 / SOT 10 (`player_model.py:33`), fouls 8 (`fouls.py`), NBA `NB_R` fast per marknad (`nba.py:229`). Hörnor: r skattas ur residualer (`corners.py:140`). Mål/assist Poisson | **Delvis.** Fördelningen är diskret. Det som saknas är skattad α per marknad för spelare | Ja: ESPN-box (NBA), FotMob/ESPN (fotboll) |
-| 6 | "Inte Gauss" | Gauss används bara för minuter (avkortad normal + Gauss–Hermite, `nba_minutes.py:87`) och NBA-marginal (`nba_minutes.py:57`). Kombinationer: momentmatchad NB (`nba.py:285`) | **Ingen konflikt.** Antal räknas aldrig som normalfördelade | — |
-| 7 | Minuter/TOI | NBA: minuter ~ N(m, sd), utklassningsjustering, `r_conditional` som undviker dubbelräknad varians (`nba_minutes.py:81`), skuggläge. Fotboll: takt per framträdande (start 1, inhopp 0,35, `player_model.py:113`), ingen förväntad minut. Grind: bekräftad elva (`lineups.py:121`, `lineup_required` true) | **Konflikt för fotboll** (per framträdande, inte per 90 × förväntade minuter). NBA ligger före specen | Fotboll: ESPN-produktionen saknar minuter. FotMob har `minutes_played` (används bara i `tools/backtest_fotmob.py`) |
-| 8 | Isotonisk på OOS-veck | Platt/logit-linjär överallt: `benlogg.py` PRIOR_CAL (a + b·logit p), `nba_kalibrering.py:129`, `fit_stack` | **Avvikelse, men vi har rätt** vid nuvarande n (§2.4) | — |
-| 9 | Walk-forward, train_end < val_start < test_start | Ad hoc: "nyaste 30 %" (`nba_kalibrering.py:40`), stacken skattas och används på nästa skanning (framåtriktad), backtest med datumdelning (val 1–14/10, test 15/10+) | **Gap:** ingen gemensam delare, ingen gruppering per match/dag, ingen embargo, inget läckagetest | — |
-| 10 | Log-loss + CLV | Log-loss och Brier i `benlogg.py:85-92` och `nba_eval.py`. CLV mot skarp stängning `skarp_clv.py` (Pinnacle/DK, `clv_skarp_pp`), stängningsarkiv `stangning_arkiv/*.jsonl` | **Finns.** CLV är vårt starkaste mått (styrkan bygger på det, `strength.py`) | Ja |
-| 11 | EV = p·o − 1 | `decision.py:27` | **Finns** | — |
-| 12 | EV-trösklar 3,5 % likvid / 6 % nisch | Tier C 4 %, B 5 %, sides 3 %, hörnor 5 %, `min_edge_all` 6 %, live 7 % (`settings.json`) | **I stort sett i linje.** Ändras inte utan CLV + ROI och ≥ 150 avgjorda (CLAUDE.md) | — |
-| 13 | p_cal − p_market ≤ 0,12 | Tak i EV-enheter: `max_plausible_edge` 0,25, `tier_max_edge` 0,25, `sides_max_edge` 0,15, `live_max_edge` 0,2 | **Olika enheter.** 0,12 i p vid odds 2 motsvarar EV 0,24. Ett p-tak är mer konsekvent över oddsnivåer | — |
-| 14 | ¼ Kelly, tak 2–2,5 %, matchtak | `decision.py:38` ¼ Kelly, tak 2 %, matchtak 5 % (`config.py:122-124`), men bara i den gamla kedjan/exporten. **Live**: styrka → 1–10u à 0,2 % (`strength.py`). **Tiers**: 1/2/3u à 1 % efter edge (`tiers.py:251`), inget matchtak (sedan 18/11) | **Konflikt** (§0 punkt 2). Ett ben per spelare och familj finns (`decision.py:89`, `test_one_per_player.py`) | — |
-| 15 | NHL | Borttagen 12/11 | **Utgår** | — |
-| 16 | Google Sheets | Sheet läser `site/csv/*.csv` från grenen `data` via IMPORTDATA (`sheet/propsbot_ark.gs:57`). Inga direkta skrivningar | Nya fält (p_resid, p_cal, kelly_u) blir nya CSV-kolumner, ingen ändring i arket behövs utom visning | Ja |
-
-**Specens krav som flödena inte stöder i dag:**
-- Tvåsidiga priser för de flesta spelbara Kambi-props (bara ensidiga "X+").
-- Projekterade elvor med P(start) (vi har bara bekräftade elvor från FotMob/ESPN nära avspark).
-- Minuter per spelare och match i produktionsflödet för fotboll (bara i backtestverktyget).
-- Positionsfördelad motståndarstatistik (kräver per-spelare-data för motståndarnas motståndare).
-- Hörnfeatures som korsningar och blockerade skott (football-data.co.uk har bara skott, skott på mål och hörnor).
-- Set-piece-ansvar (ingen källa).
-- Tillräcklig historik för LightGBM.
-
----
-
-## 2. Kritik av specen (det vi bör ändra före bygget)
-
-1. **Fel sport.** NHL utgår. NBA, där minutmodellen, faktorerna och stacken redan finns, saknas. Specens "TOI" motsvaras
-   av NBA-minuter, och den delen är redan byggd i skuggläge.
-2. **Vilken marknad är ankaret?** Specen säger "marknadens p" men skiljer inte mellan den skarpa referensen
-   (Pinnacle/DK) och det spelbara bolaget (Kambi). Ankaret ska vara den **skarpaste tillgängliga p vid bokningstillfället**,
-   med källan som feature. Edgen mäts mot det spelbara priset. Med Kambi som ankare lär sig modellen Kambis fel, vilket
-   är vår edge, men då blir ensidig marginal (§1 rad 2) den kritiska punkten.
-3. **Målvariabeln.** Utfallet (över/under) är mycket brusigt: en Brier-skillnad på 0,002 kräver tusentals rader.
-   **Skarp stängning (logit p_close − logit p_open) som extra mål** ger mycket mer information per rad, och vi har
-   stängningar för nästan alla rader (`skarp_stang_p` 1 158 av 1 214 i NBA). Rekommendation: träna residualen mot
-   stängningen först och utvärdera mot utfall och CLV.
-4. **Isotonisk regression vid litet n** ger trappsteg. Platåer och kanter skapar falska edges precis där p hoppar.
-   Platt/logit-linjär med prior är bättre under ungefär 2 000 rader per marknad. Isotonisk bara bakom en n-grind.
-   Kalibrera inte två gånger: ett lager räcker.
-5. **Dubbelräknad spridning.** α skattad på råa antal innehåller redan minutvariansen. Om man sedan blandar över
-   minutscenarier räknas den två gånger. Vi löser det med `r_conditional`. Specen måste säga det.
-6. **Läckage som specen inte nämner.** (a) `p_market` måste vara priset vid prognostillfället, aldrig stängningen.
-   (b) Flera rader per spelare och match (linjer/marknader) är korrelerade och måste ligga i samma veck (gruppera per
-   `match_id`). (c) Rullande features (`traff_l5` m.fl.) ska ha `prognos_ts` < avspark. Det bokförs redan och ska testas.
-7. **Push och void.** Heltalslinjer (hörnor, AH, vissa NBA-linjer) har push-sannolikhet. Kambi gör spelarprops
-   ogiltiga om spelaren inte spelar. p ska alltså vara villkorad på att spelaren spelar, och EV ska räknas på
-   (vinst, förlust, push).
-8. **Kelly med osäkert p.** ¼ Kelly förutsätter ett kalibrerat p. Konsensus-p är bevisat för högt (§0). Kelly på ett
-   för högt p överspelar systematiskt. Krymp först (p_cal), sätt insats sedan. Korrelerade ben (samma match)
-   behöver gemensamt tak, se fotbollsspecen (0,65× och 3,5 %).
-9. **Ett outliertak i p-enheter** (0,12) är bättre än våra EV-tak, men ska vara en grind ("manuell kontroll"), inte
-   en tyst bortfiltrering. Annars missar vi skadenyheter, det enda fall där stora avvikelser är riktiga.
-10. **Strukturen.** Toppnivåmappar (`features/`, `models/` …) krockar med paketet `propsbot/` och `propsbot/models.py`
-    (dataklasser). Använd `propsbot/quant/` i stället.
-
----
-
-## 3. Valt upplägg och förkastade alternativ
-
-**Valt:** `propsbot/quant/` med rena funktioner (bara numpy), fullt testade, som **kopplas in i skuggläge**. De loggar
-nya fält i befintliga bokföringar (`nba_modelltest.json`, `bokforing_ben_alla.json`) och påverkar inte LIVE eller
-notiser. Befintliga funktioner (`devig_power`, `kelly_stake`, `nb_over`) flyttas inte. `quant` återanvänder dem, så
-inget i produktionen byter beteende förrän ett separat godkännande.
+## Valt upplägg + förkastade alternativ
+**Valt:** Ny paketstruktur `formengine/` med helt ny namngivning/filosofi. Ren matematik
+(devig, kalibrering, walk-forward-split, blowout-minuter, Poisson/NB-över) porteras in
+omskriven och nytestad under nya namn; all CLV-kopplad logik, triggning och notistext
+skrivs bort helt. Lansering i shadow-läge med fullständig loggning innan skarp inkoppling
+i `bevaka.yml`. Gammal historik arkiverad (branch `archive/clv-era-data-2026-11-28`),
+skarpa `data`-grenen rensas först vid cutover. Alla tre sporter byggs från start; alla tre
+bolag stöds med Paf som primär.
 
 **Förkastat:**
-- *LightGBM direkt i LIVE:* för lite data, och nytt beroende i Windows-körningen (`start.bat`). Kommer som valfritt
-  skuggsteg (fas 6) bakom importgrind och n-grind.
-- *Skriva om `market.py`/`decision.py` till specens mappar:* stor diff utan ny funktion och risk för regressioner
-  i 250 tester.
-- *Isotonisk som standard:* se §2.4.
-- *Ändra tier-trösklar nu:* CLAUDE.md kräver CLV + ROI och ≥ 150 avgjorda. Fas 5 loggar bara Kelly-förslaget bredvid.
+1. *Patcha befintliga moduler på plats.* Förkastat – CLV-logik och "edge"-språk är vävt
+   in i `tiers.py`/`msg.py`/`parlays.py`, och användaren bad explicit om en ny motor.
+2. *100 % bokstavlig omskrivning av även ren matte.* Förkastat – användaren gav explicit
+   mandat att behålla vad som går att behålla; ren matte skrivs om rent och nytestat
+   under nya namn, återuppfinns inte i onödan.
+3. *Direkt hård övergång samma dag.* Förkastat – användaren valde shadow-period med full
+   insyn.
+4. *Hålla NHL utanför tills vidare.* Förkastat – användaren valde att bygga alla tre
+   sporter direkt; risken hanteras genom specifik marginal-omvalidering innan NHL-ben
+   går live.
+5. *Rensa `data`-grenen direkt nu.* Förkastat av mig som genomförande-detalj (ej user-
+   vald) – boten kör fortfarande skarpt på den grenen och skulle bara återskapa gamla
+   data på nästa cron-körning. Rensningen hör till Fas 6, efter cutover.
 
-## 4. Risker
+## Risker
+- **Verklig pengarisk:** Tre skarpa bolag (Paf 90 %, Svenska Spel, ATG) – buggar i
+  Kelly/stake-tak kan kosta riktiga pengar. Mitigering: shadow-period, hårda tak i kod
+  (inte bara konfig), enhetstester på all stake-matte innan något kopplas till notiser.
+- **NHL-återkomst:** Risk att återinföra samma marginalproblem som 12/11. Mitigering:
+  explicit marginal-check mot de tre faktiska bolagen innan NHL-ben tillåts.
+- **Avbrott i den körande boten:** Fas 0–5 får inte störa dagens live-drift (notiser,
+  `data`-gren, Sheet). Mitigering: `formengine` byggs som fristående paket som inte
+  importeras av `propsbot/__main__.py`/`bevaka.yml` förrän Fas 6.
+- **Bolagsadaptrar okända för ATG:** Paf/Svenska Spel verkar nås via Kambi idag (se
+  `diagnos/kambi_paf_*`), ATG saknar motsvarande spår. Mitigering: tidig, egen
+  adapter-spike för ATG innan resten av byggplanen låses i detalj.
+- **Korrelationsmodellering är heuristisk:** Risk för missad korrelation mellan ben.
+  Mitigering: konservativa, konfigurerbara regler + dokumenterad begränsning.
+- **Borttappad marknadssanity-check:** Utan CLV tappas en billig "håller marknaden med
+  oss"-signal. Mitigering: kalibrering (Platt/isotonisk) + log-loss/Brier/ECE-backtest
+  blir huvudmått på modellkvalitet istället för CLV.
 
-- **Överanpassning på små n.** Motverkas med prior mot marknaden, n-grindar och gruppvis walk-forward.
-- **Skuggfält som läcker in i LIVE.** Test som säkrar att `stake`/`units` är oförändrade när `quant` är påslaget.
-- **Skrivningar till skarp data från tester.** Alla tester på `tmp_path`, inga nätanrop (CLAUDE.md regel 3).
-- **Prestanda.** Gauss–Hermite × NB per rad är redan billigt. LightGBM-inferens bara i skugga.
-- **Parameterdrift.** Nya parametrar i `settings.json`, PARAMETRAR.md och README uppdateras i samma commit (regel 4).
+## Byggplan
+0. **Arkiv & scaffolding** ✅ *(klar)* – Snapshot av `data`-grenen i branchen
+   `archive/clv-era-data-2026-11-28`. Skelett för `formengine/` med gemensamt schema
+   (`Game`/`Team`/`PlayerStatus`/`PropLine`/`Odds`/`InjuryStatus`/`GameLog`/`Leg`) för
+   NBA/fotboll/NHL. Gamla planeringsdokument flyttade till `docs/archive/`.
+1. **Dataadaptrar** ✅ *(matchlistor, NBA-props, skadestatus, NBA-gamelogs – klart)* –
+   `KambiAdapter` (Paf/Svenska Spel/ATG, samma öppna flöde, bekräftat mot
+   `diagnos/`-filerna på data-grenen) och `EspnAdapter` (NBA/NHL/fotboll-schema +
+   skadestatus + lagets avslutade matcher + boxscore). `nba_boxscore.py` omvandlar
+   ESPN:s boxscore till `GameLog` (bas-stats + pra/pr/ra/pa) och komponerar en
+   konkret `logs_provider` (`recent_game_logs_for_team`) åt `pipeline/engine.py`.
+   Fotboll har nu samma täckning (`football_markets.py`, `football_boxscore.py`,
+   minuter via bytesklockan). **Hockey (NHL) är byggt men OVERIFIERAT** –
+   `nhl_markets.py`/`nhl_boxscore.py` finns, men NHL togs bort ur repot 12/11 innan
+   ombyggnaden, så det finns ingen lokal referenskod att bekräfta Kambi-etiketter
+   eller ESPN:s boxscore-schema mot. Antagandet (samma mall som NBA) måste stämmas
+   av mot ett riktigt NHL-event innan det används i en shadow- eller skarp körning.
+2. **Statistikmotor per sport** ✅ – `hit_rate.py`, `minutes.py` (portering av
+   `p_blowout`/`blowout_minutes` + ny back-to-back/lagkamrat-omfördelning),
+   `injury.py`, `stability.py`, `count_stats.py` (portering av `poisson_over`/
+   `nb_over`) med `football.py`/`hockey.py` ovanpå, `evaluate.py` som binder ihop allt
+   till `Leg`. **Ej porterat:** `devig.py`/`calibration.py` – bedömdes inte nödvändiga
+   för kärnlogiken och är avsiktligt uteslutna för att hålla scope rimligt; läggs till
+   om/när backtest-kalibrering mot verkligt facit blir nästa steg.
+3. **Parlaymotor** ✅ *(finns, men inte längre huvudläget)* – `quality_gate.py`,
+   `correlation.py` (samma match/spelare utesluts), `builder.py` (enbart 2-/3-legs,
+   `ValueError` på allt annat, rankat/begränsat efter en riktig körning gav 585 000
+   kombinationer ur 849 ben - se risklistan). **Beslut 2026-11-28:** efter en riktig
+   shadow-körning beslutade användaren att **singlar är huvudläget**, inte parlayer -
+   lättare att utvärdera om modellen håller (ett ben, ett utfall) och användaren
+   bygger själv ihop en parlay hos sitt bolag om hen vill. `pipeline/engine.py`
+   staplar nu de `max_singles` (standard 20) mest övertygande kvalificerade benen
+   som singlar; parlaybyggaren körs bara om `include_parlays=True` sätts explicit.
+4. **Staking** ✅ – `kelly.py` (låg fractional Kelly + hårda tak), `config.py` läser
+   `formengine_kelly_fraction`/`formengine_max_stake_fraction_per_parlay`/
+   `formengine_max_daily_exposure_fraction` ur `settings.json` (tillagda, dokumenterade
+   i PARAMETRAR.md), `parlay_stake.py`.
+5. **Rapportering/shadow** ✅ *(mekanik klar, period ej startad)* – `format.py`
+   (CLV-fritt meddelandeformat), `shadow_log.py` (loggar ALLA ben, kvalificerade och
+   avslagna, till lokala CSV:er – rör aldrig `data`-grenen), `shadow_notify.py`
+   (`[SHADOW]`-prefix, skickar bara via en explicit injicerad sender – ingen riktig
+   Telegram/ntfy-koppling gjord). `pipeline/engine.py` kopplar samman hela cykeln,
+   testad med fejkade providers. **Shadow-perioden för NBA är nu faktiskt igång** –
+   `.github/workflows/formengine_shadow.yml` körs var 30:e minut, hämtar riktig
+   data från Paf/Svenska Spel/ATG (Kambi) + ESPN via `pipeline/live_nba.py` och
+   `pipeline/run_shadow.py`, loggar till ett workflow-artefakt (`shadow_output/`,
+   90 dagars sparande) och skickar valfritt `[SHADOW]`-notiser via en egen
+   ntfy-topic (`formengine_shadow_ntfy_topic`, tom som standard – ingen push
+   skickas förrän den sätts). Rör inte `data`-grenen eller `bevaka.yml`.
+   Känd förenkling: `minutes_provider` i `live_nba.py`/`live_football.py`/
+   `live_hockey.py` använder bara ett enkelt medelvärde av senaste 5 matchernas
+   minuter, inte den fulla blowout-/B2B-/lagkamrat-modellen i `stats/minutes.py`
+   – det kräver matchbildsdata som inte är ihopkopplad än.
+   **Fotboll och hockey körs nu också i shadow-workflowet** (sedan 2026-11-29)
+   – `pipeline/live_football.py` (Kambi all-ligor + ESPN över flera ligakoder:
+   eng.1/esp.1/ger.1/ita.1/fra.1/uefa.champions/swe.1) och `pipeline/live_hockey.py`
+   (samma mönster som NBA, men **OVERIFIERAD** mot riktig NHL-data – ingen lokal
+   referenskod fanns kvar efter att NHL togs bort 12/11). `run_shadow.py` kör nu
+   alla tre sporter i samma invocation, var sin cykel, loggade i samma CSV:er med
+   en ny `sport`-kolumn sist (så gamla rader utan kolumnen och Sheet-formler som
+   pekar på kolumnbokstäver inte går sönder). Ett nätverksfel i en sport stoppar
+   inte de andra. Hockey-utdatan måste läsas extra noga innan den litas på –
+   samma mönster som avslöjade tre verkliga buggar i NBA-kopplingen.
 
----
+   **Riktig bugg hittad i första körningen (2026-11-29):** CI-jobbets
+   `timeout-minutes: 15` räckte inte – fotbollscykeln (Kambis "football/all"
+   omfattar avsiktligt ALLA ligor globalt, användaren spelar bredare än
+   toppligorna) hann bara logga 62 ben innan jobbet avbröts
+   (`conclusion: cancelled`), och hockey hann aldrig starta den cykeln.
+   Ingen data gick förlorad (spara-steget har `if: always()` och ben loggas
+   ett i taget vartefter, se `engine.py`), men täckningen blev ojämn.
+   Åtgärdat: `timeout-minutes` höjt till 25, och `run_shadow.py` kör nu
+   NBA och hockey (billiga, en liga var) FÖRE fotboll (den dyra, breda
+   skanningen) så de två förstnämnda alltid hinner klart även om fotboll
+   blir avbruten igen.
 
-## 5. Byggplan (isolerade, testbara faser)
+   **Samma bugg kvar efter höjningen (andra riktiga körningen, 2026-11-29):**
+   25 minuter räckte inte heller - NBA och hockey loggade 0 ben (troligen
+   inga matcher i fönstret just då, inte ett fel), och fotboll ensam åt
+   hela budgeten (168 ben, fortfarande `cancelled`). Grundorsaken var inte
+   bristande tid utan att `JsonClient.get` (adapters/http.py) är helt
+   sekventiell - varje enda Kambi/ESPN-anrop väntar artighetspausen
+   (`min_interval_s=0.35s`) OCH hela nätverks-RTT:n innan nästa får starta,
+   och Kambis "football/all" (alla ligor globalt, med avsikt) + full
+   ESPN-historik per lag blir lätt flera hundra sådana anrop. Dessutom
+   börjar varje CI-jobb med en TOM disk, så `JsonClient`:s egen 30-min-TTL-
+   cache var meningslös över körningsgränsen - varje körning betalade hela
+   nätverkskostnaden på nytt. Åtgärdat utan att minska omfattningen (alla
+   ligor behålls - användaren spelar bredare än toppligorna, t.ex. MLS):
+   `JsonClient.get` paceas nu via ett lås runt bara väntetids-kontrollen
+   (fortsatt lika artig mot Kambi/ESPN - samma minsta mellanrum mellan
+   anropsSTARTER, globalt över trådar), medan `engine.evaluate_candidate_legs`
+   och `live_football.build_logs_and_minutes` nu hämtar per match/lag i en
+   liten trådpool (6 trådar) - ren I/O-väntan överlappas i stället för att
+   staplas. `formengine_shadow.yml` cachar nu `.cache_formengine_espn`
+   mellan CI-körningar (actions/cache, unik nyckel -> alltid restore-keys-
+   fallback; `JsonClient`:s egen mtime-koll avgör fräschhet så en gammal
+   cache är ofarlig).
 
-Varje fas är en egen commit på `claude/nifty-turing-femqsu`. "Klar" betyder att fasens tester är gröna och att hela
-sviten är grön en gång före commit.
+   **Fortfarande avbruten efter trådpoolen (tredje riktiga körningen,
+   2026-11-29):** 189 ben loggade, fortfarande `cancelled`. Den riktiga
+   grundorsaken var aldrig nätverkslatens - det var `min_interval_s`
+   (artighetspausen) i sig, som gäller globalt per anropsSTART oavsett
+   trådantal. Med alla ligor globalt (användaren vill ha full bredd, t.ex.
+   MLS) blir antalet Kambi-anrop (matcher × 3 bolag) stort nog att även en
+   perfekt överlappad väntetid inte räcker - paceringen ensam närmar sig
+   25 minuters-gränsen. Presenterade tre alternativ för användaren
+   (lätta på paceringen / egen längre CI-budget / smalna av ligorna igen /
+   dela upp över flera körningar) - användaren bad om en rekommendation,
+   fick **dela upp över flera körningar** (ingen ökad risk mot Kambi, ingen
+   minskad bredd) och valde den. Löst genom liga-rotation: hela
+   liga-universumet (topp-5 + `settings.json`:s `playable_books`, 22 ligor
+   i ESPN-kod, `live_football.ESPN_LEAGUES`) delas upp i 4 "shards" baserat
+   på väggklockan (`current_shard_leagues()`, inget sparat tillstånd
+   behövs mellan CI-körningar) - varje 30-minuterscykel täcker bara EN
+   shard, så full bredd (inklusive MLS) täcks över ~2 timmar i stället för
+   varje cykel. `build_games_provider` filtrerar nu Kambis matcher mot den
+   här cykelns shard INNAN props hämtas (annars hade hela vinsten ätits
+   upp), inte bara i historik-uppslaget.
 
-### Fas 1: Devig (`propsbot/quant/devig.py`)
-- `power(odds) -> (probs, k)`, `proportional`, `shin` (tunna lager över `market.py`), `one_sided(odds, margin_curve)`,
-  `base_logit(p, eps=1e-4)`.
-- Inmatning valideras: odds ≤ 1 eller tom lista ger `ValueError`, n = 1 kräver ensidig väg.
-- **Tester `tests/test_quant_devig.py`:**
-  - PASS om `sum(power(o)) == 1 ± 1e-9` för 1 000 slumpade par och trippel (marginal −2 % … +15 %).
-  - PASS om k > 1 vid positiv marginal och k < 1 vid negativ (arb).
-  - PASS om lika odds ger lika p.
-  - PASS om power ger lägre p än proportionell för outsidern (favorit/outsider-effekten).
-  - PASS om `(1/o1)^k + (1/o2)^k = 1 ± 1e-9` för returnerat k.
-  - PASS om `base_logit(0)`/`(1)` är ändliga (klippning).
-  - FAIL-skydd: `power([1.0, 2.0])` kastar.
+   **Fjärde riktiga körningen (run 46217420659, 2026-11-29) - FÖRSTA
+   LYCKADE:** `conclusion: success`, ~31 min totalt (checkout+cache+cykel+
+   commit). Riktiga, rimliga rader loggade för både NBA (Dylan Harper,
+   James Harden, Giannis m.fl., hit rate 0,65-1,0, sample size 8-20) och
+   fotboll (Bundesliga-spelare: Patrik Schick, Igor Matanovic m.fl.) -
+   singlar med vettiga stake-belopp (~0,3 % av kassan, under taket).
+   Hockey loggade 0 ben än - troligen inga NHL-matcher i Kambis
+   30-timmarsfönster just då (ingen krasch, `games_provider` returnerar
+   tomt rent), inte nödvändigtvis ett fel - följs upp om det kvarstår
+   över fler cykler. Shadow-perioden för alla tre sporter är nu igång
+   på riktigt.
+6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
+   `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
+   bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
+   `oddsvakt.py`/gamla `parlays.py`) kräver per planen ovan en genomförd shadow-period
+   och ett separat godkännande – boten kör fortfarande skarpt på `main`/`data` och ska
+   göra det tills vidare. Detta steg är alltså inte klart och ska inte köras förrän
+   shadow-resultaten är granskade.
+   **Beslutat i förväg (2026-11-28):** formengine ska vid skarp övergång återanvända
+   den befintliga `TELEGRAM_TOKEN`-hemligheten och Telegram-gruppen/-grupperna, inte
+   skapa en ny bot/grupp från scratch. Exakt kanaluppdelning (samma struktur som
+   `main`/`tier`/`live`/`oddsvakt`, eller en egen kanal i samma grupp) är inte beslutad
+   än - avgörs närmare cutover.
 
-### Fas 2: Walk-forward (`propsbot/quant/walk_forward.py`)
-- `splits(rows, ts_key="avspark", group_key="match_id", n_folds, min_train, embargo_h=6, expanding=True)` ger index.
-- `assert_no_leak(rows, split, feature_ts_key="prognos_ts")`.
-- **Tester `tests/test_quant_walk_forward.py`:**
-  - PASS om `max(ts[train]) < min(ts[val]) < min(ts[test])` i varje veck.
-  - PASS om inget `match_id` finns i två delar.
-  - PASS om embargot håller: inga träningsrader inom 6 h före val-start.
-  - PASS om expanderande träning växer monotont.
-  - PASS om `assert_no_leak` larmar på en konstruerad rad med `prognos_ts > avspark` och på en rad där
-    `p_market` är tagen efter `prognos_ts`.
-  - PASS om oordnad indata ger samma veck som sorterad.
-
-### Fas 3: Datasetbyggare (`propsbot/quant/dataset.py`)
-- Läser befintliga bokföringar (sökväg som argument, **aldrig** git eller nät) och ger enhetliga rader:
-  `ts, match_id, sport, marknad, linje, sida, odds, p_market, p_market_src, p_model, p_close, y, features{…}`.
-  Saknade features blir `NaN`.
-- **Tester `tests/test_quant_dataset.py`** (fixtur i `tests/fixtures/quant_ledger_small.json`, cirka 30 rader):
-  - PASS om strukna och oavgjorda rader inte får `y`.
-  - PASS om `p_close` aldrig används som `p_market`.
-  - PASS om saknade fält blir `NaN` utan undantag.
-  - PASS om under-rader får `y = 1 − y_over` och `p = 1 − p_over`.
-
-### Fas 4: Kalibrering och residual (`propsbot/quant/calibration.py`, `propsbot/quant/residual.py`)
-- `residual.fit(X, y, offset=base_logit, l2, prior)`: logistisk regression med offset, alltså specens `init_score`
-  men linjär. Ger delta_logit. `NaN` hanteras med medelimputation och en saknad-flagga.
-- Valfritt mål: `target="close"` (regression på logit p_close − base_logit).
-- `calibration.platt_fit/apply` (a + b·logit p, ridge mot (0, 1)) och `isotonic_fit` (pool-adjacent-violators i numpy)
-  med `min_n=2000`, annars `NotEnoughData`.
-- **Tester `tests/test_quant_residual.py`, `tests/test_quant_calibration.py`:**
-  - PASS om residualen ger exakt `p_market` (±1e-9) utan features.
-  - PASS om brusfeatures ger |medel delta_logit| < 0,02 och log-loss OOS ≥ marknaden − 0,001.
-  - PASS om en syntetisk signal (y beror på x1) ger OOS log-loss lägre än marknaden.
-  - PASS om Platt återfinner kända (a, b) ±0,05 på 20 000 syntetiska rader.
-  - PASS om isotonisk är monoton och kastar vid n < `min_n`.
-  - PASS om kalibreringen bara ser träningsveckets index (mock som registrerar index).
-
-### Fas 5: Spridning (`propsbot/quant/dispersion.py`)
-- `fit_nb_r(mu_hat, y, prior_r, prior_n)`: momentmetod/ML på walk-forward-residualer per marknad.
-  Ger r för skugg-p (ersätter **inte** `NB_SHAPE`/`NB_R` i LIVE).
-- **Tester `tests/test_quant_dispersion.py`:**
-  - PASS om simulerad NB(μ, r = 8) med n = 5 000 ger r̂ inom ±15 %.
-  - PASS om Poisson-data ger r̂ ≥ 50 (klipps till taket).
-  - PASS om litet n ger r̂ nära prior.
-  - PASS om `nb_over` med r → ∞ närmar sig `poisson_over` (±1e-3).
-
-### Fas 6: Insats (`propsbot/quant/kelly.py`)
-- `stake(p, odds, frac=0.25, cap=0.02)`, `portfolio(bets, per_match_cap=0.035, corr_mult=0.65, one_per_player=True)`,
-  `units(stake, unit=0.01)`.
-- Loggas som `kelly_u` bredvid tiers `units` (skugga). Ingen ändring av `tiers.units_for` utan nytt godkännande.
-- **Tester `tests/test_quant_kelly.py`:**
-  - PASS om EV ≤ 0 ger 0,0.
-  - PASS om p = 0 eller odds ≤ 1 ger 0,0.
-  - PASS om insatsen aldrig överstiger `cap` (egenskapstest över ett rutnät).
-  - PASS om ¼ Kelly vid p = 0,55, odds 2,0 blir 0,025 och klipps till 0,02.
-  - PASS om samma spelare ger att bara högsta EV behålls.
-  - PASS om summan per match är ≤ 3,5 % och andra benet skalas 0,65.
-  - PASS om `stake` matchar `decision.kelly_stake` för samma indata (ingen drift mellan kedjorna).
-
-### Fas 7: Utvärdering och befordringsregel (`propsbot/quant/evaluate.py`, `tools/quant_report.py`)
-- Per veck och marknad: log-loss, Brier, ECE, CLV-pp (mot `skarp_stang_p`) och ROI för marknad, modell, residual
-  och kalibrerad. Rapporten skrivs som markdown (sammanfattning, inga råa rader).
-- Befordringsregel (förslag, beslutas separat): ≥ 150 avgjorda, CLV-medel > 0 med 95 % CI över 0, log-loss bättre
-  än marknaden i ≥ 2/3 av vecken.
-- **Tester `tests/test_quant_evaluate.py`:**
-  - PASS om log-loss och Brier matchar handräknade värden på 4 rader.
-  - PASS om CLV-pp matchar `skarp_clv.clv_pp` för samma rad.
-  - PASS om befordringsregeln returnerar False vid n = 149.
-
-### Fas 8: Skugginkoppling (NBA först)
-- `nba.py` och `nba_eval.py`: beräkna `p_resid`, `p_cal`, `kelly_u` när `settings["quant_shadow"]` är true
-  (standard false). Fälten skrivs till `nba_modelltest.json` och som nya kolumner i `site/csv/nba.csv`.
-  Arket visar dem i en ny dold kolumn.
-- **Tester `tests/test_quant_shadow.py`:**
-  - PASS om `odds`, `edge`, `units` och `stake` är identiska med och utan `quant_shadow`.
-  - PASS om de nya CSV-kolumnerna finns.
-  - PASS om ingen fil utanför `tmp_path` skrivs (monkeypatch på `Path.write_text`/`open`).
-  - PASS om ingen notis skickas (mock av `notify`).
-
-### Fas 9 (valfri, n-grind): LightGBM i skugga
-- `propsbot/quant/residual_gbm.py`. Importen är valfri: utan `lightgbm` hoppas fasen över. `init_score=base_logit`,
-  `num_leaves ≤ 7`, `min_data_in_leaf ≥ 100`, `learning_rate 0.02`, tidigt stopp på val-vecket och monotona
-  begränsningar för (p_model − p_market).
-  Körs bara när det finns ≥ 3 000 avgjorda per sport.
-- **Tester:**
-  - `pytest.importorskip("lightgbm")`.
-  - PASS om noll träd ger `p_market`.
-  - PASS om brusdata ger OOS log-loss ≥ marknaden − 0,001.
-  - PASS om utfallet är deterministiskt med fast seed.
-
-**Ordning och beroenden:** 1 → 2 → 3 → (4, 5, 6 parallellt) → 7 → 8 → 9. Fotbollsplanen återanvänder faserna 1–7.
+## Verifiering
+- Enhetstester per modul vartefter den byggs (`pytest tests/formengine/test_x.py -q`),
+  hela sviten en gång före varje commit – aldrig skrivning till skarpt Sheet/`data`-gren
+  eller riktig Telegram-sändning från tester.
+- Parlaymotor: tester som explicit avvisar 1-legg och 4+-legg, samt kända korrelationsfall.
+- Staking: tester som verifierar hårda tak (per parlay och dagligt) aldrig kan överskridas.
+- Shadow-period: manuell granskning av ett urval loggade ben mot ESPN/bolagsdata innan
+  något kopplas till skarp drift.
