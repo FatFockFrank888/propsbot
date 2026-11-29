@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-11-29T22:03:08+00:00)
+# NBA – utvärdering på framåtriktad data (2026-11-29T22:12:21+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 55 | 55 | 48 | 23 | 54 | -0.9 % | +0.7 % | 5.7 | 2.89 (+2.23…+3.62) | 2.84 | 0.93 | +85.5 % | 2.40 | – |
-| spel | 585 | 585 | 196 | 28 | 539 | +4.9 % | +4.0 % | 14.5 | 2.19 (+1.84…+2.57) | 2.11 | 0.83 | +77.3 % | 2.53 | – |
-| skugga | 1780 | 1780 | 213 | 28 | 1650 | +1.5 % | +1.5 % | 39.8 | 0.88 (+0.69…+1.10) | 0.75 | 0.84 | +66.8 % | 1.71 | – |
+| spel | 586 | 586 | 196 | 28 | 539 | +4.9 % | +4.0 % | 14.5 | 2.19 (+1.84…+2.57) | 2.11 | 0.83 | +77.3 % | 2.53 | – |
+| skugga | 1781 | 1781 | 213 | 28 | 1650 | +1.5 % | +1.5 % | 39.8 | 0.88 (+0.69…+1.10) | 0.75 | 0.84 | +66.8 % | 1.71 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.42) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -17,10 +17,10 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | blocks | **ok** | 24 | 3.91 (+2.73…+4.67) | +95.8 % | +22.9 % |
 | pa | **osäker** | 57 | 0.68 (-1.20…+0.87) | +61.8 % | +0.5 % |
 | points | **ok** | 835 | 1.26 (+0.76…+1.48) | +67.9 % | +0.3 % |
-| pr | **ok** | 112 | 1.58 (+0.68…+2.50) | +73.1 % | +0.5 % |
+| pr | **ok** | 113 | 1.58 (+0.68…+2.50) | +73.1 % | +0.5 % |
 | pra | **ok** | 48 | 1.15 (+0.30…+2.48) | +69.6 % | -28.3 % |
 | ra | **osäker** | 136 | 0.53 (-0.67…+1.00) | +63.2 % | +11.3 % |
-| rebounds | **ok** | 481 | 0.93 (+0.58…+1.29) | +70.0 % | -2.1 % |
+| rebounds | **ok** | 482 | 0.93 (+0.58…+1.29) | +70.0 % | -2.1 % |
 | steals | **ok** | 57 | 4.17 (+3.13…+6.86) | +94.1 % | +41.7 % |
 | threes | **ok** | 276 | 1.26 (+0.58…+1.70) | +67.5 % | +8.2 % |
 
