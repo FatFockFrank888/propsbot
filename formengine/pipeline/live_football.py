@@ -3,8 +3,22 @@
 Samma princip som live_nba.py. Skillnaden: Kambi listar fotboll som EN
 lista över alla ligor (ingen "all/nba"-motsvarighet), medan ESPN kräver
 en specifik ligakod per anrop - därför hämtas ESPN-schemat för flera
-ligor (samma urval som settings.json:s "sports", de ligor användaren
-faktiskt spelar) och matchas mot Kambis matcher på lagnamn+tid."""
+ligor och matchas mot Kambis matcher på lagnamn+tid.
+
+**Liga-rotation (tillagd 2026-11-29, riktig bugg):** Tre riktiga
+shadow-körningar i rad blev avbrutna av CI-tidsgränsen (15, sedan 25 min)
+trots en trådpool för nätverksanropen - grundorsaken var INTE
+nätverkslatens utan JsonClient:s artighetspaus (min_interval_s), som
+gäller globalt per anropsSTART oavsett antal trådar. Med alla ligor
+globalt (användaren vill ha full bredd, t.ex. MLS, inte bara topp-5) blir
+antalet Kambi-anrop (matcher × 3 bolag) för stort för att hinnas med
+inom en enda 30-minuterscykel utan att lätta på paceringen - vilket
+skulle öka risken att bli rate-limitad av Kambis inofficiella flöde (slår
+då ut BÅDE shadow-systemet och den gamla skarpa boten). Löst genom att
+dela upp hela liga-universumet i roterande "shards" baserat på
+väggklockan - varje 30-minuterscykel täcker bara EN shard, så FULL
+bredd ändå täcks över några timmar i stället för varje cykel. Ingen
+nätverksanrops-ökning, ingen scope-minskning - bara utspridd i tiden."""
 from __future__ import annotations
 
 import sys
@@ -22,12 +36,37 @@ from ..schema import Book, Game, GameLog, InjuryStatus, PropLine, Sport
 
 FOOTBALL_BOOKS = (Book.PAF, Book.SVENSKA_SPEL, Book.ATG)
 
-# Samma ligor som settings.json "sports" (de ligor användaren faktiskt spelar),
-# ESPN-koder bekräftade mot propsbot/results.py:LEAGUES.
-ESPN_LEAGUES = ("eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "uefa.champions", "swe.1")
+# Fulla liga-universumet: topp-5 + settings.json:s "playable_books" (ligorna
+# användaren faktiskt spelar hos Paf/Svenska Spel/ATG utöver toppligorna),
+# i ESPN:s ligakoder. "Brazil / Copa do Brasil" är uteslutet - osäker
+# ESPN-kod, ingen träff att verifiera mot utan en riktig körning.
+ESPN_LEAGUES = (
+    "eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "uefa.champions", "swe.1",
+    "bel.1", "sco.1", "tur.1", "den.1", "nor.1", "aut.1", "sui.1", "gre.1",
+    "usa.1", "bra.1", "arg.1", "uefa.europa", "uefa.europa.conf", "aus.1", "mex.1",
+)
+
+LEAGUE_SHARDS = 4  # full täckning var ~2h (4 x 30-minuterscykler) i stället för varje cykel
+_SHARD_WINDOW_S = 30 * 60
 
 
-def build_games_provider(kambi: KambiAdapter, hours_ahead: float = 30.0) -> Callable[[], list[Game]]:
+def current_shard_leagues(now: float | None = None) -> tuple[str, ...]:
+    """Vilka ligor den HÄR cykeln täcker - deterministiskt av väggklockan,
+    inget sparat tillstånd behövs mellan CI-körningar."""
+    now = time.time() if now is None else now
+    shard_index = int(now // _SHARD_WINDOW_S) % LEAGUE_SHARDS
+    return tuple(league for i, league in enumerate(ESPN_LEAGUES) if i % LEAGUE_SHARDS == shard_index)
+
+
+def build_games_provider(kambi: KambiAdapter, espn: EspnAdapter, hours_ahead: float = 30.0,
+                          now: float | None = None) -> Callable[[], list[Game]]:
+    """Filtrerar Kambis (annars globala) matcher till den här cykelns
+    liga-shard INNAN props hämtas - det är själva poängen, annars hade
+    hela vinsten av rotationen ätits upp av att fortfarande hämta props
+    för matcher i ligor som inte täcks den här cykeln."""
+    now = time.time() if now is None else now
+    shard = current_shard_leagues(now)
+
     def provider() -> list[Game]:
         by_id: dict[str, Game] = {}
         for book in FOOTBALL_BOOKS:
@@ -38,7 +77,11 @@ def build_games_provider(kambi: KambiAdapter, hours_ahead: float = 30.0) -> Call
                 continue
             for game in games:
                 by_id.setdefault(game.id, game)
-        return list(by_id.values())
+        all_games = list(by_id.values())
+        if not all_games:
+            return []
+        espn_games = [g for _league, g in _espn_games_for_leagues(espn, shard, hours_ahead=72.0, now=now)]
+        return [g for g in all_games if match_resolve.resolve_espn_team_ids(g, espn_games)]
     return provider
 
 
@@ -55,9 +98,10 @@ def build_props_provider(kambi: KambiAdapter) -> Callable[[Game], list[PropLine]
     return provider
 
 
-def _espn_games_across_leagues(espn: EspnAdapter, hours_ahead: float, now: float) -> list[tuple[str, Game]]:
+def _espn_games_for_leagues(espn: EspnAdapter, leagues: tuple[str, ...], hours_ahead: float,
+                             now: float) -> list[tuple[str, Game]]:
     tagged: list[tuple[str, Game]] = []
-    for league in ESPN_LEAGUES:
+    for league in leagues:
         try:
             games = espn.schedule(Sport.FOOTBALL, hours_ahead=hours_ahead, league=league, now=now)
         except Exception as exc:
@@ -73,9 +117,12 @@ def build_logs_and_minutes(
     """Samma princip som live_nba.py: Kambis lag har bara interna
     platshållar-id:n, slås ihop mot ESPN:s egna scheman (flera ligor) på
     namn+tid för att hitta riktiga ESPN-lag-id:n - och VILKEN liga de hör
-    till, eftersom historik-anropen kräver ligakoden."""
+    till, eftersom historik-anropen kräver ligakoden. `games` kommer redan
+    liga-shard-filtrerat från build_games_provider, så bara den här
+    cykelns shard behöver slås upp här också (annars hade hela
+    liga-universumet ESPN-schemats i onödan)."""
     before = time.time() if before is None else before
-    espn_games = _espn_games_across_leagues(espn, hours_ahead=72.0, now=before)
+    espn_games = _espn_games_for_leagues(espn, current_shard_leagues(before), hours_ahead=72.0, now=before)
 
     team_leagues: dict[str, str] = {}
     for game in games:
