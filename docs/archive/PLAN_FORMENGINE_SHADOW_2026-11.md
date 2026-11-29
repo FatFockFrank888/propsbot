@@ -1,4 +1,12 @@
-# Plan: Nytt spelanalyssystem & spelmotor från scratch ("Formmotorn")
+# Plan: Nytt spelanalyssystem & spelmotor från scratch ("Formmotorn") - ARKIVERAD
+
+> **Skrotad och arkiverad 2026-11-29 på användarens begäran.** `formengine/`
+> togs bort från den aktiva koden samma dag - full historik finns i git
+> (sista commit med `formengine/` intakt: `05f85ca4b`), och den faktiska
+> insamlade skuggdatan (NBA/fotboll/hockey) finns kvar, orörd, på den
+> separata `shadow-data`-grenen. Google Sheet och Claude Artifact-dashboarden
+> för shadow-systemet märktes också arkiverade samma dag. Planen nedan är
+> historisk - inget av detta styr längre repots aktiva utveckling.
 
 > Ersätter den gamla CLV/edge-baserade planen, se `docs/archive/PLAN_CLV_ERA.md` och
 > `docs/archive/PLAN_FOOTBALL_PROPS_CLV_ERA.md` för historik. Denna plan är godkänd

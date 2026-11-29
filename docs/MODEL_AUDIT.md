@@ -4,6 +4,13 @@ Status: **utkast för godkännande - inga produktionsfiler ändrade.** Detta dok
 är resultatet av en kartläggning (tre parallella scout-agenter + egen granskning
 av `propsbot/quant/` och Sheet/Pages-pipelinen), inte en ändring av koden.
 
+**Uppdatering 2026-11-29 (efter denna audit skrevs):** `formengine/` (se nästa
+stycke) skrotades och arkiverades samma dag. Avsnitten nedan som beskriver
+`formengine/` beskriver alltså en kod som inte längre finns i den aktiva
+koden - full historik finns kvar i git (commit `05f85ca4b` är den sista med
+`formengine/` intakt) och den faktiska insamlade skuggdatan finns kvar på
+`shadow-data`-grenen, orörd. Se `docs/archive/PLAN_FORMENGINE_SHADOW_2026-11.md`.
+
 Omfattning: den ÄLDRE produktionsboten i `propsbot/` (den som faktiskt kör
 `bevaka.yml` och publicerar till `data`-grenen/Sheet idag). `formengine/`
 (det nya, separata shadow-systemet från 28-29/11) är inte samma system och
