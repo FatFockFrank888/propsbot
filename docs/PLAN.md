@@ -182,6 +182,29 @@ bolag stöds med Paf som primär.
    NBA och hockey (billiga, en liga var) FÖRE fotboll (den dyra, breda
    skanningen) så de två förstnämnda alltid hinner klart även om fotboll
    blir avbruten igen.
+
+   **Samma bugg kvar efter höjningen (andra riktiga körningen, 2026-11-29):**
+   25 minuter räckte inte heller - NBA och hockey loggade 0 ben (troligen
+   inga matcher i fönstret just då, inte ett fel), och fotboll ensam åt
+   hela budgeten (168 ben, fortfarande `cancelled`). Grundorsaken var inte
+   bristande tid utan att `JsonClient.get` (adapters/http.py) är helt
+   sekventiell - varje enda Kambi/ESPN-anrop väntar artighetspausen
+   (`min_interval_s=0.35s`) OCH hela nätverks-RTT:n innan nästa får starta,
+   och Kambis "football/all" (alla ligor globalt, med avsikt) + full
+   ESPN-historik per lag blir lätt flera hundra sådana anrop. Dessutom
+   börjar varje CI-jobb med en TOM disk, så `JsonClient`:s egen 30-min-TTL-
+   cache var meningslös över körningsgränsen - varje körning betalade hela
+   nätverkskostnaden på nytt. Åtgärdat utan att minska omfattningen (alla
+   ligor behålls - användaren spelar bredare än toppligorna, t.ex. MLS):
+   `JsonClient.get` paceas nu via ett lås runt bara väntetids-kontrollen
+   (fortsatt lika artig mot Kambi/ESPN - samma minsta mellanrum mellan
+   anropsSTARTER, globalt över trådar), medan `engine.evaluate_candidate_legs`
+   och `live_football.build_logs_and_minutes` nu hämtar per match/lag i en
+   liten trådpool (6 trådar) - ren I/O-väntan överlappas i stället för att
+   staplas. `formengine_shadow.yml` cachar nu `.cache_formengine_espn`
+   mellan CI-körningar (actions/cache, unik nyckel -> alltid restore-keys-
+   fallback; `JsonClient`:s egen mtime-koll avgör fräschhet så en gammal
+   cache är ofarlig).
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i

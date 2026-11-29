@@ -16,6 +16,7 @@ Parlaybyggaren (parlay.builder) finns kvar och kan slås på med
 from __future__ import annotations
 
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 from ..adapters.names import name_key
 from ..parlay import quality_gate
@@ -38,7 +39,8 @@ MinutesProvider = Callable[[PropLine], float | None]
 def evaluate_candidate_legs(games: list[Game], props_provider: PropsProvider,
                              logs_provider: LogsProvider, injury_provider: InjuryProvider,
                              minutes_provider: MinutesProvider,
-                             shadow_logger: ShadowLogger | None = None) -> list[Leg]:
+                             shadow_logger: ShadowLogger | None = None,
+                             max_workers: int = 6) -> list[Leg]:
     """`prop.player_id` är redan `name_key(spelarnamn)` (adapters.names, satt av
     varje odds-adapter). Skadestatus-dicten nyckeln är också name_key (satt av
     EspnAdapter.injuries) - båda MÅSTE använda exakt samma normalisering
@@ -49,20 +51,29 @@ def evaluate_candidate_legs(games: list[Game], props_provider: PropsProvider,
     Loggar varje ben DIREKT när det utvärderas (om `shadow_logger` ges) - inte
     efter att hela listan är klar - så en krasch senare i en match (t.ex. ett
     bolags nätverksfel) inte tappar bort redan utvärderade ben för tidigare
-    matcher i samma körning."""
+    matcher i samma körning.
+
+    `props_provider(game)` görs i en liten trådpool - ren I/O-väntan (nätverk),
+    så GIL:en släpper och anropen kan överlappas. Riktig shadow-körning 29/11
+    tog >25 min helt sekventiellt för fotboll (Kambi "football/all" = alla
+    ligor globalt); JsonClient.get:s egen artighetsgräns (min_interval_s) är
+    trådsäker och gäller fortfarande per-process, så det här hamrar INTE
+    Kambi/ESPN hårdare - det bara slutar stapla nätverkslatens i onödan."""
     injuries = injury_provider()
     legs: list[Leg] = []
-    for game in games:
-        for prop in props_provider(game):
-            if prop.player_id is None:
-                continue
-            logs = logs_provider(prop.player_id, prop.market)
-            status, _comment = injuries.get(name_key(prop.player_id), (InjuryStatus.AVAILABLE, ""))
-            expected_minutes = minutes_provider(prop)
-            leg = evaluate_leg(prop, logs, status, expected_minutes)
-            legs.append(leg)
-            if shadow_logger is not None:
-                shadow_logger.log_leg(leg)
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        all_props = pool.map(props_provider, games)
+        for props in all_props:
+            for prop in props:
+                if prop.player_id is None:
+                    continue
+                logs = logs_provider(prop.player_id, prop.market)
+                status, _comment = injuries.get(name_key(prop.player_id), (InjuryStatus.AVAILABLE, ""))
+                expected_minutes = minutes_provider(prop)
+                leg = evaluate_leg(prop, logs, status, expected_minutes)
+                legs.append(leg)
+                if shadow_logger is not None:
+                    shadow_logger.log_leg(leg)
     return legs
 
 

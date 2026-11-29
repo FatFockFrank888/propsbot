@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -41,6 +42,7 @@ class JsonClient:
         self.min_interval_s = min_interval_s
         self.headers = {"User-Agent": USER_AGENT, "Accept": "application/json", **(headers or {})}
         self._last_request_ts = 0.0
+        self._rate_lock = threading.Lock()
         self.call_count = 0
         self.errors: list[str] = []
 
@@ -53,10 +55,18 @@ class JsonClient:
             return json.loads(cache_file.read_text(encoding="utf-8"))
 
         for attempt in range(3):
-            wait = self.min_interval_s - (time.time() - self._last_request_ts)
-            if wait > 0:
-                time.sleep(wait)
-            self._last_request_ts = time.time()
+            # Låset gäller bara SPACING av anropsstarter (artighet mot Kambi/
+            # ESPN), inte hela request/response-tiden - annars går flera
+            # trådars poäng (overlappa nätverkslatens) förlorad. En riktig
+            # shadow-körning 29/11 tog >25 min rent sekventiellt för fotboll
+            # (Kambi "football/all" = alla ligor globalt); flera trådar som
+            # ändå respekterar samma min_interval_s löser det utan att
+            # hamra bolagens API:er hårdare än tidigare.
+            with self._rate_lock:
+                wait = self.min_interval_s - (time.time() - self._last_request_ts)
+                if wait > 0:
+                    time.sleep(wait)
+                self._last_request_ts = time.time()
             try:
                 request = urllib.request.Request(url, headers=self.headers)
                 with urllib.request.urlopen(request, timeout=20) as response:
