@@ -10,11 +10,11 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 | C Tier | edge ≥ 4 %, odds 1,40–6,50 | Edge och statistik talar för spelet. Inga hårda spärrar (skadelista out/doubtful, startelva, orimlig edge, avvikande pris) och inget sharp money mot oss. Edge över 25 % räknas inte. Bara bokföring: visar om kraven för B/A är för skarpa. |
 | B Tier | C + edge 5 %–20 %, odds 1,60–6,00 | Fokus på CLV: Pinnacle (eller DraftKings där Pinnacle saknar marknaden) som referens, oddset har inte fallit, ingen annan skarp källa säger emot, Pinnacles gräns räcker, förväntad CLV ≥ 0 där den finns. Spelas, notis. |
 | A Tier | B + alla parametrar, odds 1,60–3,50 | NBA: klarar LIVE-kraven (se NBA nedan). Fotboll: klarar alla regler (regelspel). Spelas. |
-| Notiser för nya spel | **AV** (`tier_notify: []`) sedan 2026-11-28 | Stängdes av på användarens begäran under formengine-ombyggnaden (docs/PLAN.md) - boten fortsätter skanna, klassa och bokföra som vanligt (Sheet/CSV påverkas inte), bara push-notisen för nya A/B-spel är avstängd. Var annars: en notis per nytt spel i A och B Tier (rubrik "A TIER …" / "B TIER …") i en egen ntfy-kanal (tier_ntfy_topic). |
+| Notiser för nya spel | **AV** (`tier_notify: []`) sedan 2026-11-28 | Stängdes av på användarens begäran - boten fortsätter skanna, klassa och bokföra som vanligt (Sheet/CSV påverkas inte), bara push-notisen för nya A/B-spel är avstängd. Var annars: en notis per nytt spel i A och B Tier (rubrik "A TIER …" / "B TIER …") i en egen ntfy-kanal (tier_ntfy_topic). |
 | Livenotiser (Mina spel) | propsbot-live-28c022 | Plingarna under match för dina spel (mål, straff, rött kort, returer, poäng, vunnet/förlorat) i en egen kanal (live_ntfy_topic), så att den kan ha ett eget ljud i ntfy-appen. |
 | Insats (A/B) | 15–45 kr, ¼ Kelly-skalad (28/11) | Ersätter flata 1–3u. ¼ Kelly (tak 2 % av kassan) skalas linjärt 15→45 kr. Taket är 45 kr bara vid gamla maxbet-villkoret (edge 100 %–20 % [`tier_3u_edge`/`tier_3u_max_edge`], Pinnacle som referens, sharp money med oss) – just nu satt så maxbet aldrig triggas (`tier_3u_edge`=1.0), så i praktiken 15–30 kr. Annars 30 kr-tak. `units` (bokföring/Sheet) = kr / (kassa × 1 %). |
 | Kelly-styrd insats (A/B/C) | ¼ Kelly, tak 2 % | `kelly_pct`/`kelly_u` räknas per spel och styr nu insatsen (stake_kr) direkt, inte bara skugga. Jämförs i tools/quant_report.py (docs/PLAN.md fas 6). |
-| Parlayer | **AV** (`parlay_on: false`) sedan 2026-11-28 | Stängdes av efter upprepade dåliga parlay-pushnotiser på samma match om och om igen. Var annars 2–4 ben, 10–20 kr insats, edge ≥ 8 %, kombinerar redan godkända A/B-spel från OLIKA matcher. Grundorsaken till upprepningen är inte diagnostiserad - flaggan är en medveten nödstopp, inte en fix. Den nya parlaymotorn i `formengine/parlay/` (enbart 2-/3-legs, med korrelationskontroll) körs i shadow-läge och ska ersätta detta helt, se docs/PLAN.md. |
+| Parlayer | **AV** (`parlay_on: false`) sedan 2026-11-28 | Stängdes av efter upprepade dåliga parlay-pushnotiser på samma match om och om igen. Var annars 2–4 ben, 10–20 kr insats, edge ≥ 8 %, kombinerar redan godkända A/B-spel från OLIKA matcher. Grundorsaken till upprepningen är inte diagnostiserad - flaggan är en medveten nödstopp, inte en fix. (Formmotorn/`formengine/` - det separata nya motorförsöket som skulle ersätta detta - skrotades och arkiverades 2026-11-29, se `docs/archive/PLAN_FORMENGINE_SHADOW_2026-11.md`.) |
 | Tak (A/B) | inga | Inga dags- eller matchbudgetar (18/11): du väljer själv vilka spel du tar. Alla A- och B-spel räknas som spelade. |
 | Odds Alert (oddsvakt) | på, läsning var 30 s, 2 läsningar i rad, högst en notis per spel och 10 min | Bevakar Kambi-oddset för A/B-spelen som fått notis (och dina egna bevakningar från webbsidan) fram till start. ✅ BACK UP när oddset är tillbaka på lägsta oddset, ❌ GONE när det fallit under eller spelet är borta. Lägsta odds = max(spela från, odds som ger kravet på edge mot den senaste skarpa sannolikheten). Spel du tagit bevakas inte. Egen Telegram-chatt telegram_chats.oddsvakt (satt). |
 | Spelbara bolag | paf | Unibet limiterat (28/11). Svenskaspel/ATG pausade (Apple Pay-strul) – bara Paf spelbart tills vidare. Läses ändå alla (unibet, betmgm, expekt, leovegas, svenskaspel, atg m.fl.) bara för att mäta marginalen/konsensus. |
@@ -94,16 +94,3 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 | Sides/totals: edge | 3 %–15 % | Under = skuggspel (från 1 %). Över = nästan alltid gammal linje eller nyhet. |
 | Sides/totals: oddsram | 1,40–6,50 | Nivåerna (A/B/C) har sina egna oddsramar ovanpå. |
 | Sides/totals: utklassning | över på totalen stoppas vid risk > 40 % | P(/marginal/ > 15) ur Pinnacles spread (marginal ~ Normal(spread, 12,5)). 40 % ≈ spread 11,5: tempot går ner och startarna sätter sig. |
-
-
-## Formmotorn (formengine/) - nya parametrar
-
-Dessa styr enbart den nya motorn (se docs/PLAN.md), inte den gamla CLV-baserade
-kedjan ovan. Läses via `formengine/staking/config.py:load_staking_config()`.
-
-| Parameter (settings.json) | Värde | Förklaring |
-|---|---|---|
-| `formengine_kelly_fraction` | 0.15 | Hur stor andel av fullt Kelly som faktiskt satsas (låg fractional Kelly, 0,10x–0,25x rekommenderat). |
-| `formengine_max_stake_fraction_per_parlay` | 0.02 | Hårt tak per enskild parlay, andel av bankroll. Gäller oavsett vad Kelly-formeln ger. |
-| `formengine_max_daily_exposure_fraction` | 0.06 | Hårt tak för total insats över alla parlayer samma dag. Överskott skalas ner proportionellt. |
-| `formengine_shadow_ntfy_topic` | "" (tom) | ntfy-topic för shadow-notiser ([SHADOW]-märkta, se `.github/workflows/formengine_shadow.yml`). Tom = notiserna loggas bara i workflow-outputen, ingen push skickas. Sätt till en egen topic och prenumerera i ntfy-appen för att se shadow-parlayer live - använd INTE den skarpa `ntfy_topic`. |
