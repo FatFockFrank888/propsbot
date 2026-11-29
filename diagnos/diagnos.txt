@@ -1,5 +1,5 @@
-Skanning 2026-11-29 13:27
-Kambi unibet (ubse): OK, 71 matcher i valda ligor
+Skanning 2026-11-29 13:46
+Kambi unibet (ubse): OK, 65 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
 Kambi leovegas (leose): OK
@@ -7,7 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 26 ligor
-Pinnacle: 66 matcher, matchlinjer för 45 av 60 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 66 matcher, matchlinjer för 49 av 60 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
   Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
@@ -72,14 +72,18 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 50 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 45 matcher med Kambi + Pinnacle, 1734 linjer, 1 nya spel, 0 nya skuggspel, Smarkets-priser i 44 av 44; bästa edge +13.8% (Västerås SK FK 1X2: 1), +11.2% (Halmstads BK 1X2: 2), +8.4% (Kalmar FF 1X2: 2)
-Hörnmodell (test): 8040 matcher i underlaget (17 ligor), 21 matcher med modell, 774 Kambi-linjer, 0 nya testspel; bästa edge +30.6% (Fenerbahçe Erzurumspor hörnor över 3.5 @ 2.80), +24.5% (Roma Roma hörnor över 9.5 @ 4.10), +22.0% (Sunderland hörnhandikapp -1.5 @ 2.15)
+  Sides rättad: ADO Den Haag – FC Utrecht över 3 -> vunnen (3–4)
+  Sides rättad: ADO Den Haag – FC Utrecht över 3.5 -> vunnen (3–4)
+Sides/totals: 49 matcher med Kambi + Pinnacle, 1905 linjer, 1 nya spel, 0 nya skuggspel, Smarkets-priser i 48 av 48; bästa edge +11.7% (Halmstads BK 1X2: 2), +9.5% (Kalmar FF 1X2: 2), +6.2% (Västerås SK FK 1X2: 1)
+  hörnor Sides rättad: ADO Den Haag – FC Utrecht hörnor under 7.5 -> förlorad (4–4)
+Hörnmodell (test): 8040 matcher i underlaget (17 ligor), 23 matcher med modell, 864 Kambi-linjer, 1 nya testspel; bästa edge +30.6% (Fenerbahçe Erzurumspor hörnor över 3.5 @ 2.80), +24.5% (Roma Roma hörnor över 9.5 @ 4.10), +18.2% (Sunderland hörnhandikapp -1.5 @ 2.15)
 Fotboll extra bolag: 0 nya hämtningar, 195 odds i bruk (oa_fanduel 75, oa_onexbet 120), krediter kvar 48, dagsbudget 26 (andel 40%), förbrukat idag 10
-PropLine: 13 anrop denna körning (231/1000 idag), 8596 priser i bruk
-OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 52 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
-OddsPapi: 0 anrop denna körning (22/230 i 2026-11), 0 bet365-priser sparade
-Tid: hämtning 684 s
-Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (34 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.18 (248 spelare; marginal vid 3,00 ≈ 22%)
+PropLine: 2 anrop denna körning (233/1000 idag), 9273 priser i bruk
+OddsPapi: 8 marknader med fler än ett utfall (kontrollera över/under)
+OddsPapi: 75 matcher hämtade, 75 med bet365-marknader, 75 med lagnamn, 16 startar inom 6 h; våra 54 matcher inom fönstret, 12 matchade mot våra, 4 med aktiva spelarpriser; 1 ligagrupper hoppades över
+OddsPapi: 1 anrop denna körning (23/230 i 2026-11), 624 bet365-priser sparade
+Tid: hämtning 637 s
+Marginal över alla matcher: uppmätt marginal: shots stege k=1.14 (41 spelare; marginal vid 3,00 ≈ 17%), shots_on_target stege k=1.16 (262 spelare; marginal vid 3,00 ≈ 19%)
   Kalmar FF – AIK: modell swe.1, 30 spelare
   Degerfors IF – Örgryte IS: modell swe.1, 29 spelare
   Västerås SK FK – Hammarby IF: modell swe.1, 25 spelare
@@ -113,34 +117,36 @@ Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (34 spelare; 
   Vitória-BA – Santos-SP: modell bra.1, 29 spelare
   Lyon – AS Monaco: modell fra.1, 29 spelare
   Como – Juventus: modell ita.1, 32 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.22, shots -0.52, shots_on_target -0.16
-  Feyenoord – Ajax: saknar matchlinjer från Pinnacle
-  Fortuna Sittard – SC Heerenveen: saknar matchlinjer från Pinnacle
-  Kalmar FF – AIK: väntade mål Pinnacle 3.22 mot Kambi 3.17 (kvot 1.015); uppmätt marginal: goal k=1.63
-Exempel uppmätt marginal: goal k=1.63
-  Degerfors IF – Örgryte IS: väntade mål Pinnacle 3.03 mot Kambi 2.84 (kvot 1.068); uppmätt marginal: goal k=1.16
-  Västerås SK FK – Hammarby IF: väntade mål Pinnacle 3.44 mot Kambi 3.53 (kvot 0.972); uppmätt marginal: goal k=1.27
-  IF Elfsborg – GAIS: väntade mål Pinnacle 3.03 mot Kambi 3.13 (kvot 0.968); uppmätt marginal: goal k=1.51
-  IFK Göteborg – IK Sirius FK: väntade mål Pinnacle 3.11 mot Kambi 3.12 (kvot 0.998); uppmätt marginal: goal k=1.22
-  Malmö FF – IF Brommapojkarna: väntade mål Pinnacle 3.30 mot Kambi 3.34 (kvot 0.989); uppmätt marginal: goal k=1.12
-  Djurgårdens IF – BK Häcken: väntade mål Pinnacle 3.20 mot Kambi 3.19 (kvot 1.003); uppmätt marginal: goal k=1.26
-  Halmstads BK – Mjällby AIF: väntade mål Pinnacle 2.89 mot Kambi 2.88 (kvot 1.004); uppmätt marginal: goal k=1.39
-  Auxerre – Marseille: väntade mål Pinnacle 2.91 mot Kambi 3.00 (kvot 0.969); uppmätt marginal: goal k=1.27, assist k=1.18, shots stege k=1.08 (21 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%)
-  Sassuolo – Napoli: väntade mål Pinnacle 3.04 mot Kambi 3.16 (kvot 0.961); uppmätt marginal: goal k=1.25, assist k=1.27, shots_on_target stege k=1.24 (21 spelare; marginal vid 3,00 ≈ 30%)
-  Brighton – Newcastle United: väntade mål Pinnacle 3.25 mot Kambi 3.15 (kvot 1.030); uppmätt marginal: goal k=1.21, assist k=1.25
-  Crystal Palace – Hull City: väntade mål Pinnacle 2.79 mot Kambi 2.84 (kvot 0.985); uppmätt marginal: goal k=1.24, assist k=1.28
-  Fulham – Bournemouth: väntade mål Pinnacle 2.82 mot Kambi 2.80 (kvot 1.008); uppmätt marginal: goal k=1.24, assist k=1.26, shots_on_target stege k=1.20 (10 spelare; marginal vid 3,00 ≈ 25%)
-  Sunderland – Tottenham: väntade mål Pinnacle 2.57 mot Kambi 2.61 (kvot 0.985); uppmätt marginal: goal k=1.23, assist k=1.25, shots_on_target stege k=1.08 (6 spelare; marginal vid 3,00 ≈ 9%)
-  SC Freiburg – RB Leipzig: väntade mål Pinnacle 3.30 mot Kambi 3.42 (kvot 0.967); uppmätt marginal: goal k=1.72, assist k=1.58, shots_on_target stege k=1.14 (7 spelare; marginal vid 3,00 ≈ 17%)
-  FC Copenhagen – FC Midtjylland: väntade mål Pinnacle 2.61 mot Kambi 2.76 (kvot 0.943); uppmätt marginal: goal k=1.59, assist k=1.44, shots_on_target stege k=1.16 (14 spelare; marginal vid 3,00 ≈ 19%)
-  Royal Antwerp FC – Anderlecht: väntade mål Pinnacle 3.08 mot Kambi 3.01 (kvot 1.020); uppmätt marginal: goal k=1.29, assist k=1.12
+  Real Sociedad – Sevilla: modell esp.1, 29 spelare
+  FC Porto – Sporting Lisbon: modell por.1, 30 spelare
+  Internacional-RS – RB Bragantino-SP: modell bra.1, 28 spelare
+  Corinthians-SP – Grêmio-RS: modell bra.1, 30 spelare
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.69, goal -0.26, shots -0.45, shots_on_target -0.19
+  Kalmar FF – AIK: väntade mål Pinnacle 3.22 mot Kambi 3.16 (kvot 1.019); uppmätt marginal: goal k=1.22
+Exempel uppmätt marginal: goal k=1.22
+  Degerfors IF – Örgryte IS: väntade mål Pinnacle 3.04 mot Kambi 2.84 (kvot 1.069); uppmätt marginal: goal k=1.16
+  Västerås SK FK – Hammarby IF: väntade mål Pinnacle 3.45 mot Kambi 3.49 (kvot 0.987); uppmätt marginal: goal k=1.25
+  IF Elfsborg – GAIS: väntade mål Pinnacle 3.03 mot Kambi 3.15 (kvot 0.960); uppmätt marginal: goal k=1.31
+  IFK Göteborg – IK Sirius FK: väntade mål Pinnacle 3.01 mot Kambi 3.12 (kvot 0.965); uppmätt marginal: goal k=1.24
+  Malmö FF – IF Brommapojkarna: väntade mål Pinnacle 3.30 mot Kambi 3.34 (kvot 0.987); uppmätt marginal: goal k=1.12
+  Djurgårdens IF – BK Häcken: väntade mål Pinnacle 3.12 mot Kambi 3.19 (kvot 0.979); uppmätt marginal: goal k=1.28
+  Halmstads BK – Mjällby AIF: väntade mål Pinnacle 2.91 mot Kambi 2.92 (kvot 0.996); uppmätt marginal: goal k=1.23
+  Auxerre – Marseille: väntade mål Pinnacle 2.86 mot Kambi 2.98 (kvot 0.961); uppmätt marginal: goal k=1.28, assist k=1.19, shots stege k=1.06 (21 spelare; marginal vid 3,00 ≈ 7%), shots_on_target stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%)
+  Sassuolo – Napoli: väntade mål Pinnacle 3.04 mot Kambi 3.16 (kvot 0.963); uppmätt marginal: goal k=1.25, assist k=1.26, shots_on_target stege k=1.24 (21 spelare; marginal vid 3,00 ≈ 30%)
+  Brighton – Newcastle United: väntade mål Pinnacle 3.23 mot Kambi 3.15 (kvot 1.026); uppmätt marginal: goal k=1.21, assist k=1.25
+  Crystal Palace – Hull City: väntade mål Pinnacle 2.78 mot Kambi 2.82 (kvot 0.985); uppmätt marginal: goal k=1.25, assist k=1.28
+  Fulham – Bournemouth: väntade mål Pinnacle 2.74 mot Kambi 2.80 (kvot 0.979); uppmätt marginal: goal k=1.26, assist k=1.28, shots_on_target stege k=1.20 (10 spelare; marginal vid 3,00 ≈ 25%)
+  Sunderland – Tottenham: väntade mål Pinnacle 2.58 mot Kambi 2.61 (kvot 0.987); uppmätt marginal: goal k=1.24, assist k=1.26, shots_on_target stege k=1.24 (6 spelare; marginal vid 3,00 ≈ 30%)
+  SC Freiburg – RB Leipzig: väntade mål Pinnacle 3.26 mot Kambi 3.34 (kvot 0.978); uppmätt marginal: goal k=1.31, assist k=1.22, shots stege k=1.14 (7 spelare; marginal vid 3,00 ≈ 17%), shots_on_target stege k=1.02 (21 spelare; marginal vid 3,00 ≈ 2%)
+  FC Copenhagen – FC Midtjylland: väntade mål Pinnacle 2.79 mot Kambi 2.76 (kvot 1.011); uppmätt marginal: goal k=1.54, assist k=1.40, shots_on_target stege k=1.16 (14 spelare; marginal vid 3,00 ≈ 19%)
+  Royal Antwerp FC – Anderlecht: väntade mål Pinnacle 3.09 mot Kambi 3.01 (kvot 1.024); uppmätt marginal: goal k=1.29, assist k=1.12
   Mallorca – CD Castellon: saknar matchlinjer från Pinnacle
-  Deportivo A Coruña – FC Barcelona: väntade mål Pinnacle 3.90 mot Kambi 3.98 (kvot 0.980); uppmätt marginal: goal k=1.44, assist k=1.49
-  PEC Zwolle – AZ Alkmaar: väntade mål Pinnacle 3.30 mot Kambi 3.35 (kvot 0.987); uppmätt marginal: goal k=1.52, assist k=1.43, shots_on_target stege k=1.13 (14 spelare; marginal vid 3,00 ≈ 15%)
+  Deportivo A Coruña – FC Barcelona: väntade mål Pinnacle 3.89 mot Kambi 3.98 (kvot 0.978); uppmätt marginal: goal k=1.45, assist k=1.49
+  PEC Zwolle – AZ Alkmaar: väntade mål Pinnacle 3.31 mot Kambi 3.37 (kvot 0.984); uppmätt marginal: goal k=1.52, assist k=1.44, shots_on_target stege k=1.14 (14 spelare; marginal vid 3,00 ≈ 17%)
   Fenerbahçe – Erzurumspor: saknar matchlinjer från Pinnacle
-  Toulouse – Rennes: väntade mål Pinnacle 3.21 mot Kambi 3.17 (kvot 1.013); uppmätt marginal: goal k=1.45, assist k=1.34, shots_on_target stege k=1.18 (7 spelare; marginal vid 3,00 ≈ 22%)
+  Toulouse – Rennes: väntade mål Pinnacle 3.23 mot Kambi 3.17 (kvot 1.019); uppmätt marginal: goal k=1.45, assist k=1.34, shots_on_target stege k=1.18 (7 spelare; marginal vid 3,00 ≈ 22%)
   Arsenal – Manchester City: väntade mål Pinnacle 2.96 mot Kambi 3.02 (kvot 0.980); uppmätt marginal: goal k=1.43, assist k=1.47
-  TSG Hoffenheim – FC Augsburg: väntade mål Pinnacle 4.03 mot Kambi 3.93 (kvot 1.027); uppmätt marginal: goal k=1.56, assist k=1.45, shots_on_target stege k=1.22 (7 spelare; marginal vid 3,00 ≈ 27%)
+  TSG Hoffenheim – FC Augsburg: väntade mål Pinnacle 4.02 mot Kambi 3.93 (kvot 1.023); uppmätt marginal: goal k=1.56, assist k=1.45, shots_on_target stege k=1.22 (7 spelare; marginal vid 3,00 ≈ 27%)
   Silkeborg IF – AGF Aarhus: saknar matchlinjer från Pinnacle
   Roma – Monza: väntade mål Pinnacle 3.81 mot Kambi 3.69 (kvot 1.035); uppmätt marginal: goal k=1.50, assist k=1.50, shots_on_target stege k=1.30 (7 spelare; marginal vid 3,00 ≈ 39%)
   Cadiz – Córdoba CF: saknar matchlinjer från Pinnacle
@@ -154,64 +160,71 @@ Exempel uppmätt marginal: goal k=1.63
   Vitória-BA – Santos-SP: väntade mål Pinnacle 3.00 mot Kambi 2.88 (kvot 1.042); uppmätt marginal: goal k=1.35, assist k=1.27
   Lyon – AS Monaco: väntade mål Pinnacle 2.83 mot Kambi 2.86 (kvot 0.990); uppmätt marginal: goal k=1.50, assist k=1.46
   Como – Juventus: väntade mål Pinnacle 2.73 mot Kambi 2.87 (kvot 0.953); uppmätt marginal: goal k=1.51, assist k=1.54, shots_on_target stege k=1.17 (28 spelare; marginal vid 3,00 ≈ 21%)
-Spelarmodell per 90 (fb2, skugga): 1319 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, bra.1, den.1, eng.1, esp.1, fra.1, ger.1, ita.1, ned.1, por.1, swe.1
-Tid: modell och utvärdering 240 s
+  Rosario Central – Barracas Central: saknar matchlinjer från Pinnacle
+  Almeria – Sporting de Gijón: saknar matchlinjer från Pinnacle
+  Real Sociedad – Sevilla: väntade mål Pinnacle 2.95 mot Kambi 2.94 (kvot 1.002); uppmätt marginal: goal k=1.48, assist k=1.49
+  FC Porto – Sporting Lisbon: väntade mål Pinnacle 2.74 mot Kambi 2.61 (kvot 1.050); uppmätt marginal: goal k=1.39, assist k=1.15
+  Internacional-RS – RB Bragantino-SP: väntade mål Pinnacle 2.92 mot Kambi 2.94 (kvot 0.994); uppmätt marginal: goal k=1.45, assist k=1.38, shots_on_target stege k=1.08 (21 spelare; marginal vid 3,00 ≈ 9%)
+  Corinthians-SP – Grêmio-RS: väntade mål Pinnacle 2.72 mot Kambi 2.61 (kvot 1.043); uppmätt marginal: goal k=1.58, assist k=1.45, shots_on_target stege k=1.08 (21 spelare; marginal vid 3,00 ≈ 9%)
+Spelarmodell per 90 (fb2, skugga): 1503 spelare med takt per 90, 33 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, bra.1, den.1, eng.1, esp.1, fra.1, ger.1, ita.1, ned.1, por.1, swe.1
+Tid: modell och utvärdering 324 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, oa_fanduel, oa_onexbet, paf, pl_bovada, pl_draftkings, pl_eplay24, pl_fanduel, pl_hardrock, pl_novig, pl_thescorebet, pl_williamhill_it, svenskaspel, unibet
-Spelarodds per marknad: assist 4158, goal 17929, shots 9044, shots_on_target 16358
-Kambi-marknader: assist='to give an assist (settled using opta data)':4158; goal='1st goalscorer':6644; goal='to score':6644; goal='to score at least 2 goals':3780; goal='to score at least 3 goals':728; goal='to score at least 4 goals':112; goal='to score at least 5 goals':21; shots="player's shots (settled using opta data)":9044; shots_on_target="player's shots on target (settled using opta data)":7567
+Spelarodds per marknad: assist 4501, goal 19486, shots 9457, shots_on_target 17840
+Kambi-marknader: assist='to give an assist (settled using opta data)':4501; goal='1st goalscorer':7226; goal='to score':7226; goal='to score at least 2 goals':4075; goal='to score at least 3 goals':826; goal='to score at least 4 goals':112; goal='to score at least 5 goals':21; shots="player's shots (settled using opta data)":9457; shots_on_target="player's shots on target (settled using opta data)":8372
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-Spelarmodell (testläge: styr inte spelen): 0 av 980 huvudben, 728 av 905 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -7.8%, -7.8%, -7.9% (av 821 ben)
-Bästa edge modelltest shots_on_target: -6.2%, -7.0%, -8.4% (av 758 ben)
+Spelarmodell (testläge: styr inte spelen): 0 av 1141 huvudben, 836 av 1066 testben har modell, 18 nya matcher hämtade från ESPN
+Bästa edge marknad shots_on_target: -7.4%, -7.4%, -7.4% (av 949 ben)
+Bästa edge modelltest shots_on_target: -5.8%, -6.6%, -7.5% (av 886 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
 Skuggspel: 0 nya bokförda (stoppade av reglerna, minst 2 % edge)
-Spelarprops-test startelvor (alla ben): 191 spelbara ben klara, 694 väntar på startelvan, 20 stoppade (inte i startelvan)
-Spelarprops-konsensus: finns för 558 av 905 ben, snitt edge mot konsensus -5.7%, 148 med minst 2%
-Benlogg: 27 nya + 135 uppdaterade ben (bekräftade startande), 381 öppna, 0 nya avgjorda, 1237 avgjorda totalt
-Benlogg pappersspel modell hyb edge ≥ 0%: n=221, träff 22.6%, ROI -28.2% (t -2.92), CLV -0.2%
-Benlogg pappersspel modell hyb edge ≥ 2%: n=199, träff 21.1%, ROI -29.9% (t -2.92), CLV -0.1%
-Benlogg pappersspel modell hyb edge ≥ 5%: n=180, träff 21.1%, ROI -29.2% (t -2.70), CLV -0.1%
-Benlogg pappersspel modell utfallsankrad edge ≥ 0%: n=146, träff 19.9%, ROI -26.7% (t -2.11), CLV +0.2%
-Benlogg pappersspel modell utfallsankrad edge ≥ 2%: n=137, träff 19.7%, ROI -26.4% (t -2.01), CLV +0.2%
-Benlogg pappersspel modell utfallsankrad edge ≥ 5%: n=121, träff 17.4%, ROI -36.9% (t -2.86), CLV +0.3%
-Benlogg pappersspel konsensus edge ≥ 0%: n=327, träff 26.9%, ROI -27.0% (t -3.67), CLV -0.3%
-Benlogg pappersspel konsensus edge ≥ 2%: n=286, träff 27.3%, ROI -24.8% (t -3.08), CLV -0.2%
-Benlogg pappersspel konsensus edge ≥ 5%: n=234, träff 27.4%, ROI -20.5% (t -2.21), CLV -0.2%
-Benlogg pappersspel modell per 90 (fb2) edge ≥ 0%: n=120, träff 25.8%, ROI -30.6% (t -2.57), CLV +0.3%
-Benlogg pappersspel modell per 90 (fb2) edge ≥ 2%: n=110, träff 24.5%, ROI -30.7% (t -2.41), CLV +0.4%
-Benlogg pappersspel modell per 90 (fb2) edge ≥ 5%: n=91, träff 20.9%, ROI -41.0% (t -3.13), CLV +0.3%
-Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 0%: n=126, träff 25.4%, ROI -36.9% (t -3.55), CLV -0.1%
-Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 2%: n=116, träff 25.9%, ROI -34.1% (t -3.05), CLV -0.1%
-Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 5%: n=101, träff 26.7%, ROI -31.7% (t -2.62), CLV -0.2%
-Benlogg pappersspel ALLA ben (ingen filtrering, referens): n=1041, ROI -37.2%
-Benlogg marginal linje 0.5: n=715, träff 26.6% mot implicerad 38.4%, ROI -35.9% (t -8.14)
-Benlogg marginal linje 1.5: n=266, träff 18.4% mot implicerad 29.9%, ROI -39.4% (t -4.73)
-Benlogg marginal linje 2.5+: n=60, träff 15.0% mot implicerad 24.0%, ROI -42.3% (t -2.26)
-Benlogg marginal odds 1.4–1.6: n=64, träff 53.1% mot implicerad 67.0%, ROI -20.7% (t -2.20)
-Benlogg marginal odds 1.6–1.9: n=110, träff 52.7% mot implicerad 57.8%, ROI -9.2% (t -1.12)
-Benlogg marginal odds 1.9–2.5: n=160, träff 30.6% mot implicerad 46.3%, ROI -33.6% (t -4.22)
-Benlogg marginal odds 2.5–4.0: n=364, träff 18.7% mot implicerad 31.5%, ROI -39.9% (t -6.00)
-Benlogg marginal odds 4.0–6.0: n=343, träff 11.4% mot implicerad 21.3%, ROI -48.1% (t -6.08)
-Benlogg marginal modellens edge -9.00..-0.15: n=689, träff 23.8% mot implicerad 36.2%, ROI -38.9% (t -8.41)
-Benlogg marginal modellens edge -0.15..-0.05: n=96, träff 29.2% mot implicerad 38.8%, ROI -36.5% (t -3.28)
-Benlogg marginal modellens edge -0.05..+0.00: n=35, träff 17.1% mot implicerad 38.4%, ROI -62.8% (t -4.20)
-Benlogg marginal modellens edge +0.00..+0.05: n=41, träff 29.3% mot implicerad 37.4%, ROI -24.0% (t -1.12)
-Benlogg marginal modellens edge +0.05..+9.00: n=180, träff 21.1% mot implicerad 29.3%, ROI -29.2% (t -2.70)
-Benlogg shots_on_target 0.5: n=780, utfall 0.295 | modell p 0.321 Brier 0.1902 | marknad p 0.365 Brier 0.1810 | t(modell bättre) -1.81 | utfallsankrad modell Brier 0.1897 (rå 0.1902) | fb2 (per 90) n=609 p 0.311 Brier 0.1821 mot hyb 0.1873 (t +1.43) och marknad 0.1773 (t -1.06) | fb2k (+ kontext) n=609 Brier 0.1811 mot fb2 0.1821 (t +0.74) | konsensus p 0.394 (n=597) Brier 0.1903 mot marknad 0.1823, t -2.81
-Benlogg nivåkalibrering shots_on_target 0.5: a=-0.206 b=0.894 (n=780), pröva på nyaste 234: Brier rå 0.1850 -> kalibrerad 0.1832 (sparas)
-Benlogg shots_on_target 1.5: n=327, utfall 0.159 | modell p 0.135 Brier 0.1283 | marknad p 0.223 Brier 0.1276 | t(modell bättre) -0.11 | utfallsankrad modell Brier 0.1281 (rå 0.1283) | fb2 (per 90) n=250 p 0.166 Brier 0.1287 mot hyb 0.1313 (t +0.72) och marknad 0.1296 (t +0.16) | fb2k (+ kontext) n=250 Brier 0.1288 mot fb2 0.1287 (t -0.01) | konsensus p 0.245 (n=245) Brier 0.1360 mot marknad 0.1314, t -1.30
-Benlogg nivåkalibrering shots_on_target 1.5: a=-0.234 b=0.737 (n=327), pröva på nyaste 99: Brier rå 0.1316 -> kalibrerad 0.1305 (sparas)
-Benlogg shots_on_target 2.5+: n=130, utfall 0.092 | modell p 0.056 Brier 0.0789 | marknad p 0.140 Brier 0.0774 | t(modell bättre) -0.25 | fb2 (per 90) n=100 p 0.078 Brier 0.0977 mot hyb 0.1014 (t +1.12) och marknad 0.0934 (t -0.79) | fb2k (+ kontext) n=100 Brier 0.0972 mot fb2 0.0977 (t +0.15) | konsensus p 0.142 (n=99) Brier 0.0815 mot marknad 0.0810, t -0.18
-Benlogg Kambi-nivå shots_on_target|0.5: n=780, 53 matcher, p_adj − utfall +0.071; a=-0.116 b=1.043; nyaste 16 matcher: log-loss rå 0.5136 -> kalibrerad 0.5065 (sparas)
-Benlogg Kambi-nivå shots_on_target|1.5: n=327, 53 matcher, p_adj − utfall +0.064; a=-0.050 b=1.059; nyaste 16 matcher: log-loss rå 0.4426 -> kalibrerad 0.4381 (sparas)
-Benlogg Kambi-nivå shots_on_target|2.5+: n=130, 43 matcher, p_adj − utfall +0.048 (väntar på 150 ben och 40 matcher)
-Benlogg konsensusmarginal: bäst 0.30 på 941 ben (antagen 0.07); pröva på nyaste 283: log-loss 0.5220 -> 0.5046 med 0.30 (optimum på rutnätets kant: marginalen förklarar inte avvikelsen, sparas inte)
-Spelarprops-test: 905 ben med hybridmodell, 0 med minst 2% edge (modell), 7 nya bokförda, 523 totalt
+Spelarprops-test startelvor (alla ben): 196 spelbara ben klara, 870 väntar på startelvan, 0 stoppade (inte i startelvan)
+Spelarprops-konsensus: finns för 607 av 1066 ben, snitt edge mot konsensus -4.8%, 168 med minst 2%
+Benlogg: 3 nya + 101 uppdaterade ben (bekräftade startande), 327 öppna, 57 nya avgjorda, 1294 avgjorda totalt
+Benlogg pappersspel modell hyb edge ≥ 0%: n=232, träff 23.3%, ROI -26.6% (t -2.82), CLV -0.2%
+Benlogg pappersspel modell hyb edge ≥ 2%: n=208, träff 21.6%, ROI -28.8% (t -2.87), CLV -0.0%
+Benlogg pappersspel modell hyb edge ≥ 5%: n=186, träff 21.5%, ROI -28.2% (t -2.64), CLV -0.1%
+Benlogg pappersspel modell utfallsankrad edge ≥ 0%: n=150, träff 20.0%, ROI -25.8% (t -2.06), CLV +0.2%
+Benlogg pappersspel modell utfallsankrad edge ≥ 2%: n=141, träff 19.9%, ROI -25.5% (t -1.95), CLV +0.2%
+Benlogg pappersspel modell utfallsankrad edge ≥ 5%: n=123, träff 17.9%, ROI -34.4% (t -2.64), CLV +0.3%
+Benlogg pappersspel konsensus edge ≥ 0%: n=334, träff 26.3%, ROI -28.5% (t -3.95), CLV -0.3%
+Benlogg pappersspel konsensus edge ≥ 2%: n=292, träff 26.7%, ROI -26.3% (t -3.33), CLV -0.2%
+Benlogg pappersspel konsensus edge ≥ 5%: n=237, träff 27.0%, ROI -21.5% (t -2.34), CLV -0.2%
+Benlogg pappersspel modell per 90 (fb2) edge ≥ 0%: n=125, träff 26.4%, ROI -28.9% (t -2.46), CLV +0.2%
+Benlogg pappersspel modell per 90 (fb2) edge ≥ 2%: n=115, träff 25.2%, ROI -28.8% (t -2.29), CLV +0.3%
+Benlogg pappersspel modell per 90 (fb2) edge ≥ 5%: n=94, träff 21.3%, ROI -40.8% (t -3.19), CLV +0.2%
+Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 0%: n=136, träff 27.2%, ROI -31.2% (t -2.98), CLV -0.1%
+Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 2%: n=124, träff 26.6%, ROI -31.8% (t -2.91), CLV -0.1%
+Benlogg pappersspel modell per 90 + kontext (fb2k) edge ≥ 5%: n=109, träff 27.5%, ROI -29.3% (t -2.48), CLV -0.2%
+Benlogg pappersspel ALLA ben (ingen filtrering, referens): n=1085, ROI -37.0%
+Benlogg marginal linje 0.5: n=743, träff 26.6% mot implicerad 38.5%, ROI -36.0% (t -8.34)
+Benlogg marginal linje 1.5: n=279, träff 19.0% mot implicerad 29.9%, ROI -37.9% (t -4.63)
+Benlogg marginal linje 2.5+: n=63, träff 14.3% mot implicerad 23.9%, ROI -45.0% (t -2.52)
+Benlogg marginal odds 1.4–1.6: n=69, träff 52.2% mot implicerad 67.0%, ROI -22.2% (t -2.45)
+Benlogg marginal odds 1.6–1.9: n=112, träff 53.6% mot implicerad 57.8%, ROI -7.7% (t -0.94)
+Benlogg marginal odds 1.9–2.5: n=166, träff 30.7% mot implicerad 46.3%, ROI -33.5% (t -4.29)
+Benlogg marginal odds 2.5–4.0: n=385, träff 19.0% mot implicerad 31.5%, ROI -39.3% (t -6.08)
+Benlogg marginal odds 4.0–6.0: n=353, träff 11.3% mot implicerad 21.3%, ROI -48.3% (t -6.22)
+Benlogg marginal modellens edge -9.00..-0.15: n=713, träff 23.7% mot implicerad 36.2%, ROI -39.4% (t -8.72)
+Benlogg marginal modellens edge -0.15..-0.05: n=103, träff 29.1% mot implicerad 38.7%, ROI -35.7% (t -3.28)
+Benlogg marginal modellens edge -0.05..+0.00: n=37, träff 18.9% mot implicerad 38.6%, ROI -59.6% (t -4.04)
+Benlogg marginal modellens edge +0.00..+0.05: n=46, träff 30.4% mot implicerad 37.5%, ROI -20.3% (t -1.00)
+Benlogg marginal modellens edge +0.05..+9.00: n=186, träff 21.5% mot implicerad 29.4%, ROI -28.2% (t -2.64)
+Benlogg shots_on_target 0.5: n=811, utfall 0.297 | modell p 0.323 Brier 0.1899 | marknad p 0.367 Brier 0.1806 | t(modell bättre) -1.90 | utfallsankrad modell Brier 0.1896 (rå 0.1899) | fb2 (per 90) n=640 p 0.313 Brier 0.1816 mot hyb 0.1871 (t +1.55) och marknad 0.1770 (t -1.08) | fb2k (+ kontext) n=640 Brier 0.1802 mot fb2 0.1816 (t +1.01) | konsensus p 0.394 (n=624) Brier 0.1900 mot marknad 0.1818, t -2.97
+Benlogg nivåkalibrering shots_on_target 0.5: a=-0.183 b=0.923 (n=811), pröva på nyaste 244: Brier rå 0.1848 -> kalibrerad 0.1850 (förbättrar för lite, sparas inte)
+Benlogg shots_on_target 1.5: n=344, utfall 0.163 | modell p 0.136 Brier 0.1302 | marknad p 0.223 Brier 0.1281 | t(modell bättre) -0.35 | utfallsankrad modell Brier 0.1300 (rå 0.1302) | fb2 (per 90) n=267 p 0.166 Brier 0.1320 mot hyb 0.1336 (t +0.44) och marknad 0.1301 (t -0.38) | fb2k (+ kontext) n=267 Brier 0.1320 mot fb2 0.1320 (t +0.03) | konsensus p 0.244 (n=255) Brier 0.1337 mot marknad 0.1292, t -1.33
+Benlogg nivåkalibrering shots_on_target 1.5: a=-0.175 b=0.758 (n=344), pröva på nyaste 104: Brier rå 0.1503 -> kalibrerad 0.1486 (sparas)
+Benlogg shots_on_target 2.5+: n=139, utfall 0.086 | modell p 0.056 Brier 0.0740 | marknad p 0.139 Brier 0.0734 | t(modell bättre) -0.10 | fb2 (per 90) n=109 p 0.077 Brier 0.0900 mot hyb 0.0933 (t +1.08) och marknad 0.0871 (t -0.59) | fb2k (+ kontext) n=109 Brier 0.0895 mot fb2 0.0900 (t +0.17) | konsensus p 0.141 (n=103) Brier 0.0788 mot marknad 0.0782, t -0.22
+Benlogg nivåkalibrering shots_on_target|0.5: tidigare anpassning rensas (slår inte rå på mer data, startvärdet används)
+Benlogg Kambi-nivå shots_on_target|0.5: n=811, 55 matcher, p_adj − utfall +0.070; a=-0.116 b=1.047; nyaste 17 matcher: log-loss rå 0.5225 -> kalibrerad 0.5156 (sparas)
+Benlogg Kambi-nivå shots_on_target|1.5: n=344, 55 matcher, p_adj − utfall +0.060; a=-0.048 b=1.061; nyaste 17 matcher: log-loss rå 0.4315 -> kalibrerad 0.4271 (sparas)
+Benlogg Kambi-nivå shots_on_target|2.5+: n=139, 45 matcher, p_adj − utfall +0.053 (väntar på 150 ben och 40 matcher)
+Benlogg konsensusmarginal: bäst 0.30 på 982 ben (antagen 0.07); pröva på nyaste 295: log-loss 0.5039 -> 0.4920 med 0.30 (optimum på rutnätets kant: marginalen förklarar inte avvikelsen, sparas inte)
+Spelarprops-test: 1066 ben med hybridmodell, 0 med minst 2% edge (modell), 2 nya bokförda, 525 totalt
 Modelltest: 0 spelbara enligt modellen, 0 nya testspel bokförda
 Domare: 64 kommande matcher med utsedd domare (UEFA + football-data)
-Fouls (test): 510 ben med modell, 3 klarar kraven, 0 nya bokförda, bästa edge +30.9%, +19.4%, +10.7%, 0 nya ESPN-matcher, domare känd i 5 matcher
+Fouls (test): 563 ben med modell, 3 klarar kraven, 0 nya bokförda, bästa edge +30.9%, +19.4%, +10.7%, 0 nya ESPN-matcher, domare känd i 5 matcher
 Notiser skickade: 0
