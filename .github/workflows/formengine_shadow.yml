@@ -41,6 +41,19 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # Varje CI-jobb får en helt ny disk, så JsonClient:s egen 30-min-TTL-
+      # cache (adapters/http.py) var tidigare meningslös över körningsgränsen
+      # - historik-data ändras inte mellan cykler så gammal cache är ofarlig,
+      # JsonClient:s egen mtime-koll avgör fräschhet, cache-nyckeln här
+      # behöver bara träffa (unik key -> alltid restore-keys-fallback).
+      - name: Cache ESPN-svar mellan körningar
+        uses: actions/cache@v4
+        with:
+          path: .cache_formengine_espn
+          key: formengine-espn-${{ github.run_id }}
+          restore-keys: |
+            formengine-espn-
+
       - name: Hämta shadow-data-grenen (helt egen, aldrig ihopslagen med "data")
         run: |
           git config user.name "formengine-shadow"

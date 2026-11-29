@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 import time
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 from ..adapters import match_resolve
 from ..adapters.espn import EspnAdapter
@@ -92,13 +93,20 @@ def build_logs_and_minutes(
             team_leagues[home_id] = matched_league
             team_leagues[away_id] = matched_league
 
-    raw_logs: list[GameLog] = []
-    for team_id, league in team_leagues.items():
+    def _fetch_team(item: tuple[str, str]) -> list[GameLog]:
+        team_id, league = item
         try:
-            raw_logs.extend(recent_game_logs_for_team(espn, league, team_id, before=before, max_games=15))
+            return recent_game_logs_for_team(espn, league, team_id, before=before, max_games=15)
         except Exception as exc:
             print(f"[live_football] historik {team_id} ({league}): fel ({exc})", file=sys.stderr)
-            continue
+            return []
+
+    raw_logs: list[GameLog] = []
+    # Trådpool: ren I/O-väntan, JsonClient.get:s artighetsgräns (min_interval_s)
+    # är trådsäker och gäller fortfarande per-process - se adapters/http.py.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for logs in pool.map(_fetch_team, team_leagues.items()):
+            raw_logs.extend(logs)
     dedup = {(g.game_id, g.player_id, g.stat): g for g in raw_logs}
     all_logs = list(dedup.values())
 
