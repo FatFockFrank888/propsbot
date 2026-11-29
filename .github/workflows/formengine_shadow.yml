@@ -27,7 +27,11 @@ concurrency:
 jobs:
   shadow:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Höjt från 15 (28/11) efter att fotboll+hockey lades till 29/11: Kambis
+    # "football/all" omfattar ALLA ligor globalt (medvetet - användaren spelar
+    # bredare än toppligorna), så en full cykel med alla tre sporter tog över
+    # 15 minuter i en riktig körning och blev avbruten (status "cancelled").
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +51,7 @@ jobs:
             git worktree add --orphan -b shadow-data shadow_state
           fi
 
-      - name: Kör shadow-cykel (NBA, Paf/Svenska Spel/ATG + ESPN)
+      - name: Kör shadow-cykel (NBA, fotboll, hockey - Paf/Svenska Spel/ATG + ESPN)
         run: python -m formengine.pipeline.run_shadow --output shadow_state/shadow_output
 
       - name: Spara shadow-logg till shadow-data-grenen

@@ -69,7 +69,11 @@ def run(settings_path: Path, output_dir: Path) -> int:
 
     total_games = 0
     total_staked = 0
-    for sport_name, live in (("NBA", live_nba), ("fotboll", live_football), ("hockey", live_hockey)):
+    # Fotboll sist: Kambis "football/all" täcker ALLA ligor globalt (med
+    # avsikt - se live_football.py), vilket gör den klart dyrast i nätverkstid.
+    # NBA/hockey ska alltid hinna klart även om fotboll blir avbruten av
+    # CI-tidsgränsen (hände på riktigt 29/11, se formengine_shadow.yml).
+    for sport_name, live in (("NBA", live_nba), ("hockey", live_hockey), ("fotboll", live_football)):
         try:
             games = live.build_games_provider(kambi)()
             props_provider = live.build_props_provider(kambi)

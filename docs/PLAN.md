@@ -170,6 +170,18 @@ bolag stöds med Paf som primär.
    pekar på kolumnbokstäver inte går sönder). Ett nätverksfel i en sport stoppar
    inte de andra. Hockey-utdatan måste läsas extra noga innan den litas på –
    samma mönster som avslöjade tre verkliga buggar i NBA-kopplingen.
+
+   **Riktig bugg hittad i första körningen (2026-11-29):** CI-jobbets
+   `timeout-minutes: 15` räckte inte – fotbollscykeln (Kambis "football/all"
+   omfattar avsiktligt ALLA ligor globalt, användaren spelar bredare än
+   toppligorna) hann bara logga 62 ben innan jobbet avbröts
+   (`conclusion: cancelled`), och hockey hann aldrig starta den cykeln.
+   Ingen data gick förlorad (spara-steget har `if: always()` och ben loggas
+   ett i taget vartefter, se `engine.py`), men täckningen blev ojämn.
+   Åtgärdat: `timeout-minutes` höjt till 25, och `run_shadow.py` kör nu
+   NBA och hockey (billiga, en liga var) FÖRE fotboll (den dyra, breda
+   skanningen) så de två förstnämnda alltid hinner klart även om fotboll
+   blir avbruten igen.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
