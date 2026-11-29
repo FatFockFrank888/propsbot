@@ -156,10 +156,20 @@ bolag stöds med Paf som primär.
    90 dagars sparande) och skickar valfritt `[SHADOW]`-notiser via en egen
    ntfy-topic (`formengine_shadow_ntfy_topic`, tom som standard – ingen push
    skickas förrän den sätts). Rör inte `data`-grenen eller `bevaka.yml`.
-   Känd förenkling: `minutes_provider` i `live_nba.py` använder bara ett enkelt
-   medelvärde av senaste 5 matchernas minuter, inte den fulla blowout-/B2B-/
-   lagkamrat-modellen i `stats/minutes.py` – det kräver matchbildsdata som inte
-   är ihopkopplad än. Fotboll/hockey körs inte i shadow-workflowet ännu.
+   Känd förenkling: `minutes_provider` i `live_nba.py`/`live_football.py`/
+   `live_hockey.py` använder bara ett enkelt medelvärde av senaste 5 matchernas
+   minuter, inte den fulla blowout-/B2B-/lagkamrat-modellen i `stats/minutes.py`
+   – det kräver matchbildsdata som inte är ihopkopplad än.
+   **Fotboll och hockey körs nu också i shadow-workflowet** (sedan 2026-11-29)
+   – `pipeline/live_football.py` (Kambi all-ligor + ESPN över flera ligakoder:
+   eng.1/esp.1/ger.1/ita.1/fra.1/uefa.champions/swe.1) och `pipeline/live_hockey.py`
+   (samma mönster som NBA, men **OVERIFIERAD** mot riktig NHL-data – ingen lokal
+   referenskod fanns kvar efter att NHL togs bort 12/11). `run_shadow.py` kör nu
+   alla tre sporter i samma invocation, var sin cykel, loggade i samma CSV:er med
+   en ny `sport`-kolumn sist (så gamla rader utan kolumnen och Sheet-formler som
+   pekar på kolumnbokstäver inte går sönder). Ett nätverksfel i en sport stoppar
+   inte de andra. Hockey-utdatan måste läsas extra noga innan den litas på –
+   samma mönster som avslöjade tre verkliga buggar i NBA-kopplingen.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
