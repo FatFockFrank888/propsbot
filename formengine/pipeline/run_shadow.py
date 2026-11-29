@@ -1,4 +1,5 @@
-"""CLI: kör en shadow-cykel mot riktig NBA-data (Paf/Svenska Spel/ATG + ESPN).
+"""CLI: kör en shadow-cykel mot riktig data för NBA, fotboll och hockey
+(Paf/Svenska Spel/ATG + ESPN).
 
     python -m formengine.pipeline.run_shadow
 
@@ -23,7 +24,7 @@ from ..adapters.http import JsonClient
 from ..adapters.kambi import KambiAdapter
 from ..reporting.shadow_log import ShadowLogger
 from ..staking.config import load_staking_config
-from . import live_nba
+from . import live_football, live_hockey, live_nba
 from .engine import run_shadow_cycle
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -63,26 +64,37 @@ def run(settings_path: Path, output_dir: Path) -> int:
     kambi = KambiAdapter(fetch=kambi_client.get)
     espn = EspnAdapter(fetch=espn_client.get)
 
-    games = live_nba.build_games_provider(kambi)()
-    props_provider = live_nba.build_props_provider(kambi)
-    logs_provider, minutes_provider = live_nba.build_logs_and_minutes(espn, games)
-    injury_provider = live_nba.build_injury_provider(espn)
-
     logger = ShadowLogger(output_dir)
     sender = make_ntfy_sender(shadow_topic)
 
-    staked = run_shadow_cycle(
-        games_provider=lambda: games,
-        props_provider=props_provider,
-        logs_provider=logs_provider,
-        injury_provider=injury_provider,
-        minutes_provider=minutes_provider,
-        shadow_logger=logger,
-        shadow_sender=sender,
-        bankroll=bankroll,
-        staking_config=staking_config,
-    )
-    print(f"Shadow-cykel klar: {len(games)} matcher, {len(staked)} parlayer föreslagna "
+    total_games = 0
+    total_staked = 0
+    for sport_name, live in (("NBA", live_nba), ("fotboll", live_football), ("hockey", live_hockey)):
+        try:
+            games = live.build_games_provider(kambi)()
+            props_provider = live.build_props_provider(kambi)
+            logs_provider, minutes_provider = live.build_logs_and_minutes(espn, games)
+            injury_provider = live.build_injury_provider(espn)
+
+            staked = run_shadow_cycle(
+                games_provider=lambda games=games: games,
+                props_provider=props_provider,
+                logs_provider=logs_provider,
+                injury_provider=injury_provider,
+                minutes_provider=minutes_provider,
+                shadow_logger=logger,
+                shadow_sender=sender,
+                bankroll=bankroll,
+                staking_config=staking_config,
+            )
+        except Exception as exc:
+            print(f"[run_shadow] {sport_name}: hela cykeln misslyckades ({exc})", file=sys.stderr)
+            continue
+        total_games += len(games)
+        total_staked += len(staked)
+        print(f"[run_shadow] {sport_name}: {len(games)} matcher, {len(staked)} singlar föreslagna.")
+
+    print(f"Shadow-cykel klar: {total_games} matcher totalt, {total_staked} singlar föreslagna totalt "
           f"(loggat i {output_dir}).")
     return 0
 

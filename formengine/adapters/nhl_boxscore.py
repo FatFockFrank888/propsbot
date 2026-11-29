@@ -9,7 +9,8 @@ ett riktigt ESPN NHL-summary-svar innan detta används skarpt.
 """
 from __future__ import annotations
 
-from ..schema import Game, GameLog
+from ..schema import Game, GameLog, Sport, Team
+from .espn import EspnAdapter
 from .names import name_key
 
 BASE_STAT_LABELS = {
@@ -72,4 +73,21 @@ def parse_nhl_boxscore(raw: dict, game: Game) -> list[GameLog]:
                     logs.append(GameLog(game_id=game.id, player_id=player_id, stat=stat, value=value,
                                           minutes_played=toi, is_home=is_home,
                                           opponent_id=opponent_id, game_ts=game.start_ts))
+    return logs
+
+
+def recent_game_logs_for_team(espn: EspnAdapter, team_id: str, before: float,
+                                max_games: int = 20) -> list[GameLog]:
+    """Samma princip som nba_boxscore.recent_game_logs_for_team, för NHL."""
+    logs: list[GameLog] = []
+    for start, event_id, opponent_id, is_home in espn.completed_team_games(
+            Sport.HOCKEY, team_id, before=before, max_games=max_games):
+        raw = espn.summary(Sport.HOCKEY, event_id)
+        if not raw:
+            continue
+        home_id = team_id if is_home else (opponent_id or "")
+        away_id = (opponent_id or "") if is_home else team_id
+        game = Game(id=event_id, sport=Sport.HOCKEY, start_ts=start,
+                    home=Team(id=home_id, name=""), away=Team(id=away_id, name=""))
+        logs.extend(parse_nhl_boxscore(raw, game))
     return logs

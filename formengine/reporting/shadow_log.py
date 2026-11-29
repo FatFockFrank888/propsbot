@@ -14,9 +14,12 @@ from ..staking.leg_stake import StakedLeg
 from ..staking.parlay_stake import StakedParlay
 
 LEG_FIELDS = ["ts", "game_id", "player_id", "market", "side", "line", "hit_rate",
-              "sample_size", "model_probability", "qualifies", "injury_status", "flags"]
+              "sample_size", "model_probability", "qualifies", "injury_status", "flags", "sport"]
 SINGLE_FIELDS = ["ts", "game_id", "player_id", "market", "side", "line", "book", "odds",
-                  "hit_rate", "sample_size", "model_probability", "stake_fraction", "stake_amount"]
+                  "hit_rate", "sample_size", "model_probability", "stake_fraction", "stake_amount", "sport"]
+# "sport" läggs sist, inte infogat mitt i - befintliga rader på shadow-data-grenen
+# saknar kolumnen men förblir läsbara (CSV-läsare lämnar bara sista fältet tomt),
+# och Sheet-formler som redan pekar på kolumnbokstäver (J, M, ...) slutar inte fungera.
 PARLAY_FIELDS = ["ts", "size", "combined_probability", "combined_decimal_odds",
                   "stake_fraction", "stake_amount", "player_ids"]
 
@@ -43,7 +46,7 @@ class ShadowLogger:
         flags = ";".join(flag.code for flag in leg.signal_flags)
         row = [now, leg.prop.game.id, leg.prop.player_id, leg.prop.market, leg.prop.side,
                leg.prop.line, leg.hit_rate, leg.sample_size, leg.model_probability,
-               leg.qualifies, leg.injury_status.value, flags]
+               leg.qualifies, leg.injury_status.value, flags, leg.prop.game.sport.value]
         with self._legs_path.open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(row)
 
@@ -52,7 +55,7 @@ class ShadowLogger:
         leg = staked.leg
         row = [now, leg.prop.game.id, leg.prop.player_id, leg.prop.market, leg.prop.side,
                leg.prop.line, staked.book.value, staked.odds, leg.hit_rate, leg.sample_size,
-               leg.model_probability, staked.stake_fraction, staked.stake_amount]
+               leg.model_probability, staked.stake_fraction, staked.stake_amount, leg.prop.game.sport.value]
         with self._singles_path.open("a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(row)
 
