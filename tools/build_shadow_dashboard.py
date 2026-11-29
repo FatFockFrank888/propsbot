@@ -6,32 +6,42 @@ En vanlig Claude-artefakt kan INTE göra fetch() mot externa domäner
 fetched"). Datan måste därför hämtas och bakas in HÄR (servercode, inte
 sidans egen JS) varje gång dashboarden ska uppdateras.
 
-Användning:
+Användning (körs i en checkout av propsbot-repot):
+    git fetch origin shadow-data
     python3 tools/build_shadow_dashboard.py > dashboard.html
 
 Resultatet publiceras sedan med Claude Artifacts-verktyget
 (publish_version, slug 62b27f31-a257-4e47-9b5a-c017db9cbc39) - det här
 skriptet bakar bara in datan, det publicerar inte själv.
+
+Läser via `git show origin/shadow-data:...`, INTE raw.githubusercontent.com
+- den vägen cachar GitHub:s CDN (Fastly) aggressivt (max-age=300) och
+ignorerar cache-busting-query-parametrar, så en nyss gjord commit kunde
+visa sig som gammal data i flera minuter. git-objekt är alltid exakta.
 """
 from __future__ import annotations
 
 import csv
 import io
 import json
+import subprocess
 import sys
 import time
-import urllib.request
 
-BASE = "https://raw.githubusercontent.com/FatFockFrank888/propsbot/shadow-data/shadow_output/"
+CSV_PATH = "shadow_output/{name}"
 
 
 def fetch_csv(name: str) -> list[dict]:
-    url = f"{BASE}{name}?t={int(time.time())}"
     try:
-        with urllib.request.urlopen(url, timeout=20) as response:
-            text = response.read().decode("utf-8")
-    except Exception as exc:  # nätverksfel ska inte krascha dashboard-bygget
-        print(f"kunde inte hämta {name}: {exc}", file=sys.stderr)
+        subprocess.run(["git", "fetch", "--depth", "1", "origin", "shadow-data"],
+                        check=True, capture_output=True, text=True)
+        result = subprocess.run(
+            ["git", "show", f"origin/shadow-data:{CSV_PATH.format(name=name)}"],
+            check=True, capture_output=True, text=True,
+        )
+        text = result.stdout
+    except subprocess.CalledProcessError as exc:  # git-fel ska inte krascha dashboard-bygget
+        print(f"kunde inte hämta {name}: {exc.stderr}", file=sys.stderr)
         return []
     return list(csv.DictReader(io.StringIO(text)))
 
