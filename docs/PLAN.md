@@ -226,6 +226,18 @@ bolag stöds med Paf som primär.
    varje cykel. `build_games_provider` filtrerar nu Kambis matcher mot den
    här cykelns shard INNAN props hämtas (annars hade hela vinsten ätits
    upp), inte bara i historik-uppslaget.
+
+   **Fjärde riktiga körningen (run 46217420659, 2026-11-29) - FÖRSTA
+   LYCKADE:** `conclusion: success`, ~31 min totalt (checkout+cache+cykel+
+   commit). Riktiga, rimliga rader loggade för både NBA (Dylan Harper,
+   James Harden, Giannis m.fl., hit rate 0,65-1,0, sample size 8-20) och
+   fotboll (Bundesliga-spelare: Patrik Schick, Igor Matanovic m.fl.) -
+   singlar med vettiga stake-belopp (~0,3 % av kassan, under taket).
+   Hockey loggade 0 ben än - troligen inga NHL-matcher i Kambis
+   30-timmarsfönster just då (ingen krasch, `games_provider` returnerar
+   tomt rent), inte nödvändigtvis ett fel - följs upp om det kvarstår
+   över fler cykler. Shadow-perioden för alla tre sporter är nu igång
+   på riktigt.
 6. **Skarp övergång & upprensning** ⏳ *(medvetet inte gjort ännu)* – Att koppla in
    `formengine` i `bevaka.yml`, rensa den skarpa `data`-grenens ledger/CSV-state och ta
    bort CLV-modulerna (`clv_signal.py`/`skarp_clv.py`/`skarp_bakat.py`/CLV-larmet i
