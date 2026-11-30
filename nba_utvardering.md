@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-11-30T21:25:16+00:00)
+# NBA – utvärdering på framåtriktad data (2026-11-30T21:35:57+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 59 | 59 | 52 | 24 | 57 | -0.0 % | +1.4 % | 5.7 | 2.94 (+2.30…+3.65) | 2.89 | 0.93 | +86.0 % | 2.35 | – |
-| spel | 605 | 605 | 202 | 29 | 566 | +5.8 % | +4.7 % | 14.5 | 2.19 (+1.86…+2.56) | 2.11 | 0.83 | +77.5 % | 2.45 | – |
-| skugga | 1826 | 1826 | 219 | 29 | 1717 | +1.9 % | +1.9 % | 39.8 | 0.90 (+0.71…+1.11) | 0.77 | 0.84 | +67.0 % | 1.70 | – |
+| spel | 606 | 606 | 202 | 29 | 566 | +5.8 % | +4.7 % | 14.5 | 2.19 (+1.86…+2.56) | 2.11 | 0.83 | +77.5 % | 2.45 | – |
+| skugga | 1827 | 1827 | 220 | 29 | 1717 | +1.9 % | +1.9 % | 39.8 | 0.90 (+0.71…+1.11) | 0.77 | 0.84 | +67.0 % | 1.70 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.42) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -20,9 +20,9 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | pr | **ok** | 116 | 1.67 (+0.82…+2.49) | +74.3 % | -2.7 % |
 | pra | **ok** | 49 | 1.11 (+0.24…+2.38) | +68.8 % | -25.0 % |
 | ra | **osäker** | 142 | 0.57 (-0.59…+1.13) | +63.2 % | +12.4 % |
-| rebounds | **ok** | 503 | 0.94 (+0.61…+1.27) | +70.3 % | -1.9 % |
+| rebounds | **ok** | 504 | 0.94 (+0.61…+1.27) | +70.3 % | -1.9 % |
 | steals | **ok** | 58 | 4.07 (+3.09…+6.56) | +93.1 % | +41.8 % |
-| threes | **ok** | 281 | 1.26 (+0.57…+1.72) | +67.5 % | +8.7 % |
+| threes | **ok** | 282 | 1.26 (+0.57…+1.72) | +67.5 % | +8.7 % |
 
 ## Skarp stängning per status
 
