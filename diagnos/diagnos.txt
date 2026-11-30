@@ -1,4 +1,4 @@
-Skanning 2026-11-30 02:45
+Skanning 2026-11-30 02:53
 Kambi unibet (ubse): OK, 12 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,7 +7,8 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 25 ligor
-Pinnacle: 10 matcher, matchlinjer för 9 av 12 Kambi-matcher, 0 spelarodds som används
+  Catanzaro – Avellino: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1640973703/related
+Pinnacle: 10 matcher, matchlinjer för 8 av 12 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Cruz Azul Or Club Leon,Draw Or Club Leon,Draw Or Cruz Azul  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Cruz Azul & Over 3.5,Cruz Azul & Under 3.5,Draw & Over 3.5,Draw & Under 3.5,Club Leon & Over 3.5,Club Leon & Under 3.5  ->  används inte (lagmarknad)
@@ -72,13 +73,13 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 12 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 9 matcher med Kambi + Pinnacle, 359 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 8 av 8; bästa edge +1.9% (Cruz Azul under 3), +1.4% (Lillestrøm 1X2: 2), +0.8% (Cruz Azul under 2.75)
+Sides/totals: 8 matcher med Kambi + Pinnacle, 340 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 7 av 7; bästa edge +2.8% (Cruz Azul under 3), +2.2% (Cruz Azul under 2.75), +1.4% (Cruz Azul under 3.25)
 Hörnmodell (test): 8040 matcher i underlaget (17 ligor), 8 matcher med modell, 294 Kambi-linjer, 0 nya testspel; bästa edge +19.5% (Casa Pia Casa Pia hörnor under 2.5 @ 2.55), +17.9% (Benfica Benfica hörnor över 8.5 @ 2.75), +14.4% (Cagliari AC Milan hörnor under 4.5 @ 2.30)
-Fotboll extra bolag: 0 nya hämtningar, 166 odds i bruk (oa_onexbet 166), krediter kvar 22, dagsbudget 22 (andel 40%), förbrukat idag 4
-PropLine: 1 anrop denna körning (25/1000 idag), 0 priser i bruk
+Fotboll extra bolag: 0 nya hämtningar, 166 odds i bruk (oa_onexbet 166), krediter kvar 16, dagsbudget 16 (andel 40%), förbrukat idag 4
+PropLine: 0 anrop denna körning (25/1000 idag), 0 priser i bruk
 OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 1 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
 OddsPapi: 0 anrop denna körning (27/230 i 2026-11), 0 bet365-priser sparade
-Tid: hämtning 290 s
+Tid: hämtning 306 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.36 (35 spelare; marginal vid 3,00 ≈ 49%)
   Cruz Azul – Club León: modell – hittar inte matchen hos ESPN
   Lecce – Atalanta: modell ita.1, 32 spelare
@@ -88,7 +89,7 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.36 (35
   Benfica – Famalicão: modell por.1, 30 spelare
   Casa Pia – S.C. Braga: modell por.1, 29 spelare
 Modellens nivåavvikelse mot marknaden (log-odds, dras bort): shots -0.68, shots_on_target +0.08
-  Cruz Azul – Club León: väntade mål Pinnacle 2.82 mot Kambi 3.02 (kvot 0.936); uppmätt marginal: goal k=1.23
+  Cruz Azul – Club León: väntade mål Pinnacle 2.80 mot Kambi 3.02 (kvot 0.928); uppmätt marginal: goal k=1.23
 Exempel uppmätt marginal: goal k=1.23
   Göztepe – Trabzonspor: saknar matchlinjer från Pinnacle
   Lecce – Atalanta: väntade mål Pinnacle 3.09 mot Kambi 3.12 (kvot 0.993); uppmätt marginal: goal k=1.58, assist k=1.56, shots_on_target stege k=1.36 (7 spelare; marginal vid 3,00 ≈ 49%)
@@ -100,7 +101,7 @@ Exempel uppmätt marginal: goal k=1.23
   Benfica – Famalicão: väntade mål Pinnacle 3.38 mot Kambi 3.46 (kvot 0.977); uppmätt marginal: goal k=1.64
   Casa Pia – S.C. Braga: väntade mål Pinnacle 2.58 mot Kambi 2.72 (kvot 0.948); uppmätt marginal: goal k=1.45
 Spelarmodell per 90 (fb2, skugga): 225 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: esp.1, ita.1, por.1
-Tid: modell och utvärdering 48 s
+Tid: modell och utvärdering 52 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, oa_onexbet, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 1001, goal 4618, shots 1399, shots_on_target 1636
 Kambi-marknader: assist='to give an assist (settled using opta data)':1001; goal='1st goalscorer':1791; goal='to score':1791; goal='to score at least 2 goals':896; goal='to score at least 3 goals':133; goal='to score at least 4 goals':7; shots="player's shots (settled using opta data)":1294; shots_on_target="player's shots on target (settled using opta data)":1575
