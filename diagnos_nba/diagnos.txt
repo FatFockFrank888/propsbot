@@ -1,13 +1,13 @@
-NBA-skanning 2026-12-01 21:12
+NBA-skanning 2026-12-01 21:26
 Kambi NBA: 8 matcher, bolag: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
-NBA tid: Kambi-props 22 s
+NBA tid: Kambi-props 36 s
 Pinnacle NBA: 8 matcher, 500 spelarodds (10 s)
-Kalshi: 257 likvida linjer av 2267 öppna marknader
-Kalshi: 266 linjer kopplade till matcher
+Kalshi: 271 likvida linjer av 2263 öppna marknader
+Kalshi: 280 linjer kopplade till matcher
 DK/FD: 0 nya hämtningar, 790 odds i bruk (us_betmgm 114, us_betonlineag 138, us_draftkings 134, us_espnbet 146, us_fanduel 118, us_hardrockbet 140), krediter kvar 489, dagsbudget 15 (andel 60%), förbrukat idag 9
-SportsGameOdds NBA: vilar efter kvotfel till 01/12 21:14 UTC
-DraftKings via ESPN: 8 matcher, 910 spelarodds (referens)
-Stängningsarkiv (Pinnacle/DK): 772 tvåsidiga linjer noterade, 0 rader arkiverade
+SportsGameOdds NBA: HTTP 429 – kvoten slut (gratisnivån 2 500 objekt/30 dagar); vilar ett dygn
+DraftKings via ESPN: 8 matcher, 924 spelarodds (referens)
+Stängningsarkiv (Pinnacle/DK): 779 tvåsidiga linjer noterade, 0 rader arkiverade
 NBA namnexempel Cleveland Cavaliers: Kambi ['aaron nesmith', 'andrew nembhard', 'donovan mitchell', 'ivica zubac', 'james harden', 'jarrett allen'] | Pinnacle ['aaron nesmith', 'andrew nembhard', 'donovan mitchell', 'ivica zubac', 'james harden', 'jarrett allen']
 NBA Pinnacle-exempel: ['Winning Margin Range 1st Half', 'Total Points Odd/Even', 'Winning Margin Range', 'Cleveland Cavaliers Points Odd/Even', 'Indiana Pacers Points Odd/Even', 'Moneyline and Total Points', 'Donovan Mitchell Total Threes Made', 'Donovan Mitchell Total Assists']
 NBA linjer: 206 med samma linje hos Pinnacle, 44 flyttade från närliggande linje, 169 kombolinjer (PRA/PR/RA/PA) räknade ur Pinnacles poäng/returer/assist
@@ -15,15 +15,16 @@ NBA-odds (unibet/pinnacle) per marknad: pinnacle:assists 100, pinnacle:points 23
 NBA faktormodell (skugga): 180 spelare, Pinnacle-total för 8 av 8 matcher, ligatempo 99.5
 NBA spelarbetyg (skugga): 181 spelare, 0 nya boxscores
 NBA-modell: 8 matcher hos ESPN, 180 spelare, 0 nya boxscores, 84 skadade (out/doubtful)
-NBA-modell nivåavvikelse (dras bort): assists +0.11, pa +0.27, points +0.36, pr +0.30, pra +0.19, ra +0.25, rebounds +0.20, threes +0.06
-NBA faktormodell nivåavvikelse: assists -0.11, pa -0.26, points -0.12, pr -0.28, pra -0.36, ra -0.12, rebounds -0.13, threes -0.14
+NBA-modell nivåavvikelse (dras bort): assists +0.11, pa +0.25, points +0.36, pr +0.30, pra +0.21, ra +0.24, rebounds +0.21, threes +0.05
+NBA faktormodell nivåavvikelse: assists -0.11, pa -0.27, points -0.12, pr -0.27, pra -0.32, ra -0.13, rebounds -0.13, threes -0.14
 NBA minutmodell (skugga): medel cv² 0.080, spread från Pinnacle för 8 av 8 matcher; stackning: _alla b_m -0.02 b_k 1.20 (n 595), assists b_m +0.06 b_k 1.20 (n 94), blocks b_m +0.01 b_k 1.20 (n 5), pa b_m -0.03 b_k 1.06 (n 25), points b_m +0.02 b_k 1.20 (n 166), pr b_m -0.08 b_k 1.01 (n 61), pra b_m -0.06 b_k 1.07 (n 44), ra b_m +0.01 b_k 1.20 (n 39), rebounds b_m -0.04 b_k 1.10 (n 102), steals b_m -0.05 b_k 1.19 (n 9), threes b_m -0.05 b_k 1.16 (n 50)
-NBA-modelltest: 0 spelbara enligt den kalibrerade modellen av 1010 ben med modell (10776 rader i kalibreringsloggen)
-NBA analyssida: 1010 ben med analys
-NBA CLV-signal: 1 ben släppta
-NBA lagnyheter: 114 spelare på skadelistan, 0 ben stoppade, 2 markerade (questionable)
-NBA spelregler: stoppade {'edge': 8, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-NBA: 1 spelbara ben av 1112
+NBA-modelltest: 0 spelbara enligt den kalibrerade modellen av 1016 ben med modell (10779 rader i kalibreringsloggen)
+NBA analyssida: 1016 ben med analys
+NBA CLV-signal: 0 ben släppta
+NBA lagnyheter: 114 spelare på skadelistan, 0 ben stoppade, 1 markerade (questionable)
+NBA lagnyheter: 1 under-spel väntar (lagkamrat nyss ute, referensen kan släpa)
+NBA spelregler: stoppade {'edge': 6, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
+NBA: 1 spelbara ben av 1118
 NBA SPEL: Chicago Bulls – New York Knicks | Jose Alvarado assists under 2.5 | paf 2.12 | p 52.1% | edge 10.4%
 NBA LIVE: 0 spel uppfyller live-kraven, 0 nya bokförda live
 NBA skarp stängning: 35 spel uppdaterade
@@ -33,5 +34,5 @@ NBA: hittar inte Aaron Gordon i boxscore (Detroit Pistons – Denver Nuggets) �
 NBA kalibrering: 0 nya rättade ben; _alla M0 (n 9427, test 2829, vinst +0.0000), assists M0 (n 841, test 253, vinst +0.0000), pa M0 (n 1256, test 377, vinst +0.0000), points M0 (n 1309, test 393, vinst +0.0000), pr M0 (n 1625, test 488, vinst +0.0000), pra M0 (n 1344, test 404, vinst +0.0000), ra M0 (n 985, test 296, vinst +0.0000), rebounds M0 (n 1052, test 316, vinst +0.0000), threes M0 (n 850, test 255, vinst +0.0000)
 NBA LIVE-status per marknad (skarp CLV, marknadsspel): assists ok, blocks ok, pa osäker, points ok, pr ok, pra ok, ra osäker, rebounds ok, steals ok, threes ok
 NBA modellstatus per marknad (modelltest, styr inte): assists shadow, blocks insufficient_data, pa insufficient_data, points shadow, pr degraded, pra shadow, ra shadow, rebounds degraded, steals insufficient_data, threes shadow
-NBA sides/totals: 8 matcher med Kambi + Pinnacle, 192 linjer, 0 nya spel, 0 nya skuggspel, 0 över stoppade (utklassning); bästa edge +0.5% (Golden State Warriors vinner (inkl. förlängning)), +0.3% (totala poäng under 228.5), +0.1% (Golden State Warriors -1.5)
+NBA sides/totals: 8 matcher med Kambi + Pinnacle, 192 linjer, 0 nya spel, 0 nya skuggspel, 0 över stoppade (utklassning); bästa edge +0.3% (totala poäng under 228.5), -0.3% (totala poäng under 227.5), -0.3% (totala poäng under 226.5)
 NBA sides: Kambis marknader moneyline - including overtime -> ml; point spread - including overtime -> spread; total points - including overtime -> game_total
