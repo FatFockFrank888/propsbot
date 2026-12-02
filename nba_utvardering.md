@@ -1,11 +1,11 @@
-# NBA – utvärdering på framåtriktad data (2026-12-02T01:11:41+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-02T01:24:18+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 61 | 61 | 54 | 24 | 61 | -3.3 % | -2.1 % | 6.2 | 3.13 (+2.41…+3.86) | 3.09 | 0.93 | +85.2 % | 2.34 | – |
-| spel | 628 | 628 | 212 | 30 | 585 | +5.9 % | +5.1 % | 14.5 | 2.18 (+1.84…+2.53) | 2.10 | 0.84 | +77.2 % | 2.51 | – |
+| spel | 628 | 628 | 212 | 30 | 585 | +5.9 % | +5.1 % | 14.5 | 2.18 (+1.85…+2.53) | 2.10 | 0.84 | +77.2 % | 2.50 | – |
 | skugga | 1895 | 1895 | 228 | 30 | 1773 | +2.2 % | +2.1 % | 39.8 | 0.93 (+0.74…+1.14) | 0.79 | 0.83 | +67.2 % | 1.71 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.41) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
@@ -22,7 +22,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | ra | **osäker** | 152 | 0.58 (-0.43…+1.05) | +62.9 % | +9.3 % |
 | rebounds | **ok** | 521 | 0.96 (+0.64…+1.28) | +70.4 % | -2.2 % |
 | steals | **ok** | 66 | 4.07 (+3.09…+6.56) | +93.1 % | +41.8 % |
-| threes | **ok** | 290 | 1.29 (+0.62…+1.74) | +67.9 % | +10.6 % |
+| threes | **ok** | 290 | 1.30 (+0.63…+1.75) | +68.0 % | +10.6 % |
 
 ## Skarp stängning per status
 
@@ -34,7 +34,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | live | borttagen | 4 | 3.62 | -53.5 % |
 | live | flyttad linje (för oss) | 2 | 7.04 | -14.0 % |
 | live | verifierad | 16 | 2.48 | +12.9 % |
-| spel | ? | 228 | 2.31 | +10.8 % |
+| spel | ? | 229 | 2.32 | +10.8 % |
 | spel | borttagen | 73 | 2.62 | -19.3 % |
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 12 | -3.98 | -13.3 % |
