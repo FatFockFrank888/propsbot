@@ -1,11 +1,11 @@
-# NBA – utvärdering på framåtriktad data (2026-12-02T07:40:37+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-02T08:02:44+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| live | 62 | 62 | 55 | 25 | 61 | -3.3 % | -2.1 % | 6.2 | 3.15 (+2.46…+3.86) | 3.12 | 0.94 | +85.5 % | 2.30 | – |
-| spel | 633 | 633 | 213 | 31 | 604 | +6.3 % | +5.8 % | 14.5 | 2.21 (+1.90…+2.56) | 2.13 | 0.84 | +77.4 % | 2.44 | – |
+| live | 62 | 62 | 55 | 25 | 62 | -1.8 % | -0.9 % | 6.2 | 3.15 (+2.46…+3.86) | 3.12 | 0.94 | +85.5 % | 2.30 | – |
+| spel | 633 | 633 | 213 | 31 | 605 | +6.4 % | +5.9 % | 14.5 | 2.21 (+1.90…+2.56) | 2.13 | 0.84 | +77.4 % | 2.44 | – |
 | skugga | 1908 | 1908 | 231 | 31 | 1821 | +2.3 % | +2.3 % | 39.8 | 0.93 (+0.75…+1.15) | 0.80 | 0.83 | +67.2 % | 1.70 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.40) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
@@ -16,7 +16,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | assists | **ok** | 429 | 1.31 (+0.76…+1.72) | +72.0 % | +3.6 % |
 | blocks | **ok** | 25 | 3.93 (+2.79…+4.70) | +96.0 % | +20.2 % |
 | pa | **osäker** | 66 | 0.70 (-0.86…+1.16) | +63.1 % | +0.2 % |
-| points | **ok** | 875 | 1.31 (+0.81…+1.49) | +68.4 % | +1.4 % |
+| points | **ok** | 875 | 1.31 (+0.81…+1.49) | +68.4 % | +1.6 % |
 | pr | **ok** | 125 | 1.71 (+0.91…+2.41) | +75.2 % | +3.4 % |
 | pra | **ok** | 51 | 1.14 (+0.34…+2.37) | +68.6 % | -29.4 % |
 | ra | **osäker** | 153 | 0.58 (-0.44…+1.05) | +62.9 % | +11.7 % |
@@ -30,11 +30,11 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 
 | Bokföring | Status | n | CLV pe skarp | ROI flat |
 |---|---|---|---|---|
-| live | ? | 40 | 3.18 | -4.2 % |
+| live | ? | 40 | 3.18 | -1.9 % |
 | live | borttagen | 4 | 3.62 | -53.5 % |
 | live | flyttad linje (för oss) | 2 | 7.04 | -14.0 % |
 | live | verifierad | 16 | 2.48 | +12.9 % |
-| spel | ? | 241 | 2.38 | +11.1 % |
+| spel | ? | 241 | 2.38 | +11.5 % |
 | spel | borttagen | 74 | 2.60 | -17.5 % |
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 12 | -3.98 | -13.3 % |
@@ -57,7 +57,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | assists | **shadow** | 0.2383 / 0.2315 (94) | -0.0364…+0.0526 | 1.05 (+0.26…+1.87) | 13 | -28.8 % |
 | blocks | **insufficient_data** | 0.1919 / 0.2085 (5) | -0.1012…+0.0132 | 3.39 (+1.65…+4.04) | 0 | – |
 | pa | **insufficient_data** | 0.3044 / 0.2521 (25) | +0.0103…+0.0948 | -1.44 (-2.22…-0.88) | 1 | +110.0 % |
-| points | **shadow** | 0.2612 / 0.2412 (166) | -0.0095…+0.0485 | -0.46 (-0.87…+0.15) | 12 | -3.3 % |
+| points | **shadow** | 0.2612 / 0.2412 (166) | -0.0095…+0.0485 | -0.46 (-0.87…+0.15) | 13 | +3.7 % |
 | pr | **degraded** | 0.3142 / 0.2545 (61) | +0.0430…+0.0778 | -0.23 (-1.85…+1.29) | 2 | -7.0 % |
 | pra | **shadow** | 0.3242 / 0.2511 (44) | -0.0074…+0.1258 | -0.08 (-0.94…+0.87) | 1 | -100.0 % |
 | ra | **shadow** | 0.2432 / 0.2430 (39) | -0.0398…+0.0530 | 0.10 (-0.87…+0.93) | 4 | +50.7 % |
@@ -82,7 +82,7 @@ p för validering (max av Brier- och CLV-p) – Benjamini–Hochberg q = 0.1 öv
 
 | Odds | Avgjorda | ROI flat | CLV pe |
 |---|---|---|---|
-| 1.60–2.00 | 27 | +16.1 % | 3.61 |
+| 1.60–2.00 | 28 | +18.7 % | 3.61 |
 | 2.00–2.50 | 30 | -16.2 % | 2.77 |
 | 2.50–3.00 | 4 | -37.5 % | 2.83 |
 
