@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-02T22:44:46+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-02T22:55:42+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 63 | 63 | 56 | 26 | 62 | -1.8 % | -0.9 % | 6.2 | 3.15 (+2.46…+3.86) | 3.12 | 0.94 | +85.5 % | 2.30 | – |
-| spel | 645 | 645 | 221 | 31 | 605 | +6.4 % | +5.9 % | 14.5 | 2.21 (+1.90…+2.56) | 2.13 | 0.84 | +77.4 % | 2.44 | – |
-| skugga | 1967 | 1967 | 239 | 31 | 1821 | +2.3 % | +2.3 % | 39.8 | 0.93 (+0.75…+1.15) | 0.80 | 0.83 | +67.2 % | 1.70 | – |
+| spel | 646 | 646 | 222 | 31 | 605 | +6.4 % | +5.9 % | 14.5 | 2.21 (+1.90…+2.56) | 2.13 | 0.84 | +77.4 % | 2.44 | – |
+| skugga | 1969 | 1969 | 239 | 31 | 1821 | +2.3 % | +2.3 % | 39.8 | 0.93 (+0.75…+1.15) | 0.80 | 0.83 | +67.2 % | 1.70 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.40) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -16,8 +16,8 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | assists | **ok** | 437 | 1.31 (+0.76…+1.72) | +72.0 % | +3.6 % |
 | blocks | **ok** | 27 | 3.93 (+2.79…+4.70) | +96.0 % | +20.2 % |
 | pa | **osäker** | 69 | 0.70 (-0.86…+1.16) | +63.1 % | +0.2 % |
-| points | **ok** | 893 | 1.31 (+0.81…+1.49) | +68.4 % | +1.6 % |
-| pr | **ok** | 133 | 1.71 (+0.91…+2.41) | +75.2 % | +3.4 % |
+| points | **ok** | 895 | 1.31 (+0.81…+1.49) | +68.4 % | +1.6 % |
+| pr | **ok** | 134 | 1.71 (+0.91…+2.41) | +75.2 % | +3.4 % |
 | pra | **ok** | 51 | 1.14 (+0.34…+2.37) | +68.6 % | -29.4 % |
 | ra | **osäker** | 163 | 0.58 (-0.44…+1.05) | +62.9 % | +11.7 % |
 | rebounds | **ok** | 535 | 0.98 (+0.67…+1.30) | +70.5 % | -2.1 % |
