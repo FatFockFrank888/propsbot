@@ -1,4 +1,4 @@
-Skanning 2026-12-04 02:19
+Skanning 2026-12-04 02:29
 Kambi unibet (ubse): OK, 21 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,7 +7,8 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 22 ligor
-Pinnacle: 33 matcher, matchlinjer för 15 av 21 Kambi-matcher, 0 spelarodds som används
+  Annecy FC – Stade Lavallois: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1640992301/markets/related/straight
+Pinnacle: 38 matcher, matchlinjer för 14 av 21 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Total Goals Range | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4 - 6,7+  ->  används inte (lagmarknad)
   Draw No Bet | units=Regular | kategori=Team Props | deltagare=Monterrey,Chivas Guadalajara  ->  används inte (lagmarknad)
@@ -72,13 +73,13 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 15 matcher med Kambi + Pinnacle, 470 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 13 av 13; bästa edge +2.1% (Boulogne 1X2: 1), +0.7% (Sheffield United under 3), +0.4% (Annecy FC över 2.5)
+Sides/totals: 14 matcher med Kambi + Pinnacle, 451 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 12 av 12; bästa edge +2.1% (Boulogne 1X2: 1), +0.7% (Sheffield United under 3), -0.1% (Sheffield United under 2.75)
 Hörnmodell (test): 8220 matcher i underlaget (17 ligor), 11 matcher med modell, 316 Kambi-linjer, 0 nya testspel; bästa edge +15.3% (Bologna Roma hörnor över 6.5 @ 3.10), +9.1% (Dijon Dijon hörnor över 4.5 @ 1.68), +7.6% (Alaves Espanyol hörnor under 3.5 @ 1.94)
 Fotboll extra bolag: 0 nya hämtningar, 198 odds i bruk (oa_onexbet 198), krediter kvar 450, dagsbudget 15 (andel 40%), förbrukat idag 0
 PropLine: 0 anrop denna körning (0/1000 idag), 0 priser i bruk
 OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 1 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
 OddsPapi: 0 anrop denna körning (15/230 i 2026-12), 0 bet365-priser sparade
-Tid: hämtning 327 s
+Tid: hämtning 352 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (14 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.12 (56 spelare; marginal vid 3,00 ≈ 14%)
   CF Monterrey – Chivas Guadalajara: modell – hittar inte matchen hos ESPN
   Energie Cottbus – VfL Osnabrück: modell ger.2, 29 spelare
@@ -89,8 +90,8 @@ Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (14 spelare; 
   Sheffield United – West Ham: modell eng.2, 31 spelare
   Alaves – Espanyol: modell esp.1, 29 spelare
 Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.50, shots -0.56, shots_on_target -0.02
-  CF Monterrey – Chivas Guadalajara: väntade mål Pinnacle 2.43 mot Kambi 2.53 (kvot 0.961); uppmätt marginal: goal k=1.43, assist k=1.26
-Exempel uppmätt marginal: goal k=1.43, assist k=1.26
+  CF Monterrey – Chivas Guadalajara: väntade mål Pinnacle 2.43 mot Kambi 2.52 (kvot 0.964); uppmätt marginal: goal k=1.28
+Exempel uppmätt marginal: goal k=1.28
   Galatasaray – Çaykur Rizespor: saknar matchlinjer från Pinnacle
   Energie Cottbus – VfL Osnabrück: väntade mål Pinnacle 2.99 mot Kambi 3.15 (kvot 0.947); uppmätt marginal: goal k=1.31
   Arminia Bielefeld – Dynamo Dresden: väntade mål Pinnacle 2.89 mot Kambi 3.02 (kvot 0.956); uppmätt marginal: goal k=1.38
@@ -102,16 +103,16 @@ Exempel uppmätt marginal: goal k=1.43, assist k=1.26
   Alaves – Espanyol: väntade mål Pinnacle 2.48 mot Kambi 2.57 (kvot 0.965); uppmätt marginal: goal k=1.47, assist k=1.49
   Sporting Lisbon – Marítimo Funchal: saknar matchlinjer från Pinnacle
 Spelarmodell per 90 (fb2, skugga): 294 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.2, esp.1, ger.1, ger.2, ita.1, ned.1
-Tid: modell och utvärdering 68 s
+Tid: modell och utvärdering 86 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, oa_onexbet, paf, svenskaspel, unibet
-Spelarodds per marknad: assist 987, goal 4921, shots 2183, shots_on_target 1916
-Kambi-marknader: assist='to give an assist (settled using opta data)':987; goal='1st goalscorer':1778; goal='to score':1778; goal='to score at least 2 goals':1113; goal='to score at least 3 goals':224; goal='to score at least 4 goals':28; shots="player's shots (settled using opta data)":2060; shots_on_target="player's shots on target (settled using opta data)":1841
+Spelarodds per marknad: assist 952, goal 4809, shots 2183, shots_on_target 1902
+Kambi-marknader: assist='to give an assist (settled using opta data)':952; goal='1st goalscorer':1743; goal='to score':1743; goal='to score at least 2 goals':1078; goal='to score at least 3 goals':217; goal='to score at least 4 goals':28; shots="player's shots (settled using opta data)":2060; shots_on_target="player's shots on target (settled using opta data)":1827
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-Spelarmodell (testläge: styr inte spelen): 0 av 213 huvudben, 159 av 186 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -4.2%, -9.9%, -9.9% (av 185 ben)
+Spelarmodell (testläge: styr inte spelen): 0 av 211 huvudben, 159 av 186 testben har modell, 0 nya matcher hämtade från ESPN
+Bästa edge marknad shots_on_target: -4.2%, -9.9%, -9.9% (av 184 ben)
 Bästa edge modelltest shots_on_target: -6.0%, -9.9%, -10.0% (av 159 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
