@@ -1,4 +1,4 @@
-Skanning 2026-12-04 06:50
+Skanning 2026-12-04 07:06
 Kambi unibet (ubse): OK, 20 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,7 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 22 ligor
-Pinnacle: 71 matcher, matchlinjer för 14 av 20 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 72 matcher, matchlinjer för 14 av 20 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
   Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
@@ -72,10 +72,11 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 14 matcher med Kambi + Pinnacle, 425 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 12 av 12; bästa edge +3.2% (Bologna under 3), +2.6% (Bologna under 2.75), +2.5% (Bologna under 2.5)
+Sides/totals: 14 matcher med Kambi + Pinnacle, 427 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 12 av 12; bästa edge +3.2% (Bologna under 3), +2.6% (Bologna under 2.75), +2.4% (Bologna under 2.5)
 Hörnmodell (test): 8220 matcher i underlaget (17 ligor), 11 matcher med modell, 316 Kambi-linjer, 0 nya testspel; bästa edge +16.7% (Bologna Bologna hörnor under 3.5 @ 2.18), +11.8% (Dijon Dijon hörnor över 5.5 @ 2.18), +6.5% (Alaves Espanyol hörnor under 3.5 @ 1.91)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 450, dagsbudget 15 (andel 40%), förbrukat idag 0
-Tid: hämtning 313 s
+PropLine: 16 anrop denna körning (31/1000 idag), 97 priser i bruk
+Tid: hämtning 327 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.13 (56 spelare; marginal vid 3,00 ≈ 15%)
   Energie Cottbus – VfL Osnabrück: modell ger.2, 29 spelare
   Arminia Bielefeld – Dynamo Dresden: modell ger.2, 25 spelare
@@ -84,12 +85,12 @@ Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (7 spelare; m
   Bologna – Roma: modell ita.1, 31 spelare
   Sheffield United – West Ham: modell eng.2, 31 spelare
   Alaves – Espanyol: modell esp.1, 29 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.55, shots -0.55, shots_on_target -0.04
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.55, shots -0.56, shots_on_target -0.04
   Galatasaray – Çaykur Rizespor: saknar matchlinjer från Pinnacle
   Energie Cottbus – VfL Osnabrück: väntade mål Pinnacle 3.08 mot Kambi 3.15 (kvot 0.975); uppmätt marginal: goal k=1.29
 Exempel uppmätt marginal: goal k=1.29
-  Arminia Bielefeld – Dynamo Dresden: väntade mål Pinnacle 2.89 mot Kambi 3.02 (kvot 0.957); uppmätt marginal: goal k=1.38
-  SC Telstar – FC Groningen: väntade mål Pinnacle 3.16 mot Kambi 3.20 (kvot 0.987); uppmätt marginal: goal k=1.34, assist k=1.27, shots stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.06 (21 spelare; marginal vid 3,00 ≈ 7%)
+  Arminia Bielefeld – Dynamo Dresden: väntade mål Pinnacle 2.89 mot Kambi 3.02 (kvot 0.959); uppmätt marginal: goal k=1.38
+  SC Telstar – FC Groningen: väntade mål Pinnacle 3.18 mot Kambi 3.20 (kvot 0.994); uppmätt marginal: goal k=1.34, assist k=1.26, shots stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.06 (21 spelare; marginal vid 3,00 ≈ 7%)
   Bayern Munich – SC Paderborn 07: väntade mål Pinnacle 4.34 mot Kambi 4.27 (kvot 1.015); uppmätt marginal: goal k=1.23, assist k=1.26
   Bologna – Roma: väntade mål Pinnacle 2.70 mot Kambi 2.88 (kvot 0.937); uppmätt marginal: goal k=1.41, assist k=1.43, shots_on_target stege k=1.30 (21 spelare; marginal vid 3,00 ≈ 39%)
   Toulouse – PSG: saknar matchlinjer från Pinnacle
@@ -97,17 +98,17 @@ Exempel uppmätt marginal: goal k=1.29
   Alaves – Espanyol: väntade mål Pinnacle 2.38 mot Kambi 2.47 (kvot 0.966); uppmätt marginal: goal k=1.48, assist k=1.50
   Sporting Lisbon – Marítimo Funchal: saknar matchlinjer från Pinnacle
 Spelarmodell per 90 (fb2, skugga): 294 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.2, esp.1, ger.1, ger.2, ita.1, ned.1
-Tid: modell och utvärdering 104 s
-Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
-Spelarodds per marknad: assist 882, goal 4515, shots 2067, shots_on_target 1645
+Tid: modell och utvärdering 88 s
+Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, pl_williamhill_it, svenskaspel, unibet
+Spelarodds per marknad: assist 882, goal 4515, shots 2067, shots_on_target 1742
 Kambi-marknader: assist='to give an assist (settled using opta data)':882; goal='1st goalscorer':1610; goal='to score':1610; goal='to score at least 2 goals':1050; goal='to score at least 3 goals':217; goal='to score at least 4 goals':28; shots="player's shots (settled using opta data)":2067; shots_on_target="player's shots on target (settled using opta data)":1645
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
 Spelarmodell (testläge: styr inte spelen): 0 av 185 huvudben, 159 av 185 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -4.2%, -9.9%, -10.2% (av 157 ben)
-Bästa edge modelltest shots_on_target: -5.9%, -9.9%, -11.7% (av 157 ben)
+Bästa edge marknad shots_on_target: -4.2%, -9.9%, -9.9% (av 157 ben)
+Bästa edge modelltest shots_on_target: -5.9%, -9.9%, -11.4% (av 157 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
 Skuggspel: 0 nya bokförda (stoppade av reglerna, minst 2 % edge)
