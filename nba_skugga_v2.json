@@ -219948,14 +219948,156 @@
 "p_marknad": 0.5882968058273079,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1796432554.298429,
+"stangning_ts": 1796448181.233443,
 "analys": {
+"p_stack": 0.5451,
+"p_modell_min": 0.3597,
+"minuter": 22.4,
+"minuter_sd": 3.9,
+"p_faktorer": 0.536,
+"p_faktorer_ra": 0.5002,
+"vantat_faktorer": 9.85,
+"p_betyg": 0.5276,
+"p_betyg_ra": 0.3193,
+"vantat_betyg": 11.99,
+"minuter_faktorer": 17.8,
+"f_anv": 1.0,
+"f_miljo": 1.003,
+"f_tempo": 1.0,
+"f_pos": 1.035,
+"f_mot": 1.08,
+"f_minuter_bas": 19.0,
+"f_b2b": false,
+"f_tre_pa_fyra": false,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 110.2,
+"f_mot_n": 1,
+"traff_l5": 0.4,
+"traff_l5_n": 5,
+"traff_l10": 0.4,
+"traff_l10_n": 10,
+"traff_sasong": 0.412,
+"traff_sasong_n": 17,
+"traff_mot": 0.0,
+"traff_mot_n": 1,
+"traff_hemmaborta": 0.444,
+"traff_hemmaborta_n": 9,
+"p_kalib": 0.5377,
+"p_blend": 0.5304,
+"kalib_modell": "M0",
+"p_modell": 0.3774,
+"p_marknad": 0.5377,
+"p_slutlig": 0.5304,
+"vantat": 11.24,
+"nb_r": 15,
+"modell_vikt": 0.04,
+"dq": 0.6,
+"matcher": 9,
+"nivajustering": 0.0,
+"logg": [
+{
+"ts": 1796256000.0,
+"mot": "DET",
+"hemma": false,
+"min": 18.0,
+"v": 6.0
+},
+{
+"ts": 1796169600.0,
+"mot": "PHI",
+"hemma": false,
+"min": 23.0,
+"v": 9.0
+},
+{
+"ts": 1795986000.0,
+"mot": "LAL",
+"hemma": true,
+"min": 19.0,
+"v": 14.0
+},
+{
+"ts": 1795654800.0,
+"mot": "LAC",
+"hemma": true,
+"min": 14.0,
+"v": 10.0
+},
+{
+"ts": 1795478400.0,
+"mot": "CHA",
+"hemma": false,
+"min": 21.0,
+"v": 11.0
+},
+{
+"ts": 1795309200.0,
+"mot": "MIN",
+"hemma": false,
+"min": 21.0,
+"v": 10.0
+},
+{
+"ts": 1795136400.0,
+"mot": "GS",
+"hemma": true,
+"min": 18.0,
+"v": 8.0
+},
+{
+"ts": 1794704400.0,
+"mot": "BKN",
+"hemma": true,
+"min": 15.0,
+"v": 11.0
+},
+{
+"ts": 1794618000.0,
+"mot": "NO",
+"hemma": false,
+"min": 20.0,
+"v": 12.0
+},
+{
+"ts": 1794445200.0,
+"mot": "DEN",
+"hemma": true,
+"min": 18.0,
+"v": 3.0
+}
+],
+"franvaro": [
+{
+"namn": "Cameron Boozer",
+"status": "out",
+"min": 27.7,
+"redan_borta": true
+},
+{
+"namn": "Jerami Grant",
+"status": "out",
+"min": 17.3,
+"redan_borta": true
+},
+{
+"namn": "GG Jackson",
+"status": "out",
+"min": 12.0,
+"redan_borta": true
+}
+],
+"lag": "Memphis Grizzlies",
+"mot": "POR",
+"hemma": false,
+"minuter_sd_faktorer": 3.9,
 "ref": {
-"pin_p": 0.5882968058273079,
-"dk_p": null,
+"pin_p": null,
+"dk_p": 0.5377304650336325,
 "pin_linje": null,
 "dk_linje": null,
-"pin_flyttad": true,
+"pin_flyttad": false,
 "pin_komb": false
 },
 "odds_bolag": [
@@ -219985,11 +220127,6 @@
 "under": 1.79
 },
 {
-"bolag": "pinnacle",
-"over": 2.429,
-"under": 1.7
-},
-{
 "bolag": "svenskaspel",
 "over": 1.95,
 "under": 1.79
@@ -219998,15 +220135,20 @@
 "bolag": "unibet",
 "over": 1.95,
 "under": 1.79
+},
+{
+"bolag": "us_draftkings",
+"over": 2.02,
+"under": 1.76
 }
 ]
 },
-"prognos": null,
-"analys_ts": 1796432554.3341746,
+"prognos": 11.241750909709372,
+"analys_ts": 1796448181.273783,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1796419773.800378,
-"skarp_stang_p": 0.5882968058273079,
-"skarp_stang_ts": 1796432554.0677917,
+"skarp_stang_p": 0.5377304650336325,
+"skarp_stang_ts": 1796448180.9875748,
 "skarp_kalla": "skanning",
 "pin_stang_p": 0.5882968058273079,
 "bolag_bokning": {
@@ -220030,34 +220172,34 @@
 "pin_p": 0.5882968058273079
 },
 "bolag_stangning": {
-"ts": 1796443851.027555,
+"ts": 1796448181.283933,
 "odds": {
 "unibet": {
 "over": 1.95,
 "under": 1.79
 },
-"draftkings (8.5)": {
-"over": 1.77,
-"under": 2.01
+"draftkings": {
+"over": 2.02,
+"under": 1.76
 }
 },
 "pin_flyttad": false,
 "pin_komb": false,
 "pin_linje": null,
-"dk_linje": 8.5,
+"dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"dk_p": 0.569012820472397
+"dk_p": 0.5377304650336325
 },
-"bolag_stang_ts": 1796443851.027555,
+"bolag_stang_ts": 1796448181.283933,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 2.9637587950212985,
+"clv_skarp_pp": -2.0928752843462406,
 "clv_pin_pp": 2.9637587950212985,
-"clv_dk_pp": 1.0353602595302047,
+"clv_dk_pp": -2.0928752843462406,
 "clv_fd_pp": null,
 "clv_bv_pp": null,
-"dk_stang_p": 0.569012820472397
+"dk_stang_p": 0.5377304650336325
 },
 {
 "key": "nba1030024871|cooper flagg|assists|6.5|paf|under",
@@ -220413,16 +220555,16 @@
 "p_marknad": 0.5684453254112307,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1796443850.946739,
+"stangning_ts": 1796448181.233443,
 "analys": {
-"p_stack": 0.5754,
+"p_stack": 0.5877,
 "p_modell_min": 0.5075,
 "minuter": 28.7,
 "minuter_sd": 4.6,
-"p_faktorer": 0.5689,
-"p_faktorer_ra": 0.5771,
+"p_faktorer": 0.5779,
+"p_faktorer_ra": 0.6086,
 "vantat_faktorer": 5.97,
-"p_betyg": 0.566,
+"p_betyg": 0.5732,
 "p_betyg_ra": 0.5229,
 "vantat_betyg": 6.7,
 "minuter_faktorer": 23.0,
@@ -220449,18 +220591,18 @@
 "traff_mot_n": 1,
 "traff_hemmaborta": 0.333,
 "traff_hemmaborta_n": 9,
-"p_kalib": 0.5684,
-"p_blend": 0.5703,
+"p_kalib": 0.5761,
+"p_blend": 0.5727,
 "kalib_modell": "M0",
-"p_modell": 0.6016,
-"p_marknad": 0.5684,
-"p_slutlig": 0.5703,
+"p_modell": 0.5125,
+"p_marknad": 0.5761,
+"p_slutlig": 0.5727,
 "vantat": 6.79,
 "nb_r": 10,
 "modell_vikt": 0.05,
 "dq": 0.73,
 "matcher": 11,
-"nivajustering": 0.36,
+"nivajustering": 0.0,
 "logg": [
 {
 "ts": 1796256000.0,
@@ -220552,8 +220694,8 @@
 "hemma": true,
 "minuter_sd_faktorer": 4.6,
 "ref": {
-"pin_p": 0.5769521804708095,
-"dk_p": 0.5484467026480437,
+"pin_p": 0.5761207979578387,
+"dk_p": null,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -220588,7 +220730,7 @@
 {
 "bolag": "pinnacle",
 "over": 2.17,
-"under": 1.641
+"under": 1.645
 },
 {
 "bolag": "svenskaspel",
@@ -220599,22 +220741,17 @@
 "bolag": "unibet",
 "over": 1.9,
 "under": 1.83
-},
-{
-"bolag": "us_draftkings",
-"over": 2.05,
-"under": 1.72
 }
 ]
 },
 "prognos": 6.790969248339655,
-"analys_ts": 1796443851.0165002,
+"analys_ts": 1796448181.273783,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1796443850.9466414,
-"skarp_stang_p": 0.5684453254112307,
-"skarp_stang_ts": 1796443850.662802,
+"skarp_stang_p": 0.5761207979578387,
+"skarp_stang_ts": 1796448180.9875748,
 "skarp_kalla": "skanning",
-"pin_stang_p": 0.5769521804708095,
+"pin_stang_p": 0.5761207979578387,
 "dk_stang_p": 0.5484467026480437,
 "bolag_bokning": {
 "ts": 1796443851.027555,
@@ -220642,7 +220779,7 @@
 "dk_p": 0.5484467026480437
 },
 "bolag_stangning": {
-"ts": 1796443851.027555,
+"ts": 1796448181.283933,
 "odds": {
 "unibet": {
 "over": 1.9,
@@ -220650,11 +220787,7 @@
 },
 "pinnacle": {
 "over": 2.17,
-"under": 1.641
-},
-"draftkings": {
-"over": 2.05,
-"under": 1.72
+"under": 1.645
 }
 },
 "pin_flyttad": false,
@@ -220663,15 +220796,857 @@
 "dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"pin_p": 0.5769521804708095,
-"dk_p": 0.5484467026480437
+"pin_p": 0.5761207979578387
 },
-"bolag_stang_ts": 1796443851.027555,
+"bolag_stang_ts": 1796448181.283933,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 2.199723797953679,
-"clv_pin_pp": 3.050409303911561,
+"clv_skarp_pp": 2.967271052614473,
+"clv_pin_pp": 2.967271052614473,
 "clv_dk_pp": 0.19986152163498083,
+"clv_fd_pp": null,
+"clv_bv_pp": null
+},
+{
+"key": "nba1030024869|ty jerome|ra|7.5|paf|under",
+"id": 2269,
+"bokford": 1796448181.2333462,
+"match_id": "nba1030024869",
+"match": "Portland Trail Blazers – Memphis Grizzlies",
+"hemma": "Portland Trail Blazers",
+"borta": "Memphis Grizzlies",
+"liga": "NBA",
+"avspark": 1796526000.0,
+"spelare": "Ty Jerome",
+"spelare_id": "ty jerome",
+"marknad": "ra",
+"linje": 7.5,
+"sida": "under",
+"bolag": "paf",
+"odds": 1.98,
+"sannolikhet": 0.5412493511360794,
+"ratt_odds": 1.8475772726581667,
+"edge": 0.07167371524943733,
+"spela_fran": 1.89,
+"insats_pct": 0.0182841110330197,
+"stangning": 1.98,
+"status": "öppen",
+"stopp": "kombo med bara 1 referens – kräver minst 2 (Pinnacle-kombinationen räcker inte ensam)",
+"clv_signal": false,
+"forv_clv_pp": 5.366628928738959,
+"p_modell": null,
+"p_marknad": 0.5412493511360794,
+"utfall": null,
+"resultat_enheter": null,
+"stangning_ts": 1796448181.233443,
+"analys": {
+"p_stack": 0.5413,
+"p_modell_min": 0.3257,
+"minuter": 31.9,
+"minuter_sd": 3.3,
+"p_faktorer": 0.545,
+"p_faktorer_ra": 0.6336,
+"vantat_faktorer": 6.77,
+"p_betyg": 0.5335,
+"p_betyg_ra": 0.3508,
+"vantat_betyg": 9.41,
+"minuter_faktorer": 25.9,
+"f_anv": 1.0,
+"f_miljo": 1.001,
+"f_tempo": 1.012,
+"f_pos": 0.956,
+"f_mot": 0.921,
+"f_minuter_bas": 27.3,
+"f_b2b": false,
+"f_tre_pa_fyra": false,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 110.2,
+"f_mot_n": 2,
+"traff_l5": 0.4,
+"traff_l5_n": 5,
+"traff_l10": 0.4,
+"traff_l10_n": 10,
+"traff_sasong": 0.444,
+"traff_sasong_n": 18,
+"traff_mot": 1.0,
+"traff_mot_n": 2,
+"traff_hemmaborta": 0.364,
+"traff_hemmaborta_n": 11,
+"p_kalib": 0.5412,
+"p_blend": 0.5334,
+"kalib_modell": "M0",
+"p_modell": 0.3489,
+"p_marknad": 0.5412,
+"p_slutlig": 0.5334,
+"vantat": 9.43,
+"nb_r": 12,
+"modell_vikt": 0.04,
+"dq": 0.53,
+"matcher": 8,
+"nivajustering": 0.0,
+"logg": [
+{
+"ts": 1796256000.0,
+"mot": "DET",
+"hemma": false,
+"min": 28.0,
+"v": 8.0
+},
+{
+"ts": 1796169600.0,
+"mot": "PHI",
+"hemma": false,
+"min": 27.0,
+"v": 8.0
+},
+{
+"ts": 1795986000.0,
+"mot": "LAL",
+"hemma": true,
+"min": 27.0,
+"v": 7.0
+},
+{
+"ts": 1795829400.0,
+"mot": "MIN",
+"hemma": false,
+"min": 27.0,
+"v": 4.0
+},
+{
+"ts": 1795654800.0,
+"mot": "LAC",
+"hemma": true,
+"min": 25.0,
+"v": 12.0
+},
+{
+"ts": 1795478400.0,
+"mot": "CHA",
+"hemma": false,
+"min": 29.0,
+"v": 7.0
+},
+{
+"ts": 1795309200.0,
+"mot": "MIN",
+"hemma": false,
+"min": 27.0,
+"v": 10.0
+},
+{
+"ts": 1794618000.0,
+"mot": "NO",
+"hemma": false,
+"min": 29.0,
+"v": 11.0
+},
+{
+"ts": 1794445200.0,
+"mot": "DEN",
+"hemma": true,
+"min": 32.0,
+"v": 7.0
+},
+{
+"ts": 1794270600.0,
+"mot": "TOR",
+"hemma": false,
+"min": 32.0,
+"v": 8.0
+}
+],
+"franvaro": [
+{
+"namn": "Cameron Boozer",
+"status": "out",
+"min": 27.7,
+"redan_borta": true
+},
+{
+"namn": "Jerami Grant",
+"status": "out",
+"min": 17.3,
+"redan_borta": true
+},
+{
+"namn": "GG Jackson",
+"status": "out",
+"min": 12.0,
+"redan_borta": true
+}
+],
+"lag": "Memphis Grizzlies",
+"mot": "POR",
+"hemma": false,
+"minuter_sd_faktorer": 3.3,
+"ref": {
+"pin_p": null,
+"dk_p": 0.5412493511360794,
+"pin_linje": null,
+"dk_linje": null,
+"pin_flyttad": false,
+"pin_komb": false
+},
+"odds_bolag": [
+{
+"bolag": "atg",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "betmgm",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "expekt",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "leovegas",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "paf",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "svenskaspel",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "unibet",
+"over": 1.76,
+"under": 1.98
+},
+{
+"bolag": "us_draftkings",
+"over": 2.02,
+"under": 1.74
+}
+]
+},
+"prognos": 9.430482786763232,
+"analys_ts": 1796448181.273783,
+"modellversion": "2026-11-26-vikt0075",
+"prognos_ts": 1796448181.2333462,
+"skarp_stang_p": 0.5412493511360794,
+"skarp_stang_ts": 1796448180.9875748,
+"skarp_kalla": "skanning",
+"dk_stang_p": 0.5412493511360794,
+"bolag_bokning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 1.76,
+"under": 1.98
+},
+"draftkings": {
+"over": 2.02,
+"under": 1.74
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.5412493511360794
+},
+"bolag_stangning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 1.76,
+"under": 1.98
+},
+"draftkings": {
+"over": 2.02,
+"under": 1.74
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.5412493511360794
+},
+"bolag_stang_ts": 1796448181.283933,
+"skarp_verifierad": false,
+"skarp_status": null,
+"clv_skarp_pp": 3.619884608557433,
+"clv_pin_pp": null,
+"clv_dk_pp": 3.619884608557433,
+"clv_fd_pp": null,
+"clv_bv_pp": null
+},
+{
+"key": "nba1030024870|ausar thompson|rebounds|7.5|paf|under",
+"id": 2270,
+"bokford": 1796448181.233371,
+"match_id": "nba1030024870",
+"match": "Detroit Pistons – Boston Celtics",
+"hemma": "Detroit Pistons",
+"borta": "Boston Celtics",
+"liga": "NBA",
+"avspark": 1796517000.0,
+"spelare": "Ausar Thompson",
+"spelare_id": "ausar thompson",
+"marknad": "rebounds",
+"linje": 7.5,
+"sida": "under",
+"bolag": "paf",
+"odds": 1.85,
+"sannolikhet": 0.562795132319903,
+"ratt_odds": 1.7768455030481356,
+"edge": 0.041170994791820625,
+"spela_fran": 1.82,
+"insats_pct": 0.012109116115241342,
+"stangning": 1.85,
+"status": "öppen",
+"stopp": "edge 4.1% < 6% (gemensamt krav)",
+"clv_signal": false,
+"forv_clv_pp": 2.225459177936251,
+"p_modell": null,
+"p_marknad": 0.562795132319903,
+"utfall": null,
+"resultat_enheter": null,
+"stangning_ts": 1796448181.233443,
+"analys": {
+"p_stack": 0.5706,
+"p_modell_min": 0.5702,
+"minuter": 36.1,
+"minuter_sd": 5.5,
+"p_faktorer": 0.5691,
+"p_faktorer_ra": 0.6638,
+"vantat_faktorer": 6.52,
+"p_betyg": 0.5573,
+"p_betyg_ra": 0.4709,
+"vantat_betyg": 8.22,
+"minuter_faktorer": 29.4,
+"f_anv": 1.0,
+"f_miljo": 1.0,
+"f_tempo": 0.995,
+"f_pos": 1.017,
+"f_mot": 1.08,
+"f_minuter_bas": 31.6,
+"f_b2b": false,
+"f_tre_pa_fyra": false,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 101.0,
+"f_mot_n": 5,
+"traff_l5": 0.8,
+"traff_l5_n": 5,
+"traff_l10": 0.6,
+"traff_l10_n": 10,
+"traff_sasong": 0.5,
+"traff_sasong_n": 20,
+"traff_mot": 0.4,
+"traff_mot_n": 5,
+"traff_hemmaborta": 0.6,
+"traff_hemmaborta_n": 10,
+"p_kalib": 0.5628,
+"p_blend": 0.5633,
+"kalib_modell": "M0",
+"p_modell": 0.5709,
+"p_marknad": 0.5628,
+"p_slutlig": 0.5633,
+"vantat": 7.28,
+"nb_r": 10,
+"modell_vikt": 0.06,
+"dq": 0.8,
+"matcher": 12,
+"nivajustering": 0.0,
+"logg": [
+{
+"ts": 1796256000.0,
+"mot": "MEM",
+"hemma": true,
+"min": 33.0,
+"v": 4.0
+},
+{
+"ts": 1796083200.0,
+"mot": "DEN",
+"hemma": true,
+"min": 29.0,
+"v": 3.0
+},
+{
+"ts": 1795993200.0,
+"mot": "ORL",
+"hemma": true,
+"min": 36.0,
+"v": 7.0
+},
+{
+"ts": 1795825800.0,
+"mot": "MIL",
+"hemma": true,
+"min": 26.0,
+"v": 6.0
+},
+{
+"ts": 1795564800.0,
+"mot": "ORL",
+"hemma": false,
+"min": 31.0,
+"v": 10.0
+},
+{
+"ts": 1795379400.0,
+"mot": "ATL",
+"hemma": false,
+"min": 38.0,
+"v": 11.0
+},
+{
+"ts": 1795221000.0,
+"mot": "TOR",
+"hemma": true,
+"min": 33.0,
+"v": 6.0
+},
+{
+"ts": 1795050000.0,
+"mot": "NO",
+"hemma": false,
+"min": 34.0,
+"v": 7.0
+},
+{
+"ts": 1794963600.0,
+"mot": "SA",
+"hemma": false,
+"min": 29.0,
+"v": 9.0
+},
+{
+"ts": 1794704400.0,
+"mot": "MIA",
+"hemma": false,
+"min": 18.0,
+"v": 8.0
+}
+],
+"franvaro": [
+{
+"namn": "Cade Cunningham",
+"status": "out",
+"min": 36.2,
+"redan_borta": true
+},
+{
+"namn": "Taurean Prince",
+"status": "out",
+"min": 8.0,
+"redan_borta": true
+}
+],
+"lag": "Detroit Pistons",
+"mot": "BOS",
+"hemma": true,
+"minuter_sd_faktorer": 5.5,
+"ref": {
+"pin_p": 0.562795132319903,
+"dk_p": null,
+"pin_linje": null,
+"dk_linje": null,
+"pin_flyttad": false,
+"pin_komb": false
+},
+"odds_bolag": [
+{
+"bolag": "atg",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "betmgm",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "expekt",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "leovegas",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "paf",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "pinnacle",
+"over": 2.11,
+"under": 1.68
+},
+{
+"bolag": "svenskaspel",
+"over": 1.88,
+"under": 1.85
+},
+{
+"bolag": "unibet",
+"over": 1.88,
+"under": 1.85
+}
+]
+},
+"prognos": 7.278005529696651,
+"analys_ts": 1796448181.273783,
+"modellversion": "2026-11-26-vikt0075",
+"prognos_ts": 1796448181.233371,
+"skarp_stang_p": 0.562795132319903,
+"skarp_stang_ts": 1796448180.9875748,
+"skarp_kalla": "skanning",
+"pin_stang_p": 0.562795132319903,
+"bolag_bokning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 1.88,
+"under": 1.85
+},
+"pinnacle": {
+"over": 2.11,
+"under": 1.68
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"pin_p": 0.562795132319903
+},
+"bolag_stangning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 1.88,
+"under": 1.85
+},
+"pinnacle": {
+"over": 2.11,
+"under": 1.68
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"pin_p": 0.562795132319903
+},
+"bolag_stang_ts": 1796448181.283933,
+"skarp_verifierad": false,
+"skarp_status": null,
+"clv_skarp_pp": 2.225459177936251,
+"clv_pin_pp": 2.225459177936251,
+"clv_dk_pp": null,
+"clv_fd_pp": null,
+"clv_bv_pp": null
+},
+{
+"key": "nba1030024869|deni avdija|assists|5.5|paf",
+"id": 2271,
+"bokford": 1796448181.2333808,
+"match_id": "nba1030024869",
+"match": "Portland Trail Blazers – Memphis Grizzlies",
+"hemma": "Portland Trail Blazers",
+"borta": "Memphis Grizzlies",
+"liga": "NBA",
+"avspark": 1796526000.0,
+"spelare": "Deni Avdija",
+"spelare_id": "deni avdija",
+"marknad": "assists",
+"linje": 5.5,
+"sida": "over",
+"bolag": "paf",
+"odds": 2.1,
+"sannolikhet": 0.4955271607726965,
+"ratt_odds": 2.018052851917658,
+"edge": 0.0406070376226626,
+"spela_fran": 2.06,
+"insats_pct": 0.009228872186968797,
+"stangning": 2.1,
+"status": "öppen",
+"stopp": "edge 4.1% < 6% (gemensamt krav)",
+"clv_signal": false,
+"forv_clv_pp": 3.0018764303061882,
+"p_modell": null,
+"p_marknad": 0.4955271607726965,
+"utfall": null,
+"resultat_enheter": null,
+"stangning_ts": 1796448181.233443,
+"analys": {
+"p_stack": 0.503,
+"p_modell_min": 0.5676,
+"minuter": 37.2,
+"minuter_sd": 7.0,
+"p_faktorer": 0.494,
+"p_faktorer_ra": 0.4655,
+"vantat_faktorer": 5.59,
+"p_betyg": 0.4973,
+"p_betyg_ra": 0.5319,
+"vantat_betyg": 6.12,
+"minuter_faktorer": 30.5,
+"f_anv": 1.0,
+"f_miljo": 1.015,
+"f_tempo": 1.0,
+"f_pos": 1.003,
+"f_mot": 1.063,
+"f_minuter_bas": 31.7,
+"f_b2b": false,
+"f_tre_pa_fyra": true,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 113.8,
+"f_mot_n": 2,
+"traff_l5": 0.8,
+"traff_l5_n": 5,
+"traff_l10": 0.6,
+"traff_l10_n": 10,
+"traff_sasong": 0.6,
+"traff_sasong_n": 20,
+"traff_mot": 1.0,
+"traff_mot_n": 2,
+"traff_hemmaborta": 0.7,
+"traff_hemmaborta_n": 10,
+"p_kalib": 0.4955,
+"p_blend": 0.4987,
+"kalib_modell": "M0",
+"p_modell": 0.5581,
+"p_marknad": 0.4955,
+"p_slutlig": 0.4987,
+"vantat": 6.33,
+"nb_r": 10,
+"modell_vikt": 0.05,
+"dq": 0.67,
+"matcher": 10,
+"nivajustering": 0.0,
+"logg": [
+{
+"ts": 1796353200.0,
+"mot": "UTAH",
+"hemma": true,
+"min": 33.0,
+"v": 10.0
+},
+{
+"ts": 1796184000.0,
+"mot": "MIN",
+"hemma": true,
+"min": 35.0,
+"v": 7.0
+},
+{
+"ts": 1795993200.0,
+"mot": "NO",
+"hemma": true,
+"min": 15.0,
+"v": 0.0
+},
+{
+"ts": 1795833000.0,
+"mot": "GS",
+"hemma": true,
+"min": 37.0,
+"v": 7.0
+},
+{
+"ts": 1795662000.0,
+"mot": "SA",
+"hemma": true,
+"min": 36.0,
+"v": 7.0
+},
+{
+"ts": 1795478400.0,
+"mot": "PHI",
+"hemma": false,
+"min": 30.0,
+"v": 7.0
+},
+{
+"ts": 1795307400.0,
+"mot": "NY",
+"hemma": false,
+"min": 36.0,
+"v": 5.0
+},
+{
+"ts": 1794877200.0,
+"mot": "MIN",
+"hemma": false,
+"min": 30.0,
+"v": 4.0
+},
+{
+"ts": 1794625200.0,
+"mot": "SAC",
+"hemma": false,
+"min": 35.0,
+"v": 4.0
+},
+{
+"ts": 1794452400.0,
+"mot": "OKC",
+"hemma": true,
+"min": 35.0,
+"v": 6.0
+}
+],
+"franvaro": [
+{
+"namn": "Damian Lillard",
+"status": "out",
+"min": 31.6,
+"redan_borta": true
+},
+{
+"namn": "Jrue Holiday",
+"status": "day-to-day",
+"min": 30.3,
+"redan_borta": false
+},
+{
+"namn": "Robert Williams III",
+"status": "out",
+"min": 17.0,
+"redan_borta": true
+}
+],
+"lag": "Portland Trail Blazers",
+"mot": "MEM",
+"hemma": true,
+"minuter_sd_faktorer": 7.0,
+"ref": {
+"pin_p": null,
+"dk_p": 0.4955271607726965,
+"pin_linje": null,
+"dk_linje": null,
+"pin_flyttad": false,
+"pin_komb": false
+},
+"odds_bolag": [
+{
+"bolag": "atg",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "betmgm",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "expekt",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "leovegas",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "paf",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "svenskaspel",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "unibet",
+"over": 2.1,
+"under": 1.67
+},
+{
+"bolag": "us_draftkings",
+"over": 1.88,
+"under": 1.85
+}
+]
+},
+"prognos": 6.331801793538087,
+"analys_ts": 1796448181.273783,
+"modellversion": "2026-11-26-vikt0075",
+"prognos_ts": 1796448181.2333808,
+"skarp_stang_p": 0.4955271607726965,
+"skarp_stang_ts": 1796448180.9875748,
+"skarp_kalla": "skanning",
+"dk_stang_p": 0.4955271607726965,
+"bolag_bokning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 2.1,
+"under": 1.67
+},
+"draftkings": {
+"over": 1.88,
+"under": 1.85
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.4955271607726965
+},
+"bolag_stangning": {
+"ts": 1796448181.283933,
+"odds": {
+"unibet": {
+"over": 2.1,
+"under": 1.67
+},
+"draftkings": {
+"over": 1.88,
+"under": 1.85
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.4955271607726965
+},
+"bolag_stang_ts": 1796448181.283933,
+"skarp_verifierad": false,
+"skarp_status": null,
+"clv_skarp_pp": 1.933668458222032,
+"clv_pin_pp": null,
+"clv_dk_pp": 1.933668458222032,
 "clv_fd_pp": null,
 "clv_bv_pp": null
 }
