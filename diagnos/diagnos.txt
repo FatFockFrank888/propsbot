@@ -1,4 +1,4 @@
-Skanning 2026-12-05 01:23
+Skanning 2026-12-05 01:43
 Kambi unibet (ubse): OK, 76 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,7 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 25 ligor
-Pinnacle: 81 matcher, matchlinjer för 44 av 60 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 86 matcher, matchlinjer för 44 av 60 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Total Goals Range | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4 - 6,7+  ->  används inte (lagmarknad)
   Draw No Bet | units=Regular | kategori=Team Props | deltagare=Kaiserslautern,Greuther Furth  ->  används inte (lagmarknad)
@@ -71,11 +71,12 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Draw No Bet 1st Half | units=Regular | kategori=Team Props | deltagare=Karlsruher,Holstein Kiel  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 44 matcher med Kambi + Pinnacle, 1685 linjer, 0 nya spel, 1 nya skuggspel, Smarkets-priser i 36 av 37; bästa edge +10.0% (Manchester United 1X2: 2), +4.3% (Bayer Leverkusen 1X2: 2), +2.2% (Chelsea 1X2: X)
-Hörnmodell (test): 8221 matcher i underlaget (17 ligor), 28 matcher med modell, 994 Kambi-linjer, 0 nya testspel; bästa edge +31.0% (Sabadell FC Eibar hörnor under 3.5 @ 1.95), +28.6% (FC Augsburg FC Augsburg hörnor över 7.5 @ 4.10), +27.4% (SC Freiburg SC Freiburg hörnor över 6.5 @ 3.20)
+Sides/totals: 44 matcher med Kambi + Pinnacle, 1683 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 36 av 37; bästa edge +10.0% (Manchester United 1X2: 2), +4.3% (Bayer Leverkusen 1X2: 2), +2.2% (Chelsea 1X2: X)
+Hörnmodell (test): 8221 matcher i underlaget (17 ligor), 28 matcher med modell, 994 Kambi-linjer, 0 nya testspel; bästa edge +31.0% (Sabadell FC Eibar hörnor under 3.5 @ 1.95), +28.8% (FC Augsburg FC Augsburg hörnor över 7.5 @ 4.10), +27.4% (SC Freiburg SC Freiburg hörnor över 6.5 @ 3.20)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 443, dagsbudget 15 (andel 40%), förbrukat idag 0
-PropLine: 0 anrop denna körning (1/1000 idag), 97 priser i bruk
-Tid: hämtning 581 s
+PropLine soccer_serie_a: HTTPError: HTTP Error 500: Internal Server Error
+PropLine: 15 anrop denna körning (16/1000 idag), 97 priser i bruk
+Tid: hämtning 634 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.02 (10 spelare; marginal vid 3,00 ≈ 2%), shots_on_target stege k=1.12 (156 spelare; marginal vid 3,00 ≈ 14%)
   1. FC Kaiserslautern – Greuther Fürth: modell ger.2, 30 spelare
   1. FC Nürnberg – VfL Bochum: modell ger.2, 26 spelare
@@ -120,7 +121,7 @@ Exempel uppmätt marginal: goal k=1.47
   Watford – Millwall: väntade mål Pinnacle 2.77 mot Kambi 2.78 (kvot 0.996); uppmätt marginal: goal k=1.56, assist k=1.41
   Bolton – Blackburn Rovers: saknar matchlinjer från Pinnacle
   Middlesbrough – Derby County: väntade mål Pinnacle 3.45 mot Kambi 3.52 (kvot 0.978); uppmätt marginal: goal k=1.56, assist k=1.35
-  Bristol City – Swansea City: väntade mål Pinnacle 2.78 mot Kambi 2.71 (kvot 1.024); uppmätt marginal: goal k=1.41, assist k=1.16
+  Bristol City – Swansea City: väntade mål Pinnacle 2.78 mot Kambi 2.75 (kvot 1.010); uppmätt marginal: goal k=1.43, assist k=1.17
   Amed Sportif Faaliyetler – Alanyaspor: saknar matchlinjer från Pinnacle
   Real Sociedad B – Leganés: saknar matchlinjer från Pinnacle
   Racing Santander – Deportivo A Coruña: väntade mål Pinnacle 3.26 mot Kambi 3.21 (kvot 1.016); uppmätt marginal: goal k=1.35, assist k=1.39
@@ -133,7 +134,7 @@ Exempel uppmätt marginal: goal k=1.47
   Manchester United – Coventry City: väntade mål Pinnacle 3.38 mot Kambi 3.34 (kvot 1.014); uppmätt marginal: goal k=1.46, assist k=1.43
   Aston Villa – Crystal Palace: väntade mål Pinnacle 3.09 mot Kambi 3.17 (kvot 0.977); uppmätt marginal: goal k=1.52, assist k=1.50
   Bournemouth – Hull City: väntade mål Pinnacle 2.99 mot Kambi 3.07 (kvot 0.976); uppmätt marginal: goal k=1.42, assist k=1.41, shots_on_target stege k=1.16 (6 spelare; marginal vid 3,00 ≈ 19%)
-  Leeds United – Ipswich Town: väntade mål Pinnacle 2.91 mot Kambi 3.04 (kvot 0.958); uppmätt marginal: goal k=1.53, assist k=1.49
+  Leeds United – Ipswich Town: väntade mål Pinnacle 2.92 mot Kambi 3.04 (kvot 0.959); uppmätt marginal: goal k=1.53, assist k=1.49
   Stoke City – Queens Park Rangers: väntade mål Pinnacle 2.41 mot Kambi 2.41 (kvot 1.001); uppmätt marginal: goal k=1.59, assist k=1.37
   Norwich City – Wrexham: väntade mål Pinnacle 2.78 mot Kambi 2.89 (kvot 0.960); uppmätt marginal: goal k=1.40, assist k=1.18
   Portsmouth – West Bromwich: väntade mål Pinnacle 2.45 mot Kambi 2.50 (kvot 0.980); uppmätt marginal: goal k=1.46, assist k=1.26
@@ -155,16 +156,16 @@ Exempel uppmätt marginal: goal k=1.47
   Sparta Rotterdam – NEC Nijmegen: väntade mål Pinnacle 3.57 mot Kambi 3.54 (kvot 1.008); uppmätt marginal: goal k=1.42, assist k=1.33
   Santa Clara – FC Porto: väntade mål Pinnacle 2.63 mot Kambi 2.59 (kvot 1.015); uppmätt marginal: goal k=1.52
 Spelarmodell per 90 (fb2, skugga): 1224 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.1, eng.2, esp.1, fra.1, ger.1, ger.2, ita.1, ned.1, por.1
-Tid: modell och utvärdering 422 s
+Tid: modell och utvärdering 274 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, pl_williamhill_it, svenskaspel, unibet
-Spelarodds per marknad: assist 4555, goal 20308, shots 8443, shots_on_target 8570
-Kambi-marknader: assist='to give an assist (settled using opta data)':4555; goal='1st goalscorer':7369; goal='to score':7369; goal='to score at least 2 goals':4569; goal='to score at least 3 goals':910; goal='to score at least 4 goals':91; shots="player's shots (settled using opta data)":8443; shots_on_target="player's shots on target (settled using opta data)":8473
+Spelarodds per marknad: assist 4555, goal 20281, shots 8443, shots_on_target 8570
+Kambi-marknader: assist='to give an assist (settled using opta data)':4555; goal='1st goalscorer':7376; goal='to score':7376; goal='to score at least 2 goals':4535; goal='to score at least 3 goals':903; goal='to score at least 4 goals':91; shots="player's shots (settled using opta data)":8443; shots_on_target="player's shots on target (settled using opta data)":8473
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
 Spelarmodell (testläge: styr inte spelen): 0 av 1048 huvudben, 834 av 964 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -7.6%, -8.0%, -8.1% (av 875 ben)
+Bästa edge marknad shots_on_target: -7.6%, -7.9%, -8.1% (av 875 ben)
 Bästa edge modelltest shots_on_target: -6.2%, -6.6%, -9.0% (av 807 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
