@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-06T23:38:29+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-06T23:47:35+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 70 | 70 | 60 | 29 | 68 | -4.9 % | -5.1 % | 6.6 | 3.12 (+2.48…+3.81) | 3.06 | 0.93 | +85.3 % | 2.16 | – |
-| spel | 692 | 692 | 235 | 35 | 652 | +6.5 % | +5.4 % | 14.5 | 2.31 (+1.99…+2.66) | 2.26 | 0.84 | +77.4 % | 2.34 | – |
-| skugga | 2100 | 2100 | 253 | 35 | 1962 | +3.0 % | +3.2 % | 39.8 | 1.01 (+0.82…+1.21) | 0.85 | 0.82 | +67.8 % | 1.71 | – |
+| spel | 693 | 693 | 235 | 35 | 652 | +6.5 % | +5.4 % | 14.5 | 2.31 (+1.99…+2.66) | 2.26 | 0.84 | +77.4 % | 2.34 | – |
+| skugga | 2101 | 2101 | 253 | 35 | 1962 | +3.0 % | +3.2 % | 39.8 | 1.01 (+0.82…+1.21) | 0.85 | 0.82 | +67.8 % | 1.71 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.35…+0.38) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -14,14 +14,14 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
 | assists | **ok** | 468 | 1.34 (+0.75…+1.68) | +72.1 % | +1.1 % |
-| blocks | **ok** | 32 | 4.31 (+2.95…+5.53) | +96.9 % | +18.5 % |
+| blocks | **ok** | 33 | 4.31 (+2.95…+5.53) | +96.9 % | +18.5 % |
 | pa | **osäker** | 76 | 0.78 (-0.56…+1.33) | +65.3 % | +3.9 % |
 | points | **ok** | 943 | 1.35 (+0.80…+1.46) | +68.8 % | +2.0 % |
 | pr | **ok** | 140 | 1.68 (+0.87…+2.26) | +75.5 % | +7.8 % |
 | pra | **ok** | 56 | 1.15 (+0.42…+2.31) | +70.9 % | -28.2 % |
 | ra | **osäker** | 177 | 0.69 (-0.28…+1.06) | +64.7 % | +10.1 % |
 | rebounds | **ok** | 560 | 0.98 (+0.70…+1.27) | +70.2 % | -3.0 % |
-| steals | **ok** | 82 | 5.39 (+4.09…+8.16) | +93.9 % | +38.2 % |
+| steals | **ok** | 83 | 5.39 (+4.09…+8.16) | +93.9 % | +38.2 % |
 | threes | **ok** | 328 | 1.22 (+0.59…+1.64) | +67.0 % | +13.6 % |
 
 ## Skarp stängning per status
