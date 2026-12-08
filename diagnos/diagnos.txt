@@ -1,4 +1,4 @@
-Skanning 2026-12-08 21:32
+Skanning 2026-12-08 21:45
 Kambi unibet (ubse): OK, 22 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -73,9 +73,9 @@ Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 2 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
 Sides/totals: 16 matcher med Kambi + Pinnacle, 569 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 14 av 14; bästa edge +2.8% (Lens 1X2: 2), +0.2% (VfB Stuttgart 1X2: X), +0.0% (Hellas Verona handikapp +1)
-Hörnmodell (test): 8359 matcher i underlaget (17 ligor), 8 matcher med modell, 160 Kambi-linjer, 0 nya testspel; bästa edge +24.6% (Granada Granada hörnor under 3.5 @ 2.75), +18.4% (CD Castellon Eibar hörnor under 2.5 @ 2.40), +13.2% (Southampton Southampton hörnor över 7.5 @ 2.63)
+Hörnmodell (test): 8359 matcher i underlaget (17 ligor), 8 matcher med modell, 160 Kambi-linjer, 0 nya testspel; bästa edge +24.6% (Granada Granada hörnor under 3.5 @ 2.75), +18.4% (CD Castellon Eibar hörnor under 2.5 @ 2.40), +16.2% (Southampton Southampton hörnor över 7.5 @ 2.63)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 388, dagsbudget 15 (andel 40%), förbrukat idag 6
-Tid: hämtning 297 s
+Tid: hämtning 309 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.17 (52 spelare; marginal vid 3,00 ≈ 21%)
   Real Betis – Como: modell uefa.champions, 24 spelare
   Slovan Bratislava – Shakhtar Donetsk: modell uefa.champions, 24 spelare
@@ -88,7 +88,7 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.17 (52
   Liverpool – FC Porto: modell uefa.champions, 25 spelare
   LASK – Fenerbahçe: modell uefa.champions, 27 spelare
   Southampton – Burnley: modell eng.2, 28 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.38, shots -0.70, shots_on_target -0.28
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.37, shots -0.70, shots_on_target -0.28
   Real Betis – Como: väntade mål Pinnacle 3.28 mot Kambi 3.32 (kvot 0.985); uppmätt marginal: goal k=1.55, assist k=1.52
 Exempel uppmätt marginal: goal k=1.55, assist k=1.52
   Slovan Bratislava – Shakhtar Donetsk: väntade mål Pinnacle 2.98 mot Kambi 3.07 (kvot 0.969); uppmätt marginal: goal k=1.46, assist k=1.45
@@ -102,12 +102,12 @@ Exempel uppmätt marginal: goal k=1.55, assist k=1.52
   Liverpool – FC Porto: väntade mål Pinnacle 3.23 mot Kambi 3.36 (kvot 0.960); uppmätt marginal: goal k=1.54, assist k=1.52
   Borussia Dortmund – Inter: saknar matchlinjer från Pinnacle
   LASK – Fenerbahçe: väntade mål Pinnacle 3.47 mot Kambi 3.36 (kvot 1.033); uppmätt marginal: goal k=1.44, assist k=1.44, shots_on_target stege k=1.09 (12 spelare; marginal vid 3,00 ≈ 10%)
-  Southampton – Burnley: väntade mål Pinnacle 3.15 mot Kambi 3.14 (kvot 1.005); uppmätt marginal: goal k=1.66, assist k=1.42
+  Southampton – Burnley: väntade mål Pinnacle 3.17 mot Kambi 3.14 (kvot 1.009); uppmätt marginal: goal k=1.66, assist k=1.42
   FC Andorra – Mallorca: saknar matchlinjer från Pinnacle
   Granada – CD Tenerife: saknar matchlinjer från Pinnacle
   CD Castellon – Eibar: saknar matchlinjer från Pinnacle
 Spelarmodell per 90 (fb2, skugga): 458 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.2, uefa.champions
-Tid: modell och utvärdering 130 s
+Tid: modell och utvärdering 132 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 2219, goal 8225, shots 3808, shots_on_target 3613
 Kambi-marknader: assist='to give an assist (settled using opta data)':2219; goal='1st goalscorer':2842; goal='to score':2842; goal='to score at least 2 goals':1981; goal='to score at least 3 goals':455; goal='to score at least 4 goals':105; shots="player's shots (settled using opta data)":3808; shots_on_target="player's shots on target (settled using opta data)":3613
@@ -116,8 +116,8 @@ CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
 Spelarmodell (testläge: styr inte spelen): 0 av 431 huvudben, 318 av 431 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -12.6%, -13.2%, -13.3% (av 372 ben)
-Bästa edge modelltest shots_on_target: -11.5%, -13.3%, -14.3% (av 372 ben)
+Bästa edge marknad shots_on_target: -12.5%, -13.1%, -13.3% (av 372 ben)
+Bästa edge modelltest shots_on_target: -11.4%, -13.3%, -14.3% (av 372 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
 Skuggspel: 0 nya bokförda (stoppade av reglerna, minst 2 % edge)
