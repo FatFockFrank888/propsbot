@@ -1,4 +1,4 @@
-Skanning 2026-12-09 06:20
+Skanning 2026-12-09 06:36
 Kambi unibet (ubse): OK, 30 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,7 +7,8 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 22 ligor
-Pinnacle: 37 matcher, matchlinjer för 16 av 30 Kambi-matcher, 0 spelarodds som används
+  Catanzaro – Virtus Entella: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1640978361/markets/related/straight
+Pinnacle: 37 matcher, matchlinjer för 15 av 30 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Real Betis Or Como,Draw Or Como,Draw Or Real Betis  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Real Betis & Over 3.5,Real Betis & Under 3.5,Draw & Over 3.5,Draw & Under 3.5,Como & Over 3.5,Como & Under 3.5  ->  används inte (lagmarknad)
@@ -72,11 +73,11 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 16 matcher med Kambi + Pinnacle, 569 linjer, 1 nya spel, 2 nya skuggspel, Smarkets-priser i 14 av 14; bästa edge +5.2% (VfB Stuttgart 1X2: 2), +2.4% (Liverpool under 3.5), +2.0% (Liverpool under 3)
+Sides/totals: 15 matcher med Kambi + Pinnacle, 550 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 13 av 13; bästa edge +5.5% (VfB Stuttgart 1X2: 2), +2.3% (Liverpool under 3.5), +2.1% (Preston North End under 2)
 Hörnmodell (test): 8359 matcher i underlaget (17 ligor), 8 matcher med modell, 160 Kambi-linjer, 0 nya testspel; bästa edge +24.5% (Granada Granada hörnor under 3.5 @ 2.75), +18.3% (CD Castellon Eibar hörnor under 2.5 @ 2.40), +12.7% (Southampton Southampton hörnor över 7.5 @ 2.63)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 379, dagsbudget 16 (andel 40%), förbrukat idag 0
 PropLine: 0 anrop denna körning (15/1000 idag), 0 priser i bruk
-Tid: hämtning 320 s
+Tid: hämtning 339 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.16 (53 spelare; marginal vid 3,00 ≈ 19%)
   Real Betis – Como: modell uefa.champions, 24 spelare
   Slovan Bratislava – Shakhtar Donetsk: modell uefa.champions, 24 spelare
@@ -89,18 +90,18 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.16 (53
   Liverpool – FC Porto: modell uefa.champions, 25 spelare
   LASK – Fenerbahçe: modell uefa.champions, 27 spelare
   Southampton – Burnley: modell eng.2, 28 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.35, shots -0.70, shots_on_target -0.26
-  Real Betis – Como: väntade mål Pinnacle 3.28 mot Kambi 3.30 (kvot 0.993); uppmätt marginal: goal k=1.53, assist k=1.50
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): goal -0.38, shots -0.70, shots_on_target -0.26
+  Real Betis – Como: väntade mål Pinnacle 3.28 mot Kambi 3.30 (kvot 0.996); uppmätt marginal: goal k=1.53, assist k=1.50
 Exempel uppmätt marginal: goal k=1.53, assist k=1.50
-  Slovan Bratislava – Shakhtar Donetsk: väntade mål Pinnacle 2.87 mot Kambi 3.02 (kvot 0.950); uppmätt marginal: goal k=1.45, assist k=1.44
-  Preston North End – Portsmouth: väntade mål Pinnacle 2.40 mot Kambi 2.55 (kvot 0.942); uppmätt marginal: goal k=1.50, assist k=1.35
+  Slovan Bratislava – Shakhtar Donetsk: väntade mål Pinnacle 2.90 mot Kambi 3.02 (kvot 0.960); uppmätt marginal: goal k=1.45, assist k=1.44
+  Preston North End – Portsmouth: väntade mål Pinnacle 2.39 mot Kambi 2.55 (kvot 0.938); uppmätt marginal: goal k=1.50, assist k=1.35
   Lincoln City – Stoke City: väntade mål Pinnacle 2.48 mot Kambi 2.46 (kvot 1.006); uppmätt marginal: goal k=1.56, assist k=1.36
   Derby County – Bristol City: väntade mål Pinnacle 2.51 mot Kambi 2.56 (kvot 0.980); uppmätt marginal: goal k=1.39, assist k=1.18
   VfB Stuttgart – Lille: väntade mål Pinnacle 3.35 mot Kambi 3.28 (kvot 1.022); uppmätt marginal: goal k=1.38, assist k=1.39
   PSV Eindhoven – Atlético Madrid: saknar matchlinjer från Pinnacle
   Lens – Bodø/Glimt: väntade mål Pinnacle 3.44 mot Kambi 3.56 (kvot 0.965); uppmätt marginal: goal k=1.39, assist k=1.41, shots_on_target stege k=1.22 (8 spelare; marginal vid 3,00 ≈ 27%)
   Arsenal – Real Madrid: väntade mål Pinnacle 2.87 mot Kambi 2.98 (kvot 0.964); uppmätt marginal: goal k=1.48, assist k=1.51
-  Liverpool – FC Porto: väntade mål Pinnacle 3.17 mot Kambi 3.34 (kvot 0.949); uppmätt marginal: goal k=1.55, assist k=1.52
+  Liverpool – FC Porto: väntade mål Pinnacle 3.17 mot Kambi 3.34 (kvot 0.951); uppmätt marginal: goal k=1.55, assist k=1.52
   Borussia Dortmund – Inter: saknar matchlinjer från Pinnacle
   LASK – Fenerbahçe: väntade mål Pinnacle 3.43 mot Kambi 3.37 (kvot 1.016); uppmätt marginal: goal k=1.45, assist k=1.44, shots_on_target stege k=1.16 (8 spelare; marginal vid 3,00 ≈ 19%)
   Southampton – Burnley: väntade mål Pinnacle 3.13 mot Kambi 3.14 (kvot 0.998); uppmätt marginal: goal k=1.66, assist k=1.42
@@ -108,7 +109,7 @@ Exempel uppmätt marginal: goal k=1.53, assist k=1.50
   Granada – CD Tenerife: saknar matchlinjer från Pinnacle
   CD Castellon – Eibar: saknar matchlinjer från Pinnacle
 Spelarmodell per 90 (fb2, skugga): 458 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.2, uefa.champions
-Tid: modell och utvärdering 104 s
+Tid: modell och utvärdering 156 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 2205, goal 8148, shots 3777, shots_on_target 3578
 Kambi-marknader: assist='to give an assist (settled using opta data)':2205; goal='1st goalscorer':2828; goal='to score':2828; goal='to score at least 2 goals':1967; goal='to score at least 3 goals':448; goal='to score at least 4 goals':77; shots="player's shots (settled using opta data)":3777; shots_on_target="player's shots on target (settled using opta data)":3578
