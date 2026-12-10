@@ -1,5 +1,5 @@
-Skanning 2026-12-10 02:00
-Kambi unibet (ubse): OK, 38 matcher i valda ligor
+Skanning 2026-12-10 02:24
+Kambi unibet (ubse): OK, 37 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
 Kambi leovegas (leose): OK
@@ -7,8 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 22 ligor
-  Rennes – Dinamo Zagreb: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1641196360/related
-Pinnacle: 37 matcher, matchlinjer för 34 av 38 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 37 matcher, matchlinjer för 35 av 37 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Kairat Almaty Or Universitatea Craiova,Draw Or Universitatea Craiova,Draw Or Kairat Almaty  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Kairat Almaty & Over 2.5,Kairat Almaty & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Universitatea Craiova & Over 2.5,Universitatea Craiova & Under 2.5  ->  används inte (lagmarknad)
@@ -72,14 +71,15 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Both Teams To Score and Moneyline | units=Regular | kategori=Team Props | deltagare=Yes & Brann,Yes & Draw,Yes & Braga,No & Brann,No & Draw,No & Braga  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 34 matcher med Kambi + Pinnacle, 1571 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 32 av 32; bästa edge +5.1% (Ararat-Armenia FC 1X2: 1), +5.0% (Sint-Truiden 1X2: 1), +3.1% (Lyon 1X2: 2)
+Sides/totals: 35 matcher med Kambi + Pinnacle, 1629 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 33 av 33; bästa edge +5.1% (Ararat-Armenia FC 1X2: 1), +5.0% (Sint-Truiden 1X2: 1), +2.6% (Lyon 1X2: 2)
 Hörnmodell (test): 8359 matcher i underlaget (17 ligor), 0 matcher med modell, 0 Kambi-linjer, 0 nya testspel; bästa edge 
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 373, dagsbudget 16 (andel 40%), förbrukat idag 0
-Tid: hämtning 445 s
+Tid: hämtning 430 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.14 (21 spelare; marginal vid 3,00 ≈ 17%), shots_on_target stege k=1.14 (266 spelare; marginal vid 3,00 ≈ 17%)
   Kairat Almaty – Universitatea Craiova: modell uefa.europa.conf, 24 spelare
   Brann – S.C. Braga: modell uefa.europa.conf, 22 spelare
   Omonia Nicosia – Celtic: modell uefa.europa, 24 spelare
+  Rennes – Dinamo Zagreb: modell – hittar inte matchen hos ESPN
   NK Celje – Olympiakos Piraeus: modell uefa.europa, 26 spelare
   Ararat-Armenia FC – NEC Nijmegen: modell uefa.europa, 23 spelare
   AZ Alkmaar – Sturm Graz: modell uefa.europa, 25 spelare
@@ -116,7 +116,7 @@ Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.68, goal
 Exempel uppmätt marginal: goal k=1.41
   Brann – S.C. Braga: väntade mål Pinnacle 3.06 mot Kambi 3.00 (kvot 1.019); uppmätt marginal: goal k=1.32, assist k=1.18
   Omonia Nicosia – Celtic: väntade mål Pinnacle 3.14 mot Kambi 3.19 (kvot 0.983); uppmätt marginal: goal k=1.59, assist k=1.45, shots_on_target stege k=1.20 (21 spelare; marginal vid 3,00 ≈ 25%)
-  Rennes – Dinamo Zagreb: saknar matchlinjer från Pinnacle
+  Rennes – Dinamo Zagreb: väntade mål Pinnacle 3.09 mot Kambi 2.99 (kvot 1.034); uppmätt marginal: goal k=1.48, assist k=1.37, shots_on_target stege k=1.04 (7 spelare; marginal vid 3,00 ≈ 4%)
   NK Celje – Olympiakos Piraeus: väntade mål Pinnacle 2.98 mot Kambi 3.05 (kvot 0.977); uppmätt marginal: goal k=1.56, assist k=1.49, shots stege k=1.24 (7 spelare; marginal vid 3,00 ≈ 30%), shots_on_target stege k=1.06 (7 spelare; marginal vid 3,00 ≈ 7%)
   Ararat-Armenia FC – NEC Nijmegen: väntade mål Pinnacle 3.47 mot Kambi 3.60 (kvot 0.964); uppmätt marginal: goal k=1.50, assist k=1.43, shots_on_target stege k=1.14 (35 spelare; marginal vid 3,00 ≈ 17%)
   AZ Alkmaar – Sturm Graz: väntade mål Pinnacle 3.30 mot Kambi 3.36 (kvot 0.980); uppmätt marginal: goal k=1.54, assist k=1.44
@@ -124,7 +124,7 @@ Exempel uppmätt marginal: goal k=1.41
   KuPS – CSKA Sofia: väntade mål Pinnacle 2.90 mot Kambi 2.87 (kvot 1.011); uppmätt marginal: goal k=1.51, assist k=1.33
   Lincoln Red IMPS FC – FC Midtjylland: väntade mål Pinnacle 3.47 mot Kambi 3.46 (kvot 1.002); uppmätt marginal: goal k=1.65, assist k=1.44
   SC Freiburg – Panathinaikos: väntade mål Pinnacle 2.84 mot Kambi 2.86 (kvot 0.995); uppmätt marginal: goal k=1.48, assist k=1.35, shots_on_target stege k=1.10 (14 spelare; marginal vid 3,00 ≈ 12%)
-  Trabzonspor – FK Baumit Jablonec: väntade mål Pinnacle 3.25 mot Kambi 3.25 (kvot 1.001); uppmätt marginal: goal k=1.44, assist k=1.38
+  Trabzonspor – FK Baumit Jablonec: väntade mål Pinnacle 3.26 mot Kambi 3.25 (kvot 1.003); uppmätt marginal: goal k=1.43, assist k=1.38
   Getafe – Inter Club d'Escaldes: väntade mål Pinnacle 2.90 mot Kambi 3.04 (kvot 0.953); uppmätt marginal: goal k=1.51, assist k=1.35, shots_on_target stege k=1.16 (7 spelare; marginal vid 3,00 ≈ 19%)
   FC Copenhagen – Lugano: väntade mål Pinnacle 3.06 mot Kambi 2.95 (kvot 1.038); uppmätt marginal: goal k=1.46, assist k=1.26
   Iberia 1999 – Crvena Zvezda: väntade mål Pinnacle 3.08 mot Kambi 3.12 (kvot 0.987); uppmätt marginal: goal k=1.54, assist k=1.35
@@ -151,7 +151,7 @@ Exempel uppmätt marginal: goal k=1.41
   Hearts – Borac Banja Luka: väntade mål Pinnacle 3.22 mot Kambi 3.31 (kvot 0.973); uppmätt marginal: goal k=1.33, assist k=1.21
   Cruz Azul – Chivas Guadalajara: väntade mål Pinnacle 2.35 mot Kambi 2.47 (kvot 0.952); uppmätt marginal: goal k=1.55
 Spelarmodell per 90 (fb2, skugga): 1130 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: uefa.europa, uefa.europa.conf
-Tid: modell och utvärdering 359 s
+Tid: modell och utvärdering 347 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 5043, goal 18635, shots 10157, shots_on_target 10127
 Kambi-marknader: assist='to give an assist (settled using opta data)':5043; goal='1st goalscorer':6996; goal='to score':6996; goal='to score at least 2 goals':3957; goal='to score at least 3 goals':630; goal='to score at least 4 goals':49; goal='to score at least 5 goals':7; shots="player's shots (settled using opta data)":10157; shots_on_target="player's shots on target (settled using opta data)":10127
@@ -159,8 +159,8 @@ Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles ma
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-Spelarmodell (testläge: styr inte spelen): 0 av 1340 huvudben, 797 av 1134 testben har modell, 0 nya matcher hämtade från ESPN
-Bästa edge marknad shots_on_target: -7.6%, -7.8%, -10.3% (av 1161 ben)
+Spelarmodell (testläge: styr inte spelen): 0 av 1384 huvudben, 797 av 1134 testben har modell, 0 nya matcher hämtade från ESPN
+Bästa edge marknad shots_on_target: -7.6%, -7.8%, -8.8% (av 1196 ben)
 Bästa edge modelltest shots_on_target: -10.5%, -10.7%, -11.3% (av 976 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
