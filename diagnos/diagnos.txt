@@ -1,4 +1,4 @@
-Skanning 2026-12-11 03:24
+Skanning 2026-12-11 03:32
 Kambi unibet (ubse): OK, 23 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,8 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 21 ligor
-  Austria Lustenau – Hartberg: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1641395971/related
-Pinnacle: 48 matcher, matchlinjer för 12 av 23 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 51 matcher, matchlinjer för 13 av 23 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
   Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
@@ -67,19 +66,19 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Winning Margin | units=Regular | kategori=Team Props | deltagare=Arminia Bielefeld By 1,Arminia Bielefeld By 2,Arminia Bielefeld By 3,Arminia Bielefeld By 4+,Kaiserslautern By 1,Kaiserslautern By 2,Kaiserslautern By 3,Kaiserslautern By 4+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
   First Team To Score 1st Half | units=1st Goal | kategori=Team Props | deltagare=Arminia Bielefeld,Kaiserslautern,Neither  ->  används inte (lagmarknad)
   Kaiserslautern Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
-  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Nancy Or Clermont,Draw Or Clermont,Draw Or Nancy  ->  används inte (lagmarknad)
-  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Nancy & Over 2.5,Nancy & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Clermont & Over 2.5,Clermont & Under 2.5  ->  används inte (lagmarknad)
-  Double Chance | units=Regular | kategori=Team Props | deltagare=Nancy Or Clermont,Draw Or Clermont,Draw Or Nancy  ->  används inte (lagmarknad)
+  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Austria Lustenau Or Hartberg,Draw Or Hartberg,Draw Or Austria Lustenau  ->  används inte (lagmarknad)
+  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Austria Lustenau & Over 3.5,Austria Lustenau & Under 3.5,Draw & Over 3.5,Draw & Under 3.5,Hartberg & Over 3.5,Hartberg & Under 3.5  ->  används inte (lagmarknad)
+  Double Chance | units=Regular | kategori=Team Props | deltagare=Austria Lustenau Or Hartberg,Draw Or Hartberg,Draw Or Austria Lustenau  ->  används inte (lagmarknad)
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 12 matcher med Kambi + Pinnacle, 379 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 11 av 11; bästa edge +2.5% (Nancy under 3), +0.9% (Nancy under 2.5), +0.8% (Nancy under 2.75)
+Sides/totals: 13 matcher med Kambi + Pinnacle, 400 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 12 av 12; bästa edge +2.5% (Nancy under 3), +0.9% (Nancy under 2.5), +0.8% (Nancy under 2.75)
 Hörnmodell (test): 8385 matcher i underlaget (17 ligor), 10 matcher med modell, 276 Kambi-linjer, 0 nya testspel; bästa edge +10.1% (Udinese Frosinone hörnor över 6.5 @ 2.80), +9.7% (Elche Elche hörnor under 3.5 @ 2.30), +4.2% (Bolton hörnor under 8.5 @ 2.65)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 353, dagsbudget 16 (andel 40%), förbrukat idag 0
 PropLine: 0 anrop denna körning (15/1000 idag), 0 priser i bruk
 OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 3 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
 OddsPapi: 0 anrop denna körning (51/230 i 2026-12), 0 bet365-priser sparade
-Tid: hämtning 263 s
+Tid: hämtning 255 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.12 (49 spelare; marginal vid 3,00 ≈ 14%)
   1. FC Magdeburg – 1. FC Nürnberg: modell ger.2, 25 spelare
   Arminia Bielefeld – 1. FC Kaiserslautern: modell ger.2, 27 spelare
@@ -104,7 +103,7 @@ Exempel uppmätt marginal: goal k=1.13
   Elche – Sevilla: väntade mål Pinnacle 2.65 mot Kambi 2.64 (kvot 1.002); uppmätt marginal: goal k=1.31, assist k=1.33
   Académico Viseu – Arouca: väntade mål Pinnacle 2.57 mot Kambi 2.62 (kvot 0.978); uppmätt marginal: goal k=1.26
 Spelarmodell per 90 (fb2, skugga): 299 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: esp.1, fra.1, ger.1, ger.2, ita.1, por.1
-Tid: modell och utvärdering 72 s
+Tid: modell och utvärdering 50 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 867, goal 5021, shots 1178, shots_on_target 1775
 Kambi-marknader: assist='to give an assist (settled using opta data)':867; goal='1st goalscorer':1874; goal='to score':1874; goal='to score at least 2 goals':1056; goal='to score at least 3 goals':203; goal='to score at least 4 goals':14; shots="player's shots (settled using opta data)":1178; shots_on_target="player's shots on target (settled using opta data)":1775
