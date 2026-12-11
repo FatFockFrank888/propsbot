@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-11T07:05:23+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-11T07:20:15+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,14 +6,14 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 73 | 73 | 62 | 31 | 73 | -3.3 % | -1.9 % | 6.8 | 3.01 (+2.35…+3.68) | 2.95 | 0.93 | +84.9 % | 2.16 | – |
 | spel | 739 | 739 | 252 | 38 | 711 | +6.7 % | +5.9 % | 14.5 | 2.33 (+2.03…+2.68) | 2.29 | 0.85 | +77.3 % | 2.40 | – |
-| skugga | 2231 | 2231 | 273 | 39 | 2138 | +2.8 % | +2.7 % | 39.8 | 1.05 (+0.84…+1.26) | 0.88 | 0.82 | +68.2 % | 1.73 | – |
+| skugga | 2231 | 2231 | 273 | 39 | 2139 | +2.7 % | +2.7 % | 39.8 | 1.05 (+0.84…+1.26) | 0.88 | 0.82 | +68.2 % | 1.73 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.35…+0.39) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 499 | 1.34 (+0.77…+1.66) | +71.2 % | +3.6 % |
+| assists | **ok** | 499 | 1.34 (+0.77…+1.66) | +71.2 % | +3.4 % |
 | blocks | **ok** | 37 | 4.92 (+3.35…+6.66) | +97.3 % | +15.8 % |
 | pa | **osäker** | 88 | 0.71 (-0.59…+1.14) | +64.4 % | +9.7 % |
 | points | **ok** | 979 | 1.38 (+0.80…+1.46) | +69.5 % | +1.4 % |
@@ -40,7 +40,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 15 | -3.66 | -30.7 % |
 | spel | verifierad | 234 | 1.74 | +8.4 % |
-| skugga | ? | 960 | 0.71 | +4.1 % |
+| skugga | ? | 960 | 0.71 | +4.0 % |
 | skugga | borttagen | 304 | 1.47 | -4.7 % |
 | skugga | flyttad linje (för oss) | 257 | 4.98 | +15.9 % |
 | skugga | flyttad linje (mot oss) | 60 | -4.37 | -11.8 % |
