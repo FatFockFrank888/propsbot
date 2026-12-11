@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-11T00:09:21+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-11T00:18:12+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 72 | 72 | 61 | 30 | 72 | -4.9 % | -4.8 % | 6.8 | 2.96 (+2.30…+3.66) | 2.90 | 0.93 | +84.7 % | 2.19 | – |
 | spel | 734 | 734 | 252 | 38 | 687 | +6.4 % | +5.6 % | 14.5 | 2.31 (+2.02…+2.65) | 2.26 | 0.85 | +77.5 % | 2.41 | – |
-| skugga | 2221 | 2221 | 273 | 39 | 2061 | +2.8 % | +3.0 % | 39.8 | 1.02 (+0.82…+1.22) | 0.85 | 0.82 | +68.0 % | 1.73 | – |
+| skugga | 2222 | 2222 | 273 | 39 | 2061 | +2.8 % | +3.0 % | 39.8 | 1.02 (+0.82…+1.23) | 0.85 | 0.82 | +68.0 % | 1.73 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.34…+0.39) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -19,10 +19,10 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | points | **ok** | 978 | 1.37 (+0.80…+1.48) | +69.4 % | +2.1 % |
 | pr | **ok** | 152 | 1.57 (+0.73…+2.04) | +74.0 % | +5.1 % |
 | pra | **ok** | 64 | 1.27 (+0.53…+2.71) | +70.5 % | -26.9 % |
-| ra | **osäker** | 183 | 0.80 (-0.11…+1.23) | +65.7 % | +7.9 % |
-| rebounds | **ok** | 592 | 1.00 (+0.70…+1.31) | +70.6 % | -2.6 % |
-| steals | **ok** | 96 | 5.27 (+4.15…+7.69) | +94.6 % | +31.2 % |
-| threes | **ok** | 347 | 1.16 (+0.55…+1.55) | +67.3 % | +11.6 % |
+| ra | **osäker** | 183 | 0.82 (-0.12…+1.25) | +65.9 % | +7.9 % |
+| rebounds | **ok** | 592 | 1.00 (+0.72…+1.31) | +70.6 % | -2.6 % |
+| steals | **ok** | 97 | 5.24 (+4.07…+7.61) | +94.7 % | +31.2 % |
+| threes | **ok** | 347 | 1.16 (+0.56…+1.57) | +67.3 % | +11.6 % |
 
 ## Skarp stängning per status
 
@@ -40,7 +40,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 15 | -3.66 | -30.7 % |
 | spel | verifierad | 234 | 1.74 | +8.4 % |
-| skugga | ? | 919 | 0.66 | +4.1 % |
+| skugga | ? | 921 | 0.67 | +4.1 % |
 | skugga | borttagen | 295 | 1.43 | -3.6 % |
 | skugga | flyttad linje (för oss) | 255 | 4.96 | +15.4 % |
 | skugga | flyttad linje (mot oss) | 60 | -4.37 | -11.8 % |
