@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-11T03:07:10+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-11T03:15:06+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -19,7 +19,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | points | **ok** | 979 | 1.38 (+0.80…+1.46) | +69.4 % | +2.1 % |
 | pr | **ok** | 152 | 1.57 (+0.69…+2.06) | +74.0 % | +5.1 % |
 | pra | **ok** | 65 | 1.40 (+0.64…+2.66) | +72.3 % | -26.9 % |
-| ra | **osäker** | 184 | 0.86 (-0.11…+1.30) | +66.3 % | +7.9 % |
+| ra | **osäker** | 184 | 0.87 (-0.10…+1.33) | +66.5 % | +7.9 % |
 | rebounds | **ok** | 592 | 1.03 (+0.74…+1.36) | +70.4 % | -2.6 % |
 | steals | **ok** | 99 | 5.08 (+3.96…+7.39) | +94.9 % | +31.2 % |
 | threes | **ok** | 348 | 1.14 (+0.55…+1.53) | +66.8 % | +11.6 % |
@@ -40,7 +40,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 15 | -3.66 | -30.7 % |
 | spel | verifierad | 234 | 1.74 | +8.4 % |
-| skugga | ? | 954 | 0.70 | +4.1 % |
+| skugga | ? | 955 | 0.71 | +4.1 % |
 | skugga | borttagen | 304 | 1.47 | -3.6 % |
 | skugga | flyttad linje (för oss) | 256 | 4.97 | +15.4 % |
 | skugga | flyttad linje (mot oss) | 60 | -4.37 | -11.8 % |
