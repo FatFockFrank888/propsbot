@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-11T06:35:14+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-11T06:50:22+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 73 | 73 | 62 | 31 | 73 | -3.3 % | -1.9 % | 6.8 | 3.01 (+2.35…+3.68) | 2.95 | 0.93 | +84.9 % | 2.16 | – |
 | spel | 739 | 739 | 252 | 38 | 710 | +6.9 % | +6.1 % | 14.5 | 2.33 (+2.03…+2.68) | 2.29 | 0.85 | +77.3 % | 2.40 | – |
-| skugga | 2230 | 2230 | 273 | 39 | 2132 | +2.9 % | +2.9 % | 39.8 | 1.05 (+0.84…+1.26) | 0.88 | 0.82 | +68.2 % | 1.73 | – |
+| skugga | 2230 | 2230 | 273 | 39 | 2133 | +3.0 % | +3.0 % | 39.8 | 1.05 (+0.84…+1.26) | 0.88 | 0.82 | +68.2 % | 1.73 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.35…+0.39) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -19,7 +19,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | points | **ok** | 979 | 1.38 (+0.80…+1.46) | +69.5 % | +1.6 % |
 | pr | **ok** | 152 | 1.61 (+0.73…+2.07) | +74.3 % | +5.3 % |
 | pra | **ok** | 65 | 1.40 (+0.64…+2.66) | +72.3 % | -28.5 % |
-| ra | **osäker** | 184 | 0.87 (-0.10…+1.33) | +66.5 % | +7.1 % |
+| ra | **osäker** | 184 | 0.87 (-0.10…+1.33) | +66.5 % | +7.7 % |
 | rebounds | **ok** | 592 | 1.03 (+0.75…+1.36) | +70.4 % | -2.8 % |
 | steals | **ok** | 99 | 5.08 (+3.96…+7.39) | +94.9 % | +36.6 % |
 | threes | **ok** | 348 | 1.14 (+0.55…+1.53) | +66.8 % | +11.8 % |
@@ -40,7 +40,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | flyttad linje (för oss) | 49 | 4.53 | +0.6 % |
 | spel | flyttad linje (mot oss) | 15 | -3.66 | -30.7 % |
 | spel | verifierad | 234 | 1.74 | +8.4 % |
-| skugga | ? | 960 | 0.71 | +4.5 % |
+| skugga | ? | 960 | 0.71 | +4.6 % |
 | skugga | borttagen | 304 | 1.47 | -4.7 % |
 | skugga | flyttad linje (för oss) | 257 | 4.98 | +15.6 % |
 | skugga | flyttad linje (mot oss) | 60 | -4.37 | -11.8 % |
