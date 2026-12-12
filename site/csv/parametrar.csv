@@ -9,7 +9,7 @@ Gemensamt,Insats (A/B),"flat 1–3u, 1u = 1 % av kassan",1u standard. 2u high: e
 Gemensamt,Kelly-skugga (A/B/C),"¼ Kelly, tak 2 % (2u), bara bokföring","Varje tier-spel får kelly_pct och kelly_u (¼ Kelly på bokförd sannolikhet, 1u = 1 %). Styr inte units eller notiser: insatsen är flat 1–3u. Jämförs i tools/quant_report.py (docs/PLAN.md fas 6)."
 Gemensamt,Tak (A/B),inga,Inga dags- eller matchbudgetar (18/11): du väljer själv vilka spel du tar. Alla A- och B-spel räknas som spelade.
 Gemensamt,Odds Alert (oddsvakt),"på, läsning var 30 s, 2 läsningar i rad, högst en notis per spel och 10 min","Bevakar Kambi-oddset för A/B-spelen som fått notis (och dina egna bevakningar från webbsidan) fram till start. ✅ BACK UP när oddset är tillbaka på lägsta oddset, ❌ GONE när det fallit under eller spelet är borta. Lägsta odds = max(spela från, odds som ger kravet på edge mot den senaste skarpa sannolikheten). Spel du tagit bevakas inte. Egen Telegram-chatt telegram_chats.oddsvakt (satt)."
-Gemensamt,Spelbara bolag,paf,Bara Kambi-bolag. Paf och LeoVegas läses bara för att mäta marginalen.
+Gemensamt,Spelbara bolag,"paf, atg, svenskaspel","Bolag ni har konto hos. Övriga bolag (Unibet, LeoVegas m.fl.) läses bara för att mäta marginalen."
 Gemensamt,Minsta edge (alla spel),6 %,edge = sannolikhet × odds − 1. Gäller alla marknader och sporter.
 Gemensamt,Oddsram,"1,40–6,00",Inga spel utanför.
 Gemensamt,Max oddsfall,3 %,Inget spel om bästa oddset fallit mer än så från det högsta vi sett (för sent).
