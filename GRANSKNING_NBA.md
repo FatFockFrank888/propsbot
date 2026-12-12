@@ -13,7 +13,7 @@ Uppdraget var skrivet för en annan bot (`nbaprops/value.py`, `calibrate.py`, `c
 | Marknadssannolikhet | `propsbot/scan.py` `consensus`, `group_fair_prob` | marginal bort **inom varje bolags eget par** (power-metoden), median per leverantörsgrupp, logit-snitt mellan grupper; gruppen som har det bästa priset räknas inte (konsensus utan det bedömda bolaget) |
 | Projektion | `propsbot/nba_model.py` `NbaModel.expected` | minuter × per-minut-takt, speltid från out/doubtful omfördelas, back-to-back, motståndets insläppta poäng |
 | Fördelning | `propsbot/player_model.py` `nb_over` | negativ binomial per marknad (`NB_R`) |
-| Kalibrering + blandning | `nba.py` `model_test_rows`, `coherent_blend` | nivåjustering per marknad (trimmat snitt av log-odds-gap), blandning modell/marknad i log-odds, vikt 0,3 × dq |
+| Kalibrering + blandning | `nba.py` `model_test_rows`, `coherent_blend` | nivåjustering per marknad (trimmat snitt av log-odds-gap), blandning modell/marknad i log-odds, vikt 0,075 × dq (`settings.json` `nba_model_weight`, läses i `nba.py` `w0`; 0,3 var det tidiga värdet) |
 | Edge, insats | `propsbot/decision.py` | EV = p × odds − 1; ¼ Kelly, tak 2 %; spela från |
 | LIVE-urval | `propsbot/live.py` `select_live` | marknadsedge per marknad, modelledge ≥ 5 %, ≥ 2 grupper, odds 1,40–3,00, tak |
 | Bokföring | `propsbot/ledger.py` | en rad per spelare och match, stängning = senaste odds hos samma bolag och linje |
