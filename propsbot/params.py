@@ -72,7 +72,7 @@ def all_params(settings_path: Path) -> dict:
          + ("(satt)." if (s.get("telegram_chats") or {}).get("oddsvakt") else "(saknas: går till nivåchatten).")),
     ]
     shared = tiers + [
-        ("Spelbara bolag", ", ".join(s["playable_books"]), "Bara Kambi-bolag. Paf och LeoVegas läses bara för att mäta marginalen."),
+        ("Spelbara bolag", ", ".join(s["playable_books"]), "Bolag ni har konto hos. Övriga bolag (Unibet, LeoVegas m.fl.) läses bara för att mäta marginalen."),
         ("Minsta edge (alla spel)", _pct(s.get("min_edge_all", 0.06)), "edge = sannolikhet × odds − 1. Gäller alla marknader och sporter."),
         ("Oddsram", _odds(lo, hi), "Inga spel utanför."),
         ("Max oddsfall", _pct(s.get("max_odds_drop", 0.03)), "Inget spel om bästa oddset fallit mer än så från det högsta vi sett (för sent)."),
