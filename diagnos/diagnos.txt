@@ -1,4 +1,4 @@
-Skanning 2026-12-12 23:30
+Skanning 2026-12-12 23:45
 Kambi unibet (ubse): OK, 80 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,8 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 23 ligor
-  Fredrikstad – Molde: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1641797929/markets/related/straight
-Pinnacle: 65 matcher, matchlinjer för 38 av 60 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 65 matcher, matchlinjer för 39 av 60 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Vancouver Whitecaps Or St Louis City SC,Draw Or St Louis City SC,Draw Or Vancouver Whitecaps  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Vancouver Whitecaps & Over 3.5,Vancouver Whitecaps & Under 3.5,Draw & Over 3.5,Draw & Under 3.5,St Louis City SC & Over 3.5,St Louis City SC & Under 3.5  ->  används inte (lagmarknad)
@@ -73,13 +72,13 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 4 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-Sides/totals: 38 matcher med Kambi + Pinnacle, 1336 linjer, 0 nya spel, 1 nya skuggspel, Smarkets-priser i 35 av 36; bästa edge +4.2% (Club Brugge 1X2: 2), +3.8% (Lazio 1X2: X), +3.2% (AZ Alkmaar 1X2: 2)
+Sides/totals: 39 matcher med Kambi + Pinnacle, 1367 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 36 av 37; bästa edge +4.9% (Club Brugge 1X2: 2), +4.3% (Lazio 1X2: X), +3.2% (AZ Alkmaar 1X2: 2)
 Hörnmodell (test): 8385 matcher i underlaget (17 ligor), 23 matcher med modell, 2448 Kambi-linjer, 0 nya testspel; bästa edge +37.2% (PSV Eindhoven SC Telstar hörnor över 4.5 @ 4.80), +22.1% (VfL Osnabrück FC St. Pauli hörnor över 6.5 @ 2.55), +21.2% (Sunderland Sunderland hörnor under 3.5 @ 2.33)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 332, dagsbudget 16 (andel 40%), förbrukat idag 6
 PropLine: 0 anrop denna körning (447/1000 idag), 443 priser i bruk
 OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 2 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
 OddsPapi: 0 anrop denna körning (61/230 i 2026-12), 0 bet365-priser sparade
-Tid: hämtning 502 s
+Tid: hämtning 481 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.08 (10 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.20 (99 spelare; marginal vid 3,00 ≈ 25%)
   Vancouver Whitecaps – St. Louis City SC: modell – hittar inte matchen hos ESPN
   Lazio – Roma: modell ita.1, 34 spelare
@@ -131,14 +130,14 @@ Exempel uppmätt marginal: goal k=1.44, assist k=1.22
   Granada – Girona: saknar matchlinjer från Pinnacle
   Moreirense – Famalicão: väntade mål Pinnacle 2.28 mot Kambi 2.31 (kvot 0.989); uppmätt marginal: goal k=1.14
   Casa Pia – Nacional Madeira: väntade mål Pinnacle 2.37 mot Kambi 2.41 (kvot 0.984); uppmätt marginal: goal k=1.29
-  AZ Alkmaar – NEC Nijmegen: väntade mål Pinnacle 3.47 mot Kambi 3.58 (kvot 0.970); uppmätt marginal: goal k=1.56, assist k=1.43, shots_on_target stege k=1.12 (14 spelare; marginal vid 3,00 ≈ 14%)
+  AZ Alkmaar – NEC Nijmegen: väntade mål Pinnacle 3.47 mot Kambi 3.58 (kvot 0.970); uppmätt marginal: goal k=1.56, assist k=1.43, shots_on_target stege k=1.16 (14 spelare; marginal vid 3,00 ≈ 19%)
   Fenerbahçe – Trabzonspor: saknar matchlinjer från Pinnacle
   Rennes – AS Monaco: väntade mål Pinnacle 3.10 mot Kambi 3.11 (kvot 0.999); uppmätt marginal: goal k=1.44, assist k=1.40, shots stege k=1.08 (7 spelare; marginal vid 3,00 ≈ 9%), shots_on_target stege k=1.30 (7 spelare; marginal vid 3,00 ≈ 39%)
 Spelarmodell per 90 (fb2, skugga): 662 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, eng.1, eng.2, esp.1, fra.1, ger.1, ger.2, ita.1, ned.1, por.1
-Tid: modell och utvärdering 229 s
+Tid: modell och utvärdering 230 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, pl_ballybet, pl_betmgm, pl_betparx, pl_draftkings, pl_fanatics, pl_hardrock, pl_novig, pl_thescorebet, svenskaspel, unibet
-Spelarodds per marknad: assist 2792, goal 12737, shots 5736, shots_on_target 5613
-Kambi-marknader: assist='to give an assist (settled using opta data)':2792; goal='1st goalscorer':4759; goal='either player to score':14; goal='to score':4759; goal='to score at least 2 goals':2638; goal='to score at least 3 goals':483; goal='to score at least 4 goals':84; shots="player's shots (settled using opta data)":5736; shots_on_target="player's shots on target (settled using opta data)":5170
+Spelarodds per marknad: assist 2792, goal 12730, shots 5736, shots_on_target 5613
+Kambi-marknader: assist='to give an assist (settled using opta data)':2792; goal='1st goalscorer':4759; goal='either player to score':14; goal='to score':4759; goal='to score at least 2 goals':2638; goal='to score at least 3 goals':476; goal='to score at least 4 goals':84; shots="player's shots (settled using opta data)":5736; shots_on_target="player's shots on target (settled using opta data)":5170
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
