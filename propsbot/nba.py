@@ -650,7 +650,9 @@ def nba_scan(root: Path, settings_path: Path) -> dict:
     try:
         _ev = json.loads((root / "nba_utvardering.json").read_text(encoding="utf-8"))
         # Spärren följer de marknadsbaserade spelens skarpa CLV (status_marknad), inte modelltestet.
-        mstat = _ev.get("status_marknad") or _ev.get("status", {})
+        # Bara äldre filer utan nyckeln faller tillbaka på modelltestet; en tom status_marknad betyder
+        # "inga marknadsspel än" och ska inte låta modelltestets degraded spärra LIVE (2026-12-12).
+        mstat = _ev["status_marknad"] if "status_marknad" in _ev else _ev.get("status", {})
     except (FileNotFoundError, json.JSONDecodeError):
         mstat = {}
     blocked = {mk for mk, st in mstat.items() if st == "degraded"} if settings.get("live_block_degraded", True) else set()
