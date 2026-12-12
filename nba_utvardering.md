@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-12T22:46:08+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-12T23:01:03+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 76 | 76 | 63 | 32 | 76 | +1.3 % | +2.7 % | 6.8 | 3.03 (+2.35…+3.74) | 2.98 | 0.92 | +85.5 % | 2.24 | – |
 | spel | 752 | 752 | 260 | 40 | 715 | +7.0 % | +6.0 % | 14.5 | 2.34 (+2.05…+2.66) | 2.29 | 0.85 | +77.5 % | 2.42 | – |
-| skugga | 2285 | 2285 | 281 | 40 | 2149 | +2.7 % | +2.8 % | 39.8 | 1.06 (+0.86…+1.28) | 0.88 | 0.82 | +68.3 % | 1.74 | – |
+| skugga | 2286 | 2286 | 281 | 40 | 2149 | +2.7 % | +2.8 % | 39.8 | 1.06 (+0.86…+1.28) | 0.88 | 0.82 | +68.3 % | 1.74 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.39) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -21,7 +21,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | pra | **ok** | 68 | 1.40 (+0.71…+2.73) | +72.3 % | -28.5 % |
 | ra | **osäker** | 189 | 0.93 (-0.04…+1.30) | +67.4 % | +8.8 % |
 | rebounds | **ok** | 603 | 1.04 (+0.76…+1.35) | +70.7 % | -3.0 % |
-| steals | **ok** | 100 | 5.08 (+3.93…+7.40) | +94.9 % | +36.6 % |
+| steals | **ok** | 101 | 5.08 (+3.93…+7.40) | +94.9 % | +36.6 % |
 | threes | **ok** | 355 | 1.13 (+0.54…+1.52) | +67.0 % | +11.2 % |
 
 ## Skarp stängning per status
