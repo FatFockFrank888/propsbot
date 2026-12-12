@@ -42,9 +42,9 @@ def test_run_upgrade_settle_no_caps(tmp_path):
     live = [bet(key="l1", linje=21.5, bokford=now - 60, edge=0.10, sannolikhet=0.55)]  # sedan A på samma spelare
     spel = [bet(key="b%d" % i, match_id="m%d" % (i + 2), spelare_id="q%d" % i, bokford=now - 30, edge=0.10,
                 sannolikhet=0.55) for i in range(6)]                       # B: 3u styck, inga tak -> alla 6 spelas
-    (tmp_path / "nba_skugga_v2.json").write_text(json.dumps(skugga))
-    (tmp_path / "nba_live.json").write_text(json.dumps(live))
-    (tmp_path / "nba_bokforing_v2.json").write_text(json.dumps(live + spel))
+    (tmp_path / "nba_skugga_v2.json").write_text(json.dumps(skugga), encoding="utf-8")
+    (tmp_path / "nba_live.json").write_text(json.dumps(live), encoding="utf-8")
+    (tmp_path / "nba_bokforing_v2.json").write_text(json.dumps(live + spel), encoding="utf-8")
     sent = []
     import propsbot.notify as nt
     orig = nt.send
@@ -61,7 +61,7 @@ def test_run_upgrade_settle_no_caps(tmp_path):
     assert len(b_played) == 6 and not any(b.get("tak") for b in res["book"].bets)
     # rättning från källan
     live[0].update(status="vunnen", resultat_enheter=0.002, avspark=now - 10)
-    (tmp_path / "nba_live.json").write_text(json.dumps(live))
+    (tmp_path / "nba_live.json").write_text(json.dumps(live), encoding="utf-8")
     res = run(tmp_path, {}, notify=False, log=lambda *_: None)
     a = next(b for b in res["book"].bets if b["kalla_key"] == "l1")
     assert a["status"] == "vunnen" and a["resultat_u"] == 3.0        # 3u (kelly-tak, mid-tak utan maxbet), odds 2,0
@@ -75,7 +75,7 @@ def test_tier_rows_in_csv(tmp_path):
     now = time.time()
     (tmp_path / "tiers.json").write_text(json.dumps({"bets": [
         dict(bet(), tier="A", sport="nba", units=2, status="vunnen", resultat_u=2.0, avspark=now - 3600),
-        dict(bet(spelare_id="p2"), tier="C", sport="fotboll", units=1, status="öppen")]}))
+        dict(bet(spelare_id="p2"), tier="C", sport="fotboll", units=1, status="öppen")]}), encoding="utf-8")
     write_csv_exports(tmp_path, tmp_path / "csv")
     summ = list(csv.DictReader(open(tmp_path / "csv" / "sammanfattning.csv", encoding="utf-8")))
     assert [(r["Sport"], r["Typ"]) for r in summ] == [("Fotboll", "C Tier"), ("NBA", "A Tier")]
@@ -92,7 +92,7 @@ def test_tier_stats_csv(tmp_path):
         dict(bet(), tier="A", sport="nba", units=2, status="vunnen", resultat_u=2.0, avspark=now - 3600),
         dict(bet(spelare_id="p2", odds=1.7), tier="B", sport="nba", units=1, status="förlorad", resultat_u=-1.0,
              avspark=now - 3600),
-        dict(bet(spelare_id="p3"), tier="C", sport="fotboll", units=1, status="öppen")]}))
+        dict(bet(spelare_id="p3"), tier="C", sport="fotboll", units=1, status="öppen")]}), encoding="utf-8")
     write_csv_exports(tmp_path, tmp_path / "csv")
     rd = lambda n: list(csv.DictReader(open(tmp_path / "csv" / n, encoding="utf-8")))
     nk = {(r["Sport"], r["Nivå"]): r for r in rd("tier_nyckeltal.csv")}

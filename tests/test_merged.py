@@ -109,10 +109,10 @@ def test_top5_no_push_by_default_and_stable(tmp_path, monkeypatch):
 
 def test_cleanup_removes_nhl_state(tmp_path):
     from propsbot.__main__ import _cleanup
-    (tmp_path / "nhl").mkdir(); (tmp_path / "nhl" / "nhl_live.json").write_text("[]")
+    (tmp_path / "nhl").mkdir(); (tmp_path / "nhl" / "nhl_live.json").write_text("[]", encoding="utf-8")
     (tmp_path / "site" / "nhl").mkdir(parents=True); (tmp_path / "site" / "csv").mkdir()
-    (tmp_path / "site" / "csv" / "nhl.csv").write_text("x"); (tmp_path / "site" / "csv" / "nba.csv").write_text("x")
-    (tmp_path / "nba_live.json").write_text("[]")
+    (tmp_path / "site" / "csv" / "nhl.csv").write_text("x", encoding="utf-8"); (tmp_path / "site" / "csv" / "nba.csv").write_text("x", encoding="utf-8")
+    (tmp_path / "nba_live.json").write_text("[]", encoding="utf-8")
     _cleanup(tmp_path)
     assert not (tmp_path / "nhl").exists() and not (tmp_path / "site" / "nhl").exists()
     assert not (tmp_path / "site" / "csv" / "nhl.csv").exists()

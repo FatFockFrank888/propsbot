@@ -20,7 +20,7 @@ def bet(**kw):
 
 
 def _run(tmp_path, bets, monkeypatch):
-    (tmp_path / "nba_bokforing_v2.json").write_text(json.dumps(bets))
+    (tmp_path / "nba_bokforing_v2.json").write_text(json.dumps(bets), encoding="utf-8")
     sent = []
     monkeypatch.setattr(nt, "send", lambda *a, **k: sent.append(a) or True)
     res = run(tmp_path, {"ntfy_topic": "t"}, notify=True, log=lambda *_: None)

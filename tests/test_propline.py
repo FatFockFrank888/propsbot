@@ -59,7 +59,7 @@ def test_empty_cached_event_list_is_refetched(tmp_path, monkeypatch):
     monkeypatch.setenv("PROPLINE_API_KEY", "k" * 12)
     now = t.time()
     (tmp_path / pl.STATE).write_text(json.dumps({"day": t.strftime("%Y-%m-%d", t.gmtime(now)), "used": 0,
-                                                 "events": {"soccer_epl": {"ts": now - 1800, "list": []}}, "odds": {}}))
+                                                 "events": {"soccer_epl": {"ts": now - 1800, "list": []}}, "odds": {}}), encoding="utf-8")
     calls = []
     monkeypatch.setattr(pl, "_get", lambda path, key: (calls.append(path) or [], 990))
 

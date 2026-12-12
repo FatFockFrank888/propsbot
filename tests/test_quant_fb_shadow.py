@@ -84,12 +84,12 @@ def test_backfill_budget(tmp_path, monkeypatch):
     d.mkdir()
     for i in range(20):                                                       # gamla v1-utdrag utan minuter
         (d / f"eng.1_10{i:02d}.json").write_text(json.dumps({"teams": {"1": [{"n": "Anfallare 1", "s": True,
-                                                  "shots": 4, "shots_on_target": 2, "goal": 0, "assist": 0}]}}))
+                                                  "shots": 4, "shots_on_target": 2, "goal": 0, "assist": 0}]}}), encoding="utf-8")
     CALLS.clear()
     pm = _pm(tmp_path, fb2_matches=15, fb2_backfill=5)
     pm.team("eng.1", "1", NOW)
     assert pm.store.refetched == 5 and len(CALLS) == 5                        # bara inom budget
-    v2 = [f for f in d.glob("eng.1_*.json") if json.loads(f.read_text()).get("v") == 2]
+    v2 = [f for f in d.glob("eng.1_*.json") if json.loads(f.read_text(encoding="utf-8")).get("v") == 2]
     assert len(v2) == 5
     pm2 = _pm(tmp_path, fb2_matches=15, fb2_backfill=0)                       # utan budget: inga nya anrop
     CALLS.clear()
@@ -147,6 +147,6 @@ def test_conceded_from_two_team_extracts(tmp_path):
     for i in range(25):
         (d / f"eng.1_{i}.json").write_text(json.dumps({"v": 2, "teams": {
             "1": [{"n": "a", "s": True, "shots": 10, "shots_on_target": 4}],
-            "2": [{"n": "b", "s": True, "shots": 14, "shots_on_target": 5}]}}))
+            "2": [{"n": "b", "s": True, "shots": 14, "shots_on_target": 5}]}}), encoding="utf-8")
     pm = _pm(tmp_path)
     assert pm.league_conceded("eng.1") == {"shots": 12.0, "shots_on_target": 4.5}

@@ -61,7 +61,7 @@ def test_krav_sides():
 
 def _run(tmp_path, files, settings=S):
     for f, bets in files.items():
-        (tmp_path / f).write_text(json.dumps(bets))
+        (tmp_path / f).write_text(json.dumps(bets), encoding="utf-8")
     sent = []
     import propsbot.notify as nt
     orig = nt.send
@@ -102,12 +102,12 @@ def test_nba_sides_record(tmp_path):
 def test_old_record_without_krav(tmp_path):
     """Ett gammalt, redan notifierat spel i tiers.json (utan krav_edge) räknas om vid nästa körning."""
     p = prop()
-    (tmp_path / "bokforing_v3.json").write_text(json.dumps([p]))
+    (tmp_path / "bokforing_v3.json").write_text(json.dumps([p]), encoding="utf-8")
     old = {k: p.get(k) for k in ("match_id", "match", "spelare", "spelare_id", "marknad", "linje", "sida", "bolag",
                                  "odds", "sannolikhet", "edge", "spela_fran", "stopp", "avspark", "analys")}
     old.update(ident="fotboll|m1|p1", sport="fotboll", tier="A", units=1, kalla="spel", kalla_fil="bokforing_v3.json",
                kalla_key="k1", bokford=p["bokford"], inte_hogre=[], unit_pct=0.01, id=1, notis=True, spelad=True)
-    (tmp_path / "tiers.json").write_text(json.dumps({"bets": [old], "sedda": ["bokforing_v3.json|k1"]}))
+    (tmp_path / "tiers.json").write_text(json.dumps({"bets": [old], "sedda": ["bokforing_v3.json|k1"]}), encoding="utf-8")
     bets, sent = _run(tmp_path, {})
     r = bets["k1"]
     assert not sent                                                     # redan notifierat

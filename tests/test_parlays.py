@@ -110,7 +110,7 @@ def test_run_roundtrip_persists_and_settles(tmp_path):
     b = leg(ident="nba|m2|p2", match_id="m2", spelare="Y")
     out1 = run(tmp_path, [a, b], {"ntfy_topic": "t"}, notify=False, log=lambda *_: None)
     assert len(out1) == 1 and out1[0]["status"] == "öppen"
-    saved = json.loads((tmp_path / "site" / "parlays.json").read_text())
+    saved = json.loads((tmp_path / "site" / "parlays.json").read_text(encoding="utf-8"))
     assert len(saved["parlayer"]) == 1
     a_done, b_done = dict(a, status="vunnen"), dict(b, status="vunnen")
     out2 = run(tmp_path, [a_done, b_done], {"ntfy_topic": "t"}, notify=False, log=lambda *_: None)

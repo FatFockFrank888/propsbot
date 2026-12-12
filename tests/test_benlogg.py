@@ -71,9 +71,9 @@ def test_finish_harvests_settled_and_does_not_duplicate(tmp_path, monkeypatch):
     led.bets[1]["status"] = "struken"
     d = D()
     bl.finish(tmp_path, led, None, {}, d, now=TS + 86400)
-    done = json.loads((tmp_path / bl.DONE_FILE).read_text())
+    done = json.loads((tmp_path / bl.DONE_FILE).read_text(encoding="utf-8"))
     assert len(done["rows"]) == 1 and done["rows"][0][4] == 1 and done["cols"] == bl.COLS
-    assert json.loads((tmp_path / bl.LEG_FILE).read_text()) == []                   # avgjorda och struken borta
+    assert json.loads((tmp_path / bl.LEG_FILE).read_text(encoding="utf-8")) == []                   # avgjorda och struken borta
     led2 = bl.record_all(tmp_path, [stub_row()], EVD, now=TS - 100)                  # redan avgjort: loggas inte igen
     assert led2.bets == []
 
@@ -100,9 +100,9 @@ def test_analyse_saves_outcome_calibration_and_consensus_margin(tmp_path):
     done = _fake_done(900)
     d = D()
     bl.analyse(tmp_path, done, {}, d)
-    cal = json.loads((tmp_path / bl.CAL_FILE).read_text())["fits"]["shots_on_target|0.5"]
+    cal = json.loads((tmp_path / bl.CAL_FILE).read_text(encoding="utf-8"))["fits"]["shots_on_target|0.5"]
     assert abs(cal["a"] + 0.5) < 0.2 and abs(cal["b"] - 0.8) < 0.2 and cal["brier_kal_holdout"] < cal["brier_rå_holdout"]
-    m = json.loads((tmp_path / bl.MARGIN_FILE).read_text())
+    m = json.loads((tmp_path / bl.MARGIN_FILE).read_text(encoding="utf-8"))
     assert 0.10 <= m["m"] <= 0.20 and m["n"] >= 150
     assert any("nivåkalibrering" in x for x in d.lines) and any("konsensusmarginal" in x for x in d.lines)
 
@@ -116,13 +116,13 @@ def test_analyse_waits_for_enough_data(tmp_path):
 def test_load_cal_merges_prior_and_own_and_margin_loader(tmp_path):
     cal = bl.load_cal(tmp_path)
     assert cal["shots_on_target|0.5"]["src"].startswith("start") and bl.CAL["shots_on_target|0.5"]["b"] == 0.9306
-    (tmp_path / bl.CAL_FILE).write_text(json.dumps({"fits": {"shots_on_target|0.5": {"a": -0.1, "b": 0.7, "n": 200}}}))
+    (tmp_path / bl.CAL_FILE).write_text(json.dumps({"fits": {"shots_on_target|0.5": {"a": -0.1, "b": 0.7, "n": 200}}}), encoding="utf-8")
     assert bl.load_cal(tmp_path)["shots_on_target|0.5"]["src"].startswith("egen")
     assert bl.consensus_margin(tmp_path, {}) == 0.07                                  # ingen fil: antagen marginal
-    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.13, "n": 300}))
+    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.13, "n": 300}), encoding="utf-8")
     assert bl.consensus_margin(tmp_path, {}) == 0.13
     assert bl.consensus_margin(tmp_path, {"consensus_margin_auto": False}) == 0.07
-    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.13, "n": 40}))
+    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.13, "n": 40}), encoding="utf-8")
     assert bl.consensus_margin(tmp_path, {}) == 0.07                                  # för få ben: antagen marginal
 
 
@@ -177,7 +177,7 @@ def test_margin_at_grid_edge_is_not_saved_or_used(tmp_path):
     d = D()
     bl.analyse(tmp_path, done, {}, d)
     assert not (tmp_path / bl.MARGIN_FILE).exists() and any("rutnätets kant" in x for x in d.lines)
-    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.30, "n": 300}))      # fil från tidigare version
+    (tmp_path / bl.MARGIN_FILE).write_text(json.dumps({"m": 0.30, "n": 300}), encoding="utf-8")      # fil från tidigare version
     assert bl.consensus_margin(tmp_path, {}) == 0.07                                  # ignoreras
 
 
@@ -189,10 +189,10 @@ def test_calibration_needs_material_gain(tmp_path):
 
 
 def test_stale_calibration_is_removed_when_new_fit_does_not_beat_raw(tmp_path):
-    (tmp_path / bl.CAL_FILE).write_text(json.dumps({"fits": {"shots_on_target|0.5": {"a": -0.9, "b": 0.5, "n": 188}}}))
+    (tmp_path / bl.CAL_FILE).write_text(json.dumps({"fits": {"shots_on_target|0.5": {"a": -0.9, "b": 0.5, "n": 188}}}), encoding="utf-8")
     d = D()
     bl.analyse(tmp_path, _fake_done(900, a_true=0.0, b_true=1.0), {}, d)        # välkalibrerad: ny anpassning slår inte rå
-    left = json.loads((tmp_path / bl.CAL_FILE).read_text())["fits"]
+    left = json.loads((tmp_path / bl.CAL_FILE).read_text(encoding="utf-8"))["fits"]
     assert "shots_on_target|0.5" not in left and any("tidigare anpassning rensas" in x for x in d.lines)
     assert bl.load_cal(tmp_path)["shots_on_target|0.5"]["src"].startswith("start")     # startvärdet används igen
 

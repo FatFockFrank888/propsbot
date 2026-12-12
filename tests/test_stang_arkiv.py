@@ -25,5 +25,5 @@ def test_freeze_appends_after_start_only(tmp_path):
     observe(pend, evd, [q("pinnacle", "over", 1.9, ts=400.0), q("pinnacle", "under", 1.95, ts=400.0)], {}, 400.0)
     assert freeze(tmp_path, pend, 900.0) == 0 and "m" in pend
     assert freeze(tmp_path, pend, 1000.0) == 1 and "m" not in pend
-    line = json.loads(next((tmp_path / "stangning_arkiv").glob("nba-*.jsonl")).read_text().splitlines()[0])
+    line = json.loads(next((tmp_path / "stangning_arkiv").glob("nba-*.jsonl")).read_text(encoding="utf-8").splitlines()[0])
     assert line["bolag"] == "pinnacle" and line["min_fore_start"] == 10.0

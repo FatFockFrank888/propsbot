@@ -163,7 +163,7 @@ def test_client_caches_and_reads_usage(tmp_path, monkeypatch):
     assert api.soccer_sports()[0]["key"] == "soccer_epl"
     api.soccer_sports()
     assert len(calls) == 1 and api.usage.remaining == "480" and api.usage.cached == 1
-    assert "KEY" not in "".join(p.read_text() for p in tmp_path.iterdir())  # nyckeln sparas aldrig
+    assert "KEY" not in "".join(p.read_text(encoding="utf-8") for p in tmp_path.iterdir())  # nyckeln sparas aldrig
 
 
 def test_client_422_returns_none_and_401_raises(tmp_path, monkeypatch):

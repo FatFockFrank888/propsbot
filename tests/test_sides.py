@@ -192,7 +192,7 @@ def test_void_and_manual(tmp_path, monkeypatch):
     sc = sides.espn_scores(lg.bets, None, 1000.0 + 49 * 3600)
     assert sc["m1"][0] == "void" and "uppskjuten" in sc["m1"][1]
     man = tmp_path / "man.json"
-    man.write_text(json.dumps({"_hur": "x", "m2": {"resultat": "1–0"}, "m3": {"void": "inställd"}}))
+    man.write_text(json.dumps({"_hur": "x", "m2": {"resultat": "1–0"}, "m3": {"void": "inställd"}}), encoding="utf-8")
     sc.update(sides.manual_scores(man))
     assert sc["m2"] == (1, 0) and sc["m3"] == ("void", "inställd (manuell rättning)")
     sides.settle(lg, sc)

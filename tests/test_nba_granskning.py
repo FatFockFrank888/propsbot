@@ -94,7 +94,7 @@ def test_eval_dedups_prestations_and_is_deterministic(tmp_path):
             "bokford": 1.0e9 - 3600, "insats_pct": 0.01, "p_modell": 0.55, "p_marknad": 0.5}
     rows = [dict(base, linje=20.5, status="vunnen", resultat_enheter=0.01),
             dict(base, linje=21.5, status="vunnen", resultat_enheter=0.01, bokford=1.0e9 - 1800)]   # alt-linje, samma prestation
-    (tmp_path / "nba_modelltest.json").write_text(json.dumps(rows))
+    (tmp_path / "nba_modelltest.json").write_text(json.dumps(rows), encoding="utf-8")
     a, b = evaluate(tmp_path), evaluate(tmp_path)
     s = a["per_bokforing"]["modelltest"]
     assert s["rader"] == 2 and s["prestationer"] == 1 and s["brier"]["n"] == 1
@@ -150,9 +150,9 @@ def test_sgo_budget_gap_and_429_pause(tmp_path, monkeypatch):
     assert "vilar" in sgo.fetch(tmp_path, st, t + 20000, C())[1]   # paus ett dygn
     assert len(calls) == 2
     import json
-    s = json.loads(st.read_text())
+    s = json.loads(st.read_text(encoding="utf-8"))
     s.update(paus_till=0, senast=0, objekt={time_day(t): sgo.SGO_DAY_BUDGET})
-    st.write_text(json.dumps(s))
+    st.write_text(json.dumps(s), encoding="utf-8")
     assert "dagsbudgeten" in sgo.fetch(tmp_path, st, t + 100, C())[1]
 
 

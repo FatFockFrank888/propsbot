@@ -92,7 +92,7 @@ def test_messages_and_user_result(tmp_path):
     assert b["odds"] == 2.3 and b["units"] == 3 and b["bot_odds"] == 2.0 and b["tier"] == "A"
     assert mina.apply_messages(book, msgs, tiers, NOW) == 0          # samma meddelanden igen: inget
     (tmp_path / "nba_live.json").write_text(json.dumps([{"key": "k", "status": "vunnen", "odds": 2.0, "insats_pct": 0.002,
-                                                         "resultat_enheter": 0.002, "skarp_stang_p": 0.5, "utfall": 5}]))
+                                                         "resultat_enheter": 0.002, "skarp_stang_p": 0.5, "utfall": 5}]), encoding="utf-8")
     mina.settle(book, tmp_path, NOW)
     assert b["status"] == "vunnen" and abs(b["resultat_u"] - 3 * 1.3) < 1e-9 and abs(b["clv_pp"] - (0.5 - 1 / 2.3) * 100) < 1e-9
     mina.apply_messages(book, [{"id": "d", "time": 4, "event": "message", "message": json.dumps({"v": 1, "typ": "angra", "ident": "nba|m1|iq"})}], tiers, NOW)
@@ -113,4 +113,4 @@ def test_pairing_link_once(tmp_path, monkeypatch):
     assert mina.send_pairing_link(tmp_path, s, log=lambda *_: None)
     assert not mina.send_pairing_link(tmp_path, s, log=lambda *_: None)          # bara en gång per kanal
     assert sent == [("propsbot-abc", "https://fatfockfrank888.github.io/propsbot/#koppla=propsbot-abc")]
-    assert "propsbot-abc" not in (tmp_path / "koppling_skickad.txt").read_text()   # bara en hash sparas
+    assert "propsbot-abc" not in (tmp_path / "koppling_skickad.txt").read_text(encoding="utf-8")   # bara en hash sparas

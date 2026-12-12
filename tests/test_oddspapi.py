@@ -66,7 +66,7 @@ def run(tmp_path, monkeypatch, settings=None, state=None, now=None):
         raise AssertionError(path)
     monkeypatch.setattr(op, "_get", fake_get)
     if state is not None:
-        (tmp_path / op.STATE).write_text(json.dumps(state))
+        (tmp_path / op.STATE).write_text(json.dumps(state), encoding="utf-8")
     evd = {"id": "m1", "home_team": "Manchester City", "away_team": "Real Madrid", "commence_time": now + 3 * 3600}
     qs, nm = [], {}
     d = D()
@@ -88,9 +88,9 @@ def test_bulk_one_call_per_five_leagues_and_data_collection_only(tmp_path, monke
     assert calls[2][1]["tournamentIds"] == "7,34480"
     assert n == 6                                  # 3 rader per hämtat gruppanrop (samma testmatch)
     assert qs == []                                # standard: bara datainsamling, ingen röst
-    saved = json.loads((tmp_path / op.OUT).read_text())
+    saved = json.loads((tmp_path / op.OUT).read_text(encoding="utf-8"))
     assert len(saved["fixtures"]) == 1 and saved["fixtures"]["f1"]["match_id"] == "m1"
-    st = json.loads((tmp_path / op.STATE).read_text())
+    st = json.loads((tmp_path / op.STATE).read_text(encoding="utf-8"))
     assert st["used"] == 4 and "ODDS" not in json.dumps(st)
 
 
@@ -125,7 +125,7 @@ def test_far_groups_skipped_near_groups_fetched(tmp_path, monkeypatch):
     n, calls, qs, d = run(tmp_path, monkeypatch, state=st, now=now)
     assert [c[0] for c in calls] == ["odds-by-tournaments"] and calls[0][1]["tournamentIds"] == "17,8,23,35,34"
     assert any("1 ligagrupper hoppades över" in m for m in d.lines)
-    saved = json.loads((tmp_path / op.STATE).read_text())
+    saved = json.loads((tmp_path / op.STATE).read_text(encoding="utf-8"))
     assert saved["chunks"]["17,8,23,35,34"]["starts"] and saved["chunks"]["7,34480"]["starts"] == [now + 30 * 3600]
 
 

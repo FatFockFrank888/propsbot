@@ -225,13 +225,13 @@ def test_log_prune(tmp_path):
     f = tmp_path / "oddsvakt_logg.jsonl"
     f.write_text(json.dumps({"t": NOW - 8 * 86400}) + "\n" + json.dumps({"t": NOW}) + "\n", encoding="utf-8")
     v, *_ = vakt(tmp_path, [])
-    assert v.prune_log(NOW) == 1 and len(f.read_text().splitlines()) == 1
+    assert v.prune_log(NOW) == 1 and len(f.read_text(encoding="utf-8").splitlines()) == 1
 
 
 def test_start_flag(tmp_path):
     setup(tmp_path, [SIDE_BET])
     assert ov.write_start_flag(tmp_path, S, NOW, log=lambda *_: None) == 1
-    assert (tmp_path / "oddsvakt_start.txt").read_text() == "1"
+    assert (tmp_path / "oddsvakt_start.txt").read_text(encoding="utf-8") == "1"
     setup(tmp_path, [dict(SIDE_BET, avspark=NOW - 10)])
     assert ov.write_start_flag(tmp_path, S, NOW, log=lambda *_: None) == 0 and not (tmp_path / "oddsvakt_start.txt").exists()
     assert not (tmp_path / "oddsvakt_lage.json").exists()          # skanningen skriver aldrig oddsvaktens filer
@@ -248,7 +248,7 @@ def test_main_loop_exits_when_idle(tmp_path):
 
 
 def test_git_sync_commits_only_own_files(tmp_path):
-    (tmp_path / "oddsvakt_lage.json").write_text("{}")
+    (tmp_path / "oddsvakt_lage.json").write_text("{}", encoding="utf-8")
     calls = []
 
     class R:
