@@ -25,3 +25,14 @@
 - Fotboll + NBA. NHL borttagen 12/11 (för hög p mot Kambi). Notiser: Telegram + ntfy (`propsbot/notify.py`).
 - Tier-enhet: 1u = 1 % av kassan. Gamla källböcker (Live/Spel/Skugga) använde 0,2 %.
 - Webb och CSV publiceras från grenen `data` (site/csv/*.csv); Sheet läser dem via IMPORTDATA (`sheet/propsbot_ark.gs`).
+
+## Stackar (plan-project, 2026-12-12)
+| Roll | Skill | När |
+|---|---|---|
+| Review | `/code-review` (inbyggd) | före commit av kod i `propsbot/` som rör odds, notiser, LIVE-spärr eller insats. gstack `/review` först efter manuell installation på datorn (`./setup`, kräver Bun) |
+| Bevis | `/principle-prove-it-works` (pstack) | innan något deklareras klart |
+| Siffror | `/principle-explain-the-number` (pstack) | före en tröskel eller slutsats ändras; kräv CLV + ROI och ca 150 avgjorda |
+| Felsökning | `/principle-fix-root-causes` (pstack) | vid buggar: reproducera, hitta första felsteget, fixa där |
+
+pstack-skillsen har `disable-model-invocation`: de körs bara när de anropas med `/` eller nämns i en prompt.
+Planering: Regel 2 ovan (ingen stack). Avstängt: ship/PR/merge-skills och obevakad autonomi; push direkt till `main` (arbetsregel 5) gäller. Licens: `.claude/skills/PSTACK-LICENSE.md`.
