@@ -440,6 +440,23 @@ def settle_nba(ledger: Ledger, c: JsonClient, now: float | None = None) -> list[
 
 
 # ---------------------------------------------------------------- skanning
+def live_blocked_markets(root: Path, settings: dict) -> set[str]:
+    """NBA-marknader som inte får LIVE-spel: status "degraded" i förra skanningens nba_utvardering.json.
+
+    Spärren följer de marknadsbaserade spelens skarpa CLV (status_marknad), inte modelltestet.
+    Bara äldre filer utan nyckeln faller tillbaka på modelltestet; en tom status_marknad betyder
+    "inga marknadsspel än" och ska inte låta modelltestets degraded spärra LIVE (2026-12-12).
+    Saknad eller trasig fil = ingen spärr. settings live_block_degraded=false stänger av spärren."""
+    if not settings.get("live_block_degraded", True):
+        return set()
+    try:
+        ev = json.loads((root / "nba_utvardering.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return set()
+    mstat = ev["status_marknad"] if "status_marknad" in ev else ev.get("status", {})
+    return {mk for mk, st in (mstat or {}).items() if st == "degraded"}
+
+
 def nba_scan(root: Path, settings_path: Path) -> dict:
     from .free_scan import Diag, _unify_players
     settings = load_settings(settings_path)
@@ -647,15 +664,7 @@ def nba_scan(root: Path, settings_path: Path) -> dict:
     from .live import record_live, select_live
     live = Ledger(root / "nba_live.json")
     # Status per marknad från förra skanningens utvärdering (nba_eval): "degraded" ger inga LIVE-spel.
-    try:
-        _ev = json.loads((root / "nba_utvardering.json").read_text(encoding="utf-8"))
-        # Spärren följer de marknadsbaserade spelens skarpa CLV (status_marknad), inte modelltestet.
-        # Bara äldre filer utan nyckeln faller tillbaka på modelltestet; en tom status_marknad betyder
-        # "inga marknadsspel än" och ska inte låta modelltestets degraded spärra LIVE (2026-12-12).
-        mstat = _ev["status_marknad"] if "status_marknad" in _ev else _ev.get("status", {})
-    except (FileNotFoundError, json.JSONDecodeError):
-        mstat = {}
-    blocked = {mk for mk, st in mstat.items() if st == "degraded"} if settings.get("live_block_degraded", True) else set()
+    blocked = live_blocked_markets(root, settings)
     if blocked:
         diag.log(f"NBA LIVE: marknader med status degraded (inga LIVE-spel): {', '.join(sorted(blocked))}")
     sharp_lines = None
