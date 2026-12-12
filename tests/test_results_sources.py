@@ -122,3 +122,24 @@ def test_goal_api_pages_caches_finished_days_and_caps(tmp_path):
     assert g2.final_score("Altrincham", "Notts County", ts("2026-11-08T15:00:00"), now) == (2, 2)
     assert len(calls) == n                      # färdig dag: inga nya anrop
     assert not G.GoalApiResults(tmp_path / "x.json", api_key="").enabled
+
+
+def test_fotmob_void_reason_postponed_abandoned_cancelled_and_played():
+    """void_reason decides if a sides bet is voided - wrong here grades real money wrong (test added 2026-12-12)."""
+    start = ts("2026-11-07T14:00:00")
+
+    def m(home, away, utc, reason="", cancelled=False):
+        return {"home": {"name": home}, "away": {"name": away},
+                "status": {"utcTime": utc, "cancelled": cancelled, "reason": {"short": reason}}}
+
+    page = {"leagues": [{"matches": [m("Helsingborg", "Falkenberg", "2026-11-07T14:00:00.000Z", "PPD"),
+                                     m("Lyn", "Strømmen", "2026-11-07T16:00:00.000Z", "Ab."),
+                                     m("Brann", "Molde", "2026-11-07T18:00:00.000Z", cancelled=True),
+                                     m("Odd", "Viking", "2026-11-07T20:00:00.000Z", "FT")]}]}
+    f = FotmobResults(FakeClient({("fotmob", "20261107"): page}))
+    assert f.void_reason("Helsingborgs IF", "Falkenbergs FF", start) == "uppskjuten"
+    assert f.void_reason("Lyn", "Strømmen", ts("2026-11-07T16:00:00")) == "avbruten"
+    assert f.void_reason("Brann", "Molde", ts("2026-11-07T18:00:00")) == "inställd"
+    assert f.void_reason("Odd", "Viking", ts("2026-11-07T20:00:00")) is None          # played: graded normally
+    assert f.void_reason("Rosenborg", "Bodø/Glimt", start) is None                   # not in FotMob: no void
+    assert f.void_reason("Helsingborgs IF", "Falkenbergs FF", start + 2 * 86400) is None   # other day
