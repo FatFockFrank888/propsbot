@@ -17605,23 +17605,23 @@
 "utfall": null,
 "resultat_enheter": null,
 "modell_edge": 0.10865044816296043,
-"stangning_ts": 1797127875.332778,
+"stangning_ts": 1797128867.8805885,
 "analys": {
-"p_stack": 0.781,
-"p_modell_min": 0.464,
+"p_stack": 0.568,
+"p_modell_min": 0.4644,
 "minuter": 38.0,
 "minuter_sd": 4.2,
-"p_faktorer": 0.7486,
-"p_faktorer_ra": 0.5056,
-"vantat_faktorer": 2.59,
-"p_betyg": 0.744,
-"p_betyg_ra": 0.5408,
-"vantat_betyg": 2.6,
+"p_faktorer": 0.5605,
+"p_faktorer_ra": 0.4903,
+"vantat_faktorer": 2.6,
+"p_betyg": 0.5635,
+"p_betyg_ra": 0.5412,
+"vantat_betyg": 2.59,
 "minuter_faktorer": 33.9,
 "f_anv": 1.0,
 "f_miljo": 0.977,
 "f_tempo": 1.0,
-"f_pos": 0.977,
+"f_pos": 0.983,
 "f_mot": 1.08,
 "f_minuter_bas": 36.5,
 "f_b2b": false,
@@ -17641,18 +17641,18 @@
 "traff_mot_n": 3,
 "traff_hemmaborta": 0.667,
 "traff_hemmaborta_n": 12,
-"p_kalib": 0.7548,
-"p_blend": 0.7485,
+"p_kalib": 0.565,
+"p_blend": 0.5598,
 "kalib_modell": "M0",
-"p_modell": 0.5026,
-"p_marknad": 0.7548,
-"p_slutlig": 0.7485,
+"p_modell": 0.4776,
+"p_marknad": 0.565,
+"p_slutlig": 0.5598,
 "vantat": 2.93,
 "nb_r": 8,
-"modell_vikt": 0.03,
+"modell_vikt": 0.06,
 "dq": 0.8,
 "matcher": 12,
-"nivajustering": 0.12,
+"nivajustering": 0.02,
 "logg": [
 {
 "ts": 1796958000.0,
@@ -17739,7 +17739,7 @@
 "minuter_sd_faktorer": 4.2,
 "ref": {
 "pin_p": 0.5607286858772698,
-"dk_p": null,
+"dk_p": 0.5903613037699706,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -17748,32 +17748,32 @@
 "odds_bolag": [
 {
 "bolag": "atg",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
 "bolag": "betmgm",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
 "bolag": "expekt",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
 "bolag": "kalshi",
-"over": 25.0,
-"under": 1.042
+"over": 2.469,
+"under": 1.681
 },
 {
 "bolag": "leovegas",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
 "bolag": "paf",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
@@ -17783,22 +17783,52 @@
 },
 {
 "bolag": "svenskaspel",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 {
 "bolag": "unibet",
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
+},
+{
+"bolag": "us_betmgm",
+"over": 2.2,
+"under": 1.625
+},
+{
+"bolag": "us_bovada",
+"over": 2.25,
+"under": 1.606
+},
+{
+"bolag": "us_draftkings",
+"over": 2.24,
+"under": 1.61
+},
+{
+"bolag": "us_espnbet",
+"over": 2.1,
+"under": 1.69
+},
+{
+"bolag": "us_fanduel",
+"over": 2.12,
+"under": 1.704
+},
+{
+"bolag": "us_williamhill_us",
+"over": 2.1,
+"under": 1.69
 }
 ]
 },
-"prognos": 2.9283939431229244,
-"analys_ts": 1797127875.3333435,
+"prognos": 2.9266066333580487,
+"analys_ts": 1797128867.881457,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797124267.6248064,
-"skarp_stang_p": 0.7547854672211487,
-"skarp_stang_ts": 1797127875.0250814,
+"skarp_stang_p": 0.5649614324317452,
+"skarp_stang_ts": 1797128867.4747343,
 "skarp_kalla": "skanning",
 "pin_stang_p": 0.5607286858772698,
 "bolag_bokning": {
@@ -17822,15 +17852,27 @@
 "pin_p": 0.5607286858772698
 },
 "bolag_stangning": {
-"ts": 1797127875.3459764,
+"ts": 1797128867.8952727,
 "odds": {
 "unibet": {
-"over": 2.23,
+"over": 2.2,
 "under": 1.61
 },
 "pinnacle": {
 "over": 2.1,
 "under": 1.685
+},
+"draftkings": {
+"over": 2.24,
+"under": 1.61
+},
+"fanduel": {
+"over": 2.12,
+"under": 1.704
+},
+"bovada": {
+"over": 2.25,
+"under": 1.606
 }
 },
 "pin_flyttad": false,
@@ -17839,15 +17881,21 @@
 "dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"pin_p": 0.5607286858772698
+"pin_p": 0.5607286858772698,
+"dk_p": 0.5903613037699706,
+"fd_p": 0.5592636197126055,
+"bv_p": 0.5921662822926234
 },
-"bolag_stang_ts": 1797127875.3459764,
+"bolag_stang_ts": 1797128867.8952727,
 "skarp_verifierad": true,
 "skarp_status": null,
-"clv_skarp_pp": 12.97854672211487,
+"clv_skarp_pp": -6.003856756825476,
 "clv_pin_pp": -6.427131412273024,
-"clv_dk_pp": null,
-"clv_fd_pp": null,
-"clv_bv_pp": null
+"clv_dk_pp": -3.4638696230029353,
+"clv_fd_pp": -6.573638028739448,
+"clv_bv_pp": -3.283371770737664,
+"dk_stang_p": 0.5903613037699706,
+"fd_stang_p": 0.5592636197126055,
+"bv_stang_p": 0.5921662822926234
 }
 ]
