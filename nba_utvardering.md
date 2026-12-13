@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-13T19:41:34+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-13T19:50:10+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| live | 77 | 77 | 64 | 33 | 77 | +2.1 % | +3.6 % | 6.8 | 2.92 (+2.23…+3.59) | 2.85 | 0.92 | +84.4 % | 2.19 | – |
+| live | 78 | 78 | 65 | 34 | 77 | +2.1 % | +3.6 % | 6.8 | 2.92 (+2.23…+3.59) | 2.85 | 0.92 | +84.4 % | 2.19 | – |
 | spel | 766 | 766 | 265 | 41 | 731 | +7.3 % | +6.1 % | 14.5 | 2.39 (+2.08…+2.73) | 2.35 | 0.85 | +77.6 % | 2.40 | – |
-| skugga | 2318 | 2318 | 287 | 41 | 2202 | +2.2 % | +2.0 % | 39.8 | 1.07 (+0.87…+1.28) | 0.89 | 0.82 | +68.4 % | 1.74 | – |
+| skugga | 2320 | 2320 | 287 | 41 | 2202 | +2.2 % | +2.0 % | 39.8 | 1.07 (+0.87…+1.28) | 0.89 | 0.82 | +68.4 % | 1.74 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.38) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -19,8 +19,8 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | points | **ok** | 1013 | 1.39 (+0.82…+1.46) | +69.7 % | +1.0 % |
 | pr | **ok** | 161 | 1.59 (+0.73…+2.07) | +74.2 % | +5.6 % |
 | pra | **ok** | 70 | 1.33 (+0.66…+2.60) | +70.6 % | -22.9 % |
-| ra | **osäker** | 190 | 0.94 (-0.02…+1.30) | +67.6 % | +9.4 % |
-| rebounds | **ok** | 613 | 1.13 (+0.80…+1.57) | +70.9 % | -3.6 % |
+| ra | **osäker** | 191 | 0.94 (-0.02…+1.30) | +67.6 % | +9.4 % |
+| rebounds | **ok** | 615 | 1.13 (+0.80…+1.57) | +70.9 % | -3.6 % |
 | steals | **ok** | 106 | 5.00 (+3.92…+7.15) | +95.2 % | +34.5 % |
 | threes | **ok** | 361 | 1.10 (+0.53…+1.46) | +66.7 % | +11.5 % |
 
