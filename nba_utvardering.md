@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-13T02:42:07+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-13T02:59:10+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 77 | 77 | 64 | 33 | 76 | +1.3 % | +2.7 % | 6.8 | 2.92 (+2.23…+3.59) | 2.85 | 0.92 | +84.4 % | 2.19 | – |
-| spel | 758 | 758 | 261 | 40 | 717 | +7.0 % | +5.9 % | 14.5 | 2.33 (+2.03…+2.65) | 2.28 | 0.85 | +77.5 % | 2.41 | – |
-| skugga | 2291 | 2291 | 281 | 40 | 2160 | +2.6 % | +2.7 % | 39.8 | 1.06 (+0.87…+1.28) | 0.88 | 0.82 | +68.4 % | 1.74 | – |
+| spel | 759 | 759 | 261 | 40 | 717 | +7.0 % | +5.9 % | 14.5 | 2.33 (+2.03…+2.65) | 2.28 | 0.85 | +77.5 % | 2.41 | – |
+| skugga | 2293 | 2293 | 281 | 40 | 2160 | +2.6 % | +2.7 % | 39.8 | 1.06 (+0.87…+1.28) | 0.88 | 0.82 | +68.4 % | 1.74 | – |
 | modelltest | 1151 | 1151 | 150 | 21 | 1093 | +4.7 % | +4.6 % | 34.4 | -0.03 (-0.36…+0.38) | -0.12 | 0.81 | +45.9 % | 1.76 | 0.2724 / 0.2437 (595) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -20,9 +20,9 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | pr | **ok** | 155 | 1.59 (+0.73…+2.07) | +74.2 % | +5.0 % |
 | pra | **ok** | 68 | 1.33 (+0.66…+2.60) | +70.6 % | -28.5 % |
 | ra | **osäker** | 189 | 0.94 (-0.02…+1.30) | +67.6 % | +9.4 % |
-| rebounds | **ok** | 603 | 1.05 (+0.76…+1.37) | +70.8 % | -3.1 % |
-| steals | **ok** | 103 | 5.00 (+3.91…+7.16) | +95.1 % | +36.6 % |
-| threes | **ok** | 358 | 1.09 (+0.52…+1.46) | +66.5 % | +10.7 % |
+| rebounds | **ok** | 604 | 1.05 (+0.76…+1.37) | +70.8 % | -3.1 % |
+| steals | **ok** | 104 | 5.00 (+3.91…+7.16) | +95.1 % | +36.6 % |
+| threes | **ok** | 359 | 1.09 (+0.52…+1.46) | +66.5 % | +10.7 % |
 
 ## Skarp stängning per status
 
