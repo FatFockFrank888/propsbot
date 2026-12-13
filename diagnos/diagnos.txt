@@ -1,40 +1,119 @@
-Skanning 2026-12-13 21:32
-Kambi unibet (ubse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/ubse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi paf (paf): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/paf/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi atg (atg): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/atg/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi leovegas (leose): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/leose/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi svenskaspel (svenskaspel): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/svenskaspel/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi expekt (expektse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/expektse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi betmgm (betmgmse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/betmgmse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-VARNING: inget Kambi-bolag svarade.
+Skanning 2026-12-13 21:59
+Kambi unibet (ubse): OK, 12 matcher i valda ligor
+Kambi paf (paf): OK
+Kambi atg (atg): OK
+Kambi leovegas (leose): OK
+Kambi svenskaspel (svenskaspel): OK
+Kambi expekt (expektse): OK
+Kambi betmgm (betmgmse): OK
+Pinnacle: OK, 20 ligor
+Pinnacle: 8 matcher, matchlinjer för 8 av 12 Kambi-matcher, 0 spelarodds som används
+Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
+  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara Or Cruz Azul,Draw Or Cruz Azul,Draw Or Chivas Guadalajara  ->  används inte (lagmarknad)
+  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara & Over 2.5,Chivas Guadalajara & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Cruz Azul & Over 2.5,Cruz Azul & Under 2.5  ->  används inte (lagmarknad)
+  Double Chance | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara Or Cruz Azul,Draw Or Cruz Azul,Draw Or Chivas Guadalajara  ->  används inte (lagmarknad)
+  Half Time/Full Time | units=CombinedResult | kategori=Team Props | deltagare=Chivas Guadalajara - Chivas Guadalajara,Chivas Guadalajara - Cruz Azul,Chivas Guadalajara - Draw,Draw - Chivas Guadalajara,Draw - Draw,Draw - Cruz Azul,Cruz Azul - Chivas Guadalajara,Cruz Azul - Draw,Cruz Azul - Cruz Azul  ->  används inte (lagmarknad)
+  Cruz Azul To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Winning Margin 1st Half | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara By 1,Chivas Guadalajara By 2+,Cruz Azul By 1,Cruz Azul By 2+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  3-Way Handicap Chivas Guadalajara -2 | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara (-2),Draw - (Chivas Guadalajara -2),Cruz Azul (+2)  ->  används inte (lagmarknad)
+  Chivas Guadalajara Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  3-Way Handicap Chivas Guadalajara +1 | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara (+1),Draw - (Chivas Guadalajara +1),Cruz Azul (-1)  ->  används inte (lagmarknad)
+  Chivas Guadalajara Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Total Goals Odd/Even 1st Half | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Either Team To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score | units=1st Goal | kategori=Team Props | deltagare=Chivas Guadalajara,Cruz Azul,Neither  ->  används inte (lagmarknad)
+  Total Goals Range | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4 - 6,7+  ->  används inte (lagmarknad)
+  Chivas Guadalajara To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Chivas Guadalajara To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score 1st Half | units=1st Goal | kategori=Team Props | deltagare=Chivas Guadalajara,Cruz Azul,Neither  ->  används inte (lagmarknad)
+  Correct Score 1st Half | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara 0, Cruz Azul 0,Chivas Guadalajara 0, Cruz Azul 1,Chivas Guadalajara 0, Cruz Azul 2,Chivas Guadalajara 0, Cruz Azul 3,Chivas Guadalajara 1, Cruz Azul 0,Chivas Guadalajara 1, Cruz Azul 1,Chivas Guadalajara 1, Cruz Azul 2,Chivas Guadalajara 1, Cruz Azul 3,Chivas Guadalajara 2, Cruz Azul 0,Chivas Guadalajara 2, Cruz Azul 1,Chivas Guadalajara 2, Cruz Azul 2,Chivas Guadalajara 2, Cruz Azul 3,Chivas Guadalajara 3, Cruz Azul 0,Chivas Guadalajara 3, Cruz Azul 1,Chivas Guadalajara 3, Cruz Azul 2,Chivas Guadalajara 3, Cruz Azul 3  ->  används inte (lagmarknad)
+  Cruz Azul Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  Winning Margin | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara By 1,Chivas Guadalajara By 2,Chivas Guadalajara By 3,Chivas Guadalajara By 4+,Cruz Azul By 1,Cruz Azul By 2,Cruz Azul By 3,Cruz Azul By 4+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  Total Goals Range 1st Half | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4+  ->  används inte (lagmarknad)
+  Cruz Azul To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  3-Way Handicap Chivas Guadalajara -1 | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara (-1),Draw - (Chivas Guadalajara -1),Cruz Azul (+1)  ->  används inte (lagmarknad)
+  Correct Score | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara 0, Cruz Azul 0,Chivas Guadalajara 0, Cruz Azul 1,Chivas Guadalajara 0, Cruz Azul 2,Chivas Guadalajara 0, Cruz Azul 3,Chivas Guadalajara 0, Cruz Azul 4,Chivas Guadalajara 0, Cruz Azul 5,Chivas Guadalajara 0, Cruz Azul 6,Chivas Guadalajara 1, Cruz Azul 0,Chivas Guadalajara 1, Cruz Azul 1,Chivas Guadalajara 1, Cruz Azul 2,Chivas Guadalajara 1, Cruz Azul 3,Chivas Guadalajara 1, Cruz Azul 4,Chivas Guadalajara 1, Cruz Azul 5,Chivas Guadalajara 1, Cruz Azul 6,Chivas Guadalajara 2, Cruz Azul 0,Chivas Guadalajara 2, Cruz Azul 1,Chivas Guadalajara 2, Cruz Azul 2,Chivas Guadalajara 2, Cruz Azul 3,Chivas Guadalajara 2, Cruz Azul 4,Chivas Guadalajara 2, Cruz Azul 5,Chivas Guadalajara 2, Cruz Azul 6,Chivas Guadalajara 3, Cruz Azul 0,Chivas Guadalajara 3, Cruz Azul 1,Chivas Guadalajara 3, Cruz Azul 2,Chivas Guadalajara 3, Cruz Azul 3,Chivas Guadalajara 3, Cruz Azul 4,Chivas Guadalajara 3, Cruz Azul 5,Chivas Guadalajara 3, Cruz Azul 6,Chivas Guadalajara 4, Cruz Azul 0,Chivas Guadalajara 4, Cruz Azul 1,Chivas Guadalajara 4, Cruz Azul 2,Chivas Guadalajara 4, Cruz Azul 3,Chivas Guadalajara 4, Cruz Azul 4,Chivas Guadalajara 4, Cruz Azul 5,Chivas Guadalajara 4, Cruz Azul 6,Chivas Guadalajara 5, Cruz Azul 0,Chivas Guadalajara 5, Cruz Azul 1,Chivas Guadalajara 5, Cruz Azul 2,Chivas Guadalajara 5, Cruz Azul 3,Chivas Guadalajara 5, Cruz Azul 4,Chivas Guadalajara 5, Cruz Azul 5,Chivas Guadalajara 5, Cruz Azul 6,Chivas Guadalajara 6, Cruz Azul 0,Chivas Guadalajara 6, Cruz Azul 1,Chivas Guadalajara 6, Cruz Azul 2,Chivas Guadalajara 6, Cruz Azul 3,Chivas Guadalajara 6, Cruz Azul 4,Chivas Guadalajara 6, Cruz Azul 5,Chivas Guadalajara 6, Cruz Azul 6  ->  används inte (lagmarknad)
+  Exact Total Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Cruz Azul Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Both Teams To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Cruz Azul Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Draw No Bet 1st Half | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara,Cruz Azul  ->  används inte (lagmarknad)
+  Total Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Exact Total Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5,6+  ->  används inte (lagmarknad)
+  Draw No Bet | units=Regular | kategori=Team Props | deltagare=Chivas Guadalajara,Cruz Azul  ->  används inte (lagmarknad)
+  Chivas Guadalajara Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Both Teams To Score and Moneyline | units=Regular | kategori=Team Props | deltagare=Yes & Chivas Guadalajara,Yes & Draw,Yes & Cruz Azul,No & Chivas Guadalajara,No & Draw,No & Cruz Azul  ->  används inte (lagmarknad)
+  Odd/Even and Total Goals | units=Regular | kategori=Team Props | deltagare=Odd & Over 2.5,Odd & Under 2.5,Even & Over 2.5,Even & Under 2.5  ->  används inte (lagmarknad)
+  Cruz Azul To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Chivas Guadalajara To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Chivas Guadalajara To Win To Nil 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Cruz Azul To Win To Nil 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Both Teams To Score and Total Goals | units=Regular | kategori=Team Props | deltagare=Yes & Over 2.5,Yes & Under 2.5,No & Over 2.5,No & Under 2.5  ->  används inte (lagmarknad)
+  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Kifisia Or OFI Crete,Draw Or OFI Crete,Draw Or Kifisia  ->  används inte (lagmarknad)
+  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Kifisia & Over 2.5,Kifisia & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,OFI Crete & Over 2.5,OFI Crete & Under 2.5  ->  används inte (lagmarknad)
+  Double Chance | units=Regular | kategori=Team Props | deltagare=Kifisia Or OFI Crete,Draw Or OFI Crete,Draw Or Kifisia  ->  används inte (lagmarknad)
+  OFI Crete Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  3-Way Handicap Kifisia -1 | units=Regular | kategori=Team Props | deltagare=Kifisia (-1),Draw - (Kifisia -1),OFI Crete (+1)  ->  används inte (lagmarknad)
+  Kifisia To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Correct Score | units=Regular | kategori=Team Props | deltagare=Kifisia 0, OFI Crete 0,Kifisia 0, OFI Crete 1,Kifisia 0, OFI Crete 2,Kifisia 0, OFI Crete 3,Kifisia 0, OFI Crete 4,Kifisia 0, OFI Crete 5,Kifisia 0, OFI Crete 6,Kifisia 1, OFI Crete 0,Kifisia 1, OFI Crete 1,Kifisia 1, OFI Crete 2,Kifisia 1, OFI Crete 3,Kifisia 1, OFI Crete 4,Kifisia 1, OFI Crete 5,Kifisia 1, OFI Crete 6,Kifisia 2, OFI Crete 0,Kifisia 2, OFI Crete 1,Kifisia 2, OFI Crete 2,Kifisia 2, OFI Crete 3,Kifisia 2, OFI Crete 4,Kifisia 2, OFI Crete 5,Kifisia 2, OFI Crete 6,Kifisia 3, OFI Crete 0,Kifisia 3, OFI Crete 1,Kifisia 3, OFI Crete 2,Kifisia 3, OFI Crete 3,Kifisia 3, OFI Crete 4,Kifisia 3, OFI Crete 5,Kifisia 3, OFI Crete 6,Kifisia 4, OFI Crete 0,Kifisia 4, OFI Crete 1,Kifisia 4, OFI Crete 2,Kifisia 4, OFI Crete 3,Kifisia 4, OFI Crete 4,Kifisia 4, OFI Crete 5,Kifisia 4, OFI Crete 6,Kifisia 5, OFI Crete 0,Kifisia 5, OFI Crete 1,Kifisia 5, OFI Crete 2,Kifisia 5, OFI Crete 3,Kifisia 5, OFI Crete 4,Kifisia 5, OFI Crete 5,Kifisia 5, OFI Crete 6,Kifisia 6, OFI Crete 0,Kifisia 6, OFI Crete 1,Kifisia 6, OFI Crete 2,Kifisia 6, OFI Crete 3,Kifisia 6, OFI Crete 4,Kifisia 6, OFI Crete 5,Kifisia 6, OFI Crete 6  ->  används inte (lagmarknad)
+  OFI Crete To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Kifisia Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  OFI Crete Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Kifisia To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  OFI Crete To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  OFI Crete To Win To Nil 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Draw No Bet 1st Half | units=Regular | kategori=Team Props | deltagare=Kifisia,OFI Crete  ->  används inte (lagmarknad)
+  Kifisia To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Kifisia Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  Winning Margin | units=Regular | kategori=Team Props | deltagare=Kifisia By 1,Kifisia By 2,Kifisia By 3,Kifisia By 4+,OFI Crete By 1,OFI Crete By 2,OFI Crete By 3,OFI Crete By 4+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  Winning Margin 1st Half | units=Regular | kategori=Team Props | deltagare=Kifisia By 1,Kifisia By 2+,OFI Crete By 1,OFI Crete By 2+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
 Sides rättning: goal-api dagstak 300 anrop nått
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 1 anrop i dag, pausad resten av dygnet (kvot- eller planfel)
-  Sides rättad: Crystal Palace – Manchester United 1X2: 1 -> vunnen (2–1)
-  Sides rättad: Ajax – Cambuur Leeuwarden 1X2: 1 -> vunnen (2–1)
-  Sides rättad: Crystal Palace – Manchester United 1X2: 1 -> vunnen (2–1)
-Sides/totals: 0 matcher med Kambi + Pinnacle, 0 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 0 av 0; bästa edge 
-Hörnmodell (test): 8385 matcher i underlaget (17 ligor), 0 matcher med modell, 0 Kambi-linjer, 0 nya testspel; bästa edge 
+Sides/totals: 8 matcher med Kambi + Pinnacle, 325 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 7 av 7; bästa edge +0.8% (Hull City 1X2: X), +0.3% (Chivas Guadalajara 1X2: 1), -0.6% (Chivas Guadalajara under 2.5)
+Hörnmodell (test): 8385 matcher i underlaget (17 ligor), 7 matcher med modell, 672 Kambi-linjer, 0 nya testspel; bästa edge +22.5% (Gaziantep B.B. Beşiktaş hörnor under 4.5 @ 2.20), +12.8% (Benfica S.C. Braga hörnor under 2.5 @ 2.55), +10.4% (Sochaux Montpellier hörnor över 5.5 @ 2.18)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 317, dagsbudget 16 (andel 40%), förbrukat idag 6
-Tid: hämtning 622 s
-Marginal över alla matcher: uppmätt marginal: otillräckligt underlag i matchen
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): 
-Spelarmodell per 90 (fb2, skugga): 0 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: inga än
-Tid: modell och utvärdering 0 s
-Bolag med spelarodds: inga
-Spelarodds per marknad: 
-Kambi-marknader: 
+PropLine: 0 anrop denna körning (372/1000 idag), 0 priser i bruk
+OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 1 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
+OddsPapi: 0 anrop denna körning (68/230 i 2026-12), 0 bet365-priser sparade
+Tid: hämtning 251 s
+Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.24 (25 spelare; marginal vid 3,00 ≈ 30%)
+  Chivas Guadalajara – Cruz Azul: modell – hittar inte matchen hos ESPN
+  Atalanta – Genoa: modell ita.1, 29 spelare
+  Juventus – Monza: modell ita.1, 30 spelare
+  Espanyol – Celta Vigo: modell esp.1, 34 spelare
+  Hull City – Tottenham: modell eng.1, 30 spelare
+  Benfica – S.C. Braga: modell por.1, 28 spelare
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): shots -0.70, shots_on_target -0.15
+  Chivas Guadalajara – Cruz Azul: väntade mål Pinnacle 2.57 mot Kambi 2.69 (kvot 0.958); uppmätt marginal: goal k=1.48, assist k=1.18
+Exempel uppmätt marginal: goal k=1.48, assist k=1.18
+  Gaziantep B.B. – Beşiktaş: saknar matchlinjer från Pinnacle
+  Atalanta – Genoa: väntade mål Pinnacle 2.92 mot Kambi 2.91 (kvot 1.004); uppmätt marginal: goal k=1.49, assist k=1.46, shots_on_target stege k=1.27 (14 spelare; marginal vid 3,00 ≈ 35%)
+  CD Eldense – FC Andorra: saknar matchlinjer från Pinnacle
+  Juventus – Monza: väntade mål Pinnacle 2.95 mot Kambi 2.98 (kvot 0.992); uppmätt marginal: goal k=1.50, assist k=1.51, shots_on_target stege k=1.10 (7 spelare; marginal vid 3,00 ≈ 12%)
+  Espanyol – Celta Vigo: väntade mål Pinnacle 2.42 mot Kambi 2.50 (kvot 0.966); uppmätt marginal: goal k=1.48, assist k=1.47
+  Hull City – Tottenham: väntade mål Pinnacle 2.62 mot Kambi 2.63 (kvot 0.995); uppmätt marginal: goal k=1.43, assist k=1.44
+  Benfica – S.C. Braga: väntade mål Pinnacle 3.25 mot Kambi 3.18 (kvot 1.024); uppmätt marginal: goal k=1.52, assist k=1.37
+Spelarmodell per 90 (fb2, skugga): 222 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.1, esp.1, ita.1, por.1
+Tid: modell och utvärdering 83 s
+Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
+Spelarodds per marknad: assist 973, goal 3843, shots 1698, shots_on_target 1610
+Kambi-marknader: assist='to give an assist (settled using opta data)':973; goal='1st goalscorer':1372; goal='to score':1372; goal='to score at least 2 goals':931; goal='to score at least 3 goals':147; goal='to score at least 4 goals':21; shots="player's shots (settled using opta data)":1698; shots_on_target="player's shots on target (settled using opta data)":1610
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
 Spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-Spelarmodell (testläge: styr inte spelen): 0 av 0 huvudben, 0 av 0 testben har modell, 0 nya matcher hämtade från ESPN
+Spelarmodell (testläge: styr inte spelen): 0 av 230 huvudben, 171 av 203 testben har modell, 0 nya matcher hämtade från ESPN
+Bästa edge marknad shots_on_target: -8.8%, -11.7%, -14.3% (av 196 ben)
+Bästa edge modelltest shots_on_target: -12.1%, -13.3%, -15.5% (av 171 ben)
 0 spelbara ben.
 Bokförda nya spel: 0
 Skuggspel: 0 nya bokförda (stoppade av reglerna, minst 2 % edge)
-Spelarprops-test startelvor (alla ben): 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
-Spelarprops-konsensus: ingen konsensus (för få oberoende röster) för 0 ben
-Benlogg: 0 nya + 0 uppdaterade ben (bekräftade startande), 96 öppna, 34 nya avgjorda, 7171 avgjorda totalt
+Spelarprops-test startelvor (alla ben): 0 spelbara ben klara, 203 väntar på startelvan, 0 stoppade (inte i startelvan)
+Spelarprops-konsensus: ingen konsensus (för få oberoende röster) för 203 ben
+Benlogg: 0 nya + 0 uppdaterade ben (bekräftade startande), 96 öppna, 0 nya avgjorda, 7171 avgjorda totalt
 Benlogg pappersspel modell hyb edge ≥ 0%: n=1210, träff 21.8%, ROI -28.5% (t -6.84), CLV +0.4%
 Benlogg pappersspel modell hyb edge ≥ 2%: n=1123, träff 21.4%, ROI -28.9% (t -6.64), CLV +0.4%
 Benlogg pappersspel modell hyb edge ≥ 5%: n=1018, träff 21.1%, ROI -27.8% (t -5.98), CLV +0.5%
@@ -74,7 +153,8 @@ Benlogg Kambi-nivå shots_on_target|0.5: n=4424, 279 matcher, p_adj − utfall +
 Benlogg Kambi-nivå shots_on_target|1.5: n=1897, 279 matcher, p_adj − utfall +0.063; a=-0.137 b=1.131; nyaste 84 matcher: log-loss rå 0.4594 -> kalibrerad 0.4600 (slår inte rå, sparas inte)
 Benlogg Kambi-nivå shots_on_target|2.5+: n=850, 243 matcher, p_adj − utfall +0.063; a=-0.088 b=1.129; nyaste 73 matcher: log-loss rå 0.3448 -> kalibrerad 0.3435 (sparas)
 Benlogg konsensusmarginal: bäst 0.30 på 6004 ben (antagen 0.07); pröva på nyaste 1802: log-loss 0.4936 -> 0.4767 med 0.30 (optimum på rutnätets kant: marginalen förklarar inte avvikelsen, sparas inte)
-Spelarprops-test: 0 ben med hybridmodell, 0 med minst 2% edge (modell), 0 nya bokförda, 1946 totalt
+Spelarprops-test: 203 ben med hybridmodell, 0 med minst 2% edge (modell), 0 nya bokförda, 1946 totalt
 Modelltest: 0 spelbara enligt modellen, 0 nya testspel bokförda
-Fouls (test): 0 ben med modell, 0 klarar kraven, 0 nya bokförda, bästa edge –, 0 nya ESPN-matcher, domare känd i 0 matcher
+Domare: 65 kommande matcher med utsedd domare (UEFA + football-data)
+Fouls (test): 209 ben med modell, 4 klarar kraven, 0 nya bokförda, bästa edge +41.8%, +23.1%, +20.9%, 0 nya ESPN-matcher, domare känd i 1 matcher
 Notiser skickade: 0
