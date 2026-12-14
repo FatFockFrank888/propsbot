@@ -12,6 +12,7 @@
  *   🚩 Hörnspel    – egen bokföring för hörnmarknaderna (annars inbakade i ⚽ Fotboll): nyckeltal, nivåfördelning,
  *                    öppna/avgjorda och alla hörnspel. Testspår (bokforing_hornor_test.json) + ev. tier-graderade.
  *   🎰 Parlayer    – 2–4-bens värde-parlayer av redan godkända A/B NBA-spel (propsbot/parlays.py), 28/11.
+ *   🛑 Spärrar     – varje spärr utvärderad på sina skuggspel: ROI, CLV och slagen stängning (15/12)
  *   Parametrar    – alla regler per sport (samma som webbsidans flik)
  *   _data_*       – dolda rådataflikar (IMPORTDATA). Rör inte.
  * Gamla flikar raderas inte: de döps om till "arkiv – <namn>" och döljs.
@@ -26,23 +27,26 @@ const STATS_TAB = "📊 Statistik";
 const RAW = {sammanfattning: "_data_sammanfattning", fotboll: "_data_fotboll", nba: "_data_nba",
              parametrar: "_data_parametrar", tier_nyckeltal: "_data_tier_nyckeltal", tier_stats: "_data_tier_stats",
              tier_kurva: "_data_tier_kurva", tier_vecka: "_data_tier_vecka", spelarprops: "_data_spelarprops",
-             parlayer: "_data_parlayer"};
+             parlayer: "_data_parlayer", sparrar: "_data_sparrar"};
 const SP_TAB = "🧪 Spelarprops";
 const HORN_TAB = "🚩 Hörnspel";
 const PARLAY_TAB = "🎰 Parlayer";
-const OWN = ["Översikt", STATS_TAB, "Parametrar"].concat(SPORTS.map(s => s.tab)).concat([HORN_TAB, SP_TAB, PARLAY_TAB])
+const SPARR_TAB = "🛑 Spärrar";
+const OWN = ["Översikt", STATS_TAB, "Parametrar"].concat(SPORTS.map(s => s.tab)).concat([HORN_TAB, SP_TAB, PARLAY_TAB, SPARR_TAB])
   .concat(Object.values(RAW));
 
 // ------------------------------------------------------------------ utseende
+// 15/12: mörkt tema E · Kupongen mörk, samma färger som webbappen.
 const FONT = "Roboto";
-const INK = "#111827", MUTED = "#6b7280", LINE = "#e5e7eb", CARD = "#f8fafc", HEAD = "#f1f5f9", BANNER = "#0f172a";
-const POS = "#15803d", NEG = "#b91c1c";
-// Nivåernas färger: samma i tabeller (ljus ton) och diagram (full färg). A+B = det vi spelar (skiffer).
+const BG = "#111a2b", INK = "#eaf0f8", MUTED = "#9aa8bc", LINE = "#26324a", CARD = "#1b2539", HEAD = "#172133",
+      BANNER = "#0d1422", HEAD_INK = "#c8d2e0", GRID = "#26324a", BASE_LINE = "#3a4862";
+const POS = "#3fcb94", NEG = "#f0616d", OPEN = "#6ab2f2";
+// Nivåernas färger: samma i tabeller (mörk ton) och diagram (full färg). A+B = det vi spelar.
 const TIER = {
-  "A+B":    {color: "#334155", tint: "#e2e8f0"},
-  "A Tier": {color: "#2a78d6", tint: "#dbeafe"},
-  "B Tier": {color: "#eb6834", tint: "#ffedd5"},
-  "C Tier": {color: "#1baf7a", tint: "#d1fae5"},
+  "A+B":    {color: "#eaf0f8", tint: "#2a3650"},
+  "A Tier": {color: "#ff6a2b", tint: "#4a2a1e"},
+  "B Tier": {color: "#6ab2f2", tint: "#1e3450"},
+  "C Tier": {color: "#3fcb94", tint: "#173a33"},
 };
 const NCOL = 18;   // innehållet ligger i kolumn B–S (A är marginal)
 const F = {
@@ -99,9 +103,10 @@ function byggArket() {
   retry_(() => buildHornspel_(ss));
   retry_(() => buildSpelarprops_(ss));
   retry_(() => buildParlayer_(ss));
+  retry_(() => buildSparrar_(ss));
   retry_(() => buildParams_(ss));
   // 4. Ordning
-  const order = ["Översikt", STATS_TAB].concat(SPORTS.map(s => s.tab)).concat([HORN_TAB, SP_TAB, PARLAY_TAB, "Parametrar"]);
+  const order = ["Översikt", STATS_TAB].concat(SPORTS.map(s => s.tab)).concat([HORN_TAB, SP_TAB, PARLAY_TAB, SPARR_TAB, "Parametrar"]);
   order.forEach((n, i) => { ss.setActiveSheet(ss.getSheetByName(n)); ss.moveActiveSheet(i + 1); });
   ss.setActiveSheet(ss.getSheetByName("Översikt"));
   try { SpreadsheetApp.flush(); } catch (e) { /* omräkningen fortsätter i bakgrunden */ }
@@ -137,7 +142,8 @@ function prep_(ss, name, fixedRows) {
   if (fixedRows !== false) sh.setRowHeights(1, sh.getMaxRows(), 22);
   sh.setHiddenGridlines(true);
   const all = sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns());
-  all.setFontFamily(FONT).setFontSize(10).setFontColor(INK).setVerticalAlignment("middle");
+  all.setFontFamily(FONT).setFontSize(10).setFontColor(INK).setVerticalAlignment("middle").setBackground(BG);
+  try { sh.setTabColor(BG); } catch (e) { /* flikfärg är bara kosmetik */ }
   sh.setColumnWidth(1, 20);
   sh.setColumnWidths(2, NCOL, 96);
   return sh;
@@ -190,12 +196,12 @@ function table_(sh, row, formula, ncols, nrows, formats, opts) {
   if (sh.getMaxRows() < need) sh.insertRowsAfter(sh.getMaxRows(), need - sh.getMaxRows());
   sh.getRange(row, 2).setFormula(formula);
   const head = sh.getRange(row, 2, 1, ncols);
-  head.setBackground(HEAD).setFontWeight("bold").setFontColor("#374151").setFontSize(9).setWrap(true)
-    .setBorder(null, null, true, null, null, null, "#cbd5e1", SpreadsheetApp.BorderStyle.SOLID);
+  head.setBackground(HEAD).setFontWeight("bold").setFontColor(HEAD_INK).setFontSize(9).setWrap(true)
+    .setBorder(null, null, true, null, null, null, BASE_LINE, SpreadsheetApp.BorderStyle.SOLID);
   sh.setRowHeight(row, 30);
   const body = sh.getRange(row + 1, 2, nrows, ncols);
   const band = body.applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, false, false);
-  band.setFirstRowColor("#ffffff").setSecondRowColor(CARD);
+  band.setFirstRowColor(BG).setSecondRowColor(CARD);
   Object.entries(formats || {}).forEach(([i, f]) => sh.getRange(row + 1, 2 + Number(i), nrows, 1).setNumberFormat(f));
   (opts.results || []).forEach(i => resultColors_(sh.getRange(row + 1, 2 + i, nrows, 1)));
   (opts.tiers || []).forEach(i => tierColors_(sh.getRange(row + 1, 2 + i, nrows, 1)));
@@ -225,7 +231,7 @@ function statusColors_(range) {
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("vunnen").setFontColor(POS).setBold(true)
       .setRanges([range]).build(),
     SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("förlorad").setFontColor(NEG).setRanges([range]).build(),
-    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("öppen").setFontColor("#2563eb").setRanges([range]).build()]);
+    SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo("öppen").setFontColor(OPEN).setRanges([range]).build()]);
 }
 
 function q_(tab, cols, sql, empty) {
@@ -278,10 +284,10 @@ function lineChart_(sh, row, col, width, height) {
     .setOption("series", {0: {lineWidth: 3}, 1: {lineWidth: 2}, 2: {lineWidth: 2}, 3: {lineWidth: 2, lineDashStyle: [4, 3]}})
     .setOption("legend", {position: "top", textStyle: {color: MUTED}})
     .setOption("hAxis", {textStyle: {color: MUTED}, gridlines: {color: "transparent"}, format: "d MMM"})
-    .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: "#eef0f3"}, baselineColor: "#9ca3af",
+    .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "72%"})
-    .setOption("backgroundColor", "#ffffff")
+    .setOption("backgroundColor", BG)
     .build();
   sh.insertChart(chart);
 }
@@ -300,11 +306,11 @@ function weekChart_(sh, row, col, width, height) {
     .setOption("colors", ["A Tier", "B Tier", "C Tier"].map(n => TIER[n].color))
     .setOption("legend", {position: "top", textStyle: {color: MUTED}})
     .setOption("bar", {groupWidth: "70%"})
-    .setOption("hAxis", {textStyle: {color: MUTED}})
-    .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: "#eef0f3"}, baselineColor: "#9ca3af",
+    .setOption("hAxis", {textStyle: {color: MUTED}, baselineColor: BASE_LINE})
+    .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "70%"})
-    .setOption("backgroundColor", "#ffffff")
+    .setOption("backgroundColor", BG)
     .build();
   sh.insertChart(chart);
 }
@@ -548,6 +554,20 @@ function buildHornspel_(ss) {
 }
 
 // ------------------------------------------------------------------ Parametrar
+// ------------------------------------------------------------------ Spärrar (15/12)
+function buildSparrar_(ss) {
+  const sh = prep_(ss, SPARR_TAB);
+  let row = banner_(sh, "Spärrar", "Varje spärr utvärderad på skuggspelen den stoppade. Negativ ROI = spärren skyddar pengar.");
+  SPORTS.forEach(s => {
+    row = heading_(sh, row, s.name, "Flat 1u per skuggspel. Slog stängning = andel där vårt odds var bättre än stängningen.");
+    row = table_(sh, row, q_(RAW.sparrar, "A:K", "select B,C,D,E,F,G,H,I,J,K where A='" + s.name + "' " +
+      "label H 'Resultat (u)', I 'ROI', J 'CLV', K 'Slog stängn.'"), 10, 16,
+      {2: F.int, 3: F.int, 4: F.int, 5: F.int, 6: F.u, 7: F.spct, 8: F.clv, 9: F.pct}, {results: [6, 7, 8]});
+  });
+  sh.setColumnWidth(2, 150);
+  sh.setColumnWidth(3, 300);
+}
+
 function buildParams_(ss) {
   const sh = prep_(ss, "Parametrar", false);   // radhöjd efter innehåll (långa förklaringar)
   let row = banner_(sh, "Parametrar", "Alla regler per sport – hämtas från de värden boten använder just nu.");
