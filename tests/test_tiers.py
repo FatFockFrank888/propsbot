@@ -103,3 +103,20 @@ def test_tier_stats_csv(tmp_path):
     kurva = rd("tier_kurva.csv")
     assert kurva[0]["A+B"] == "0.0" and kurva[-1]["A+B"] == "1.0" and kurva[-1]["C Tier"] == "0.0"
     assert rd("tier_vecka.csv")[0]["A Tier"] == "2.0"
+
+
+def test_market_off_caps_at_c():
+    """15/12: avstängda marknader blir högst C – inga notiser för t.ex. NBA-returer från skuggspel."""
+    from propsbot.tiers import cfg
+    c = cfg({"nba_play_markets": ["points"], "nba_sides_markets": ["ml"], "sides_markets": ["1x2"],
+             "corners_enabled": False, "football_markets": []})
+    assert classify(bet(), "live", "nba", c)[0] == "A"                          # points är på
+    t, why = classify(bet(marknad="rebounds"), "skugga", "nba", c)
+    assert t == "C" and "avstängd" in why[0]
+    assert classify(bet(marknad="spread", spelare_id="match"), "spel", "nba", c)[0] == "C"
+    assert classify(bet(marknad="ml", spelare_id="match"), "spel", "nba", c)[0] in ("A", "B")
+    assert classify(bet(marknad="corners", spelare_id="hörnor"), "spel", "fotboll", c)[0] == "C"
+    assert classify(bet(marknad="total", spelare_id="match"), "spel", "fotboll", c)[0] == "C"
+    assert classify(bet(marknad="1x2", spelare_id="match"), "spel", "fotboll", c)[0] in ("A", "B")
+    assert classify(bet(marknad="shots_on_target"), "spel", "fotboll", c)[0] == "C"
+    assert classify(bet(marknad="rebounds"), "skugga", "nba", C)[0] == "B"     # utan inställning: på

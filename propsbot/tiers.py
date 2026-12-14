@@ -98,7 +98,33 @@ def cfg(settings: dict) -> dict:
     c = {k: settings.get(k, v) for k, v in DEFAULTS.items()}
     c["_live"] = {k: settings.get(k, v) for k, v in LIVE_KEYS.items()}   # för "varför inte A" (NBA LIVE-kraven)
     c["_krav"] = {k: settings.get(k, v) for k, v in KRAV_KEYS.items()}   # för krav_edge / spela från
+    c["_mk"] = {k: settings[k] for k in MARKET_KEYS if k in settings}       # avstängda marknader (market_off)
     return c
+
+
+# 15/12: marknader som är avstängda för spel får högst C (bokförs och utvärderas, men ingen notis och spelas inte).
+# Utan detta kunde ett skuggspel på en avstängd marknad (t.ex. NBA-returer) bli B Tier och ge notis.
+MARKET_KEYS = ("nba_play_markets", "nba_sides_markets", "sides_markets", "corners_enabled", "football_markets")
+NBA_SIDE_MKS = {"ml", "spread", "game_total"}
+CORNER_MKS = {"corners", "corners_home", "corners_away", "cah"}
+FOOTBALL_SIDE_MKS = {"1x2", "total", "ah"} | CORNER_MKS
+
+
+def market_off(b: dict, sport: str, c: dict) -> str | None:
+    """Skäl om spelets marknad är avstängd i settings, annars None. Saknad nyckel = marknaden är på."""
+    m = c.get("_mk") or {}
+    mk = b.get("marknad")
+    if sport == "nba":
+        key = "nba_sides_markets" if mk in NBA_SIDE_MKS else "nba_play_markets"
+        if key in m and mk not in m[key]:
+            return f"marknaden {MK.get(mk, mk)} är avstängd för spel ({key})"
+        return None
+    if mk in CORNER_MKS and m.get("corners_enabled") is False:
+        return "hörnor är avstängda (corners_enabled)"
+    key = "sides_markets" if mk in FOOTBALL_SIDE_MKS else "football_markets"
+    if key in m and mk not in m[key]:
+        return f"marknaden {MK.get(mk, mk)} är avstängd för spel ({key})"
+    return None
 
 
 def min_odds(p: float, krav_edge: float) -> float:
@@ -229,6 +255,9 @@ def classify(b: dict, src: str, sport: str, c: dict) -> tuple[str | None, list[s
     if e < c["tier_c_min_edge"] or e > c["tier_max_edge"] or not (lo <= o <= hi) or "sharp money mot oss" in s:
         return None, ["klarar inte C"]
     tier = "C"
+    off = market_off(b, sport, c)
+    if off:
+        return tier, [off]
     lo, hi = c["tier_b_odds"]
     if not (lo <= o <= hi):
         why.append(f"odds {o:.2f} utanför B {lo:.2f}–{hi:.2f}")
