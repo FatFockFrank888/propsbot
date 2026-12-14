@@ -114,4 +114,4 @@ Förkastade alternativ:
 - Fas E: designriktning vald 2026-12-15 = **E · Kupongen mörk** (canvas https://claude.ai/artifact/A47d1wVrXYtBbsfo2Lh5nV): djup marin #111A2B, kort #1B2539, orange knappar #FF6A2B, mätare "spela från" grön #3FCB94 och gul #E8A93A, Big Shoulders Display (odds) + Spline Sans. Telegram följer appens tema i Telegram (boten kan inte färga notiser).
 - Telegram-notis: format 2 "med spela från" vald 15/12 (telegram_format).
 - Fas F: webben i tema E och mörkt Sheet-skript med flik Spärrar (e38665047). Nytt Sheet "Propsbot" skapat 2026-12-15: https://docs.google.com/spreadsheets/d/1sYFE78y8Qqh2GGxg9adoROorezy7NYbvENSxIkoqSVg (skriptet installeras en gång för hand).
-- Kvar: F-rest (installera skriptet i nya arket + webb, inkl. Odds Alert-läget i appen), G (live), H (städning), I (utvärdering). Tennis-skuggmodul portas i samband med F/H.
+- Kvar: F-rest (installera skriptet i nya arket), G (live), H (städning), I (utvärdering). Tennis-skuggmodul portas i samband med F/H.
