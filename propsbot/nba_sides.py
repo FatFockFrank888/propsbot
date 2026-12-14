@@ -140,7 +140,7 @@ def label(mk: str, line: float, side: str, home: str, away: str) -> tuple[str, s
 
 
 def _settings(s: dict) -> dict:
-    return dict(s, sides_markets=list(NBA_SIDE_MARKETS),
+    return dict(s, sides_markets=list(s.get("nba_sides_markets", NBA_SIDE_MARKETS)),
                 sides_min_edge=s.get("nba_sides_min_edge", 0.03),
                 sides_max_edge=s.get("nba_sides_max_edge", 0.15),
                 sides_odds_window=s.get("nba_sides_odds_window", [1.40, 6.50]),

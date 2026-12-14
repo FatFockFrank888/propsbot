@@ -215,13 +215,11 @@
   ],
   "nba_play_markets": [
     "points",
-    "rebounds",
     "assists",
     "threes",
     "steals",
     "blocks",
     "pr",
-    "pra",
     "ra",
     "pa"
   ],
@@ -236,16 +234,12 @@
   "football_kelly_scale": 0.5,
   "sides_lineup_gate": false,
   "sides_enabled": true,
-  "fouls_enabled": true,
+  "fouls_enabled": false,
   "sides_live": false,
   "sides_markets": [
     "1x2",
     "total",
-    "ah",
-    "corners",
-    "cah",
-    "corners_home",
-    "corners_away"
+    "ah"
   ],
   "sides_min_edge": 0.03,
   "sides_max_edge": 0.15,
@@ -310,7 +304,7 @@
   "nba_sides_min_pin_limit": 500,
   "nba_sides_blowout_max": 0.4,
   "nba_sides_max_hours": 24,
-  "corners_enabled": true,
+  "corners_enabled": false,
   "corners_min_edge": 0.05,
   "corners_max_edge": 0.25,
   "corners_odds": [
@@ -350,5 +344,12 @@
   "oddspapi_schedule_ttl_h": 24,
   "model_level": "marknad",
   "consensus_margin_auto": true,
-  "parlay_on": false
+  "parlay_on": false,
+  "football_markets": [],
+  "nba_sides_markets": [
+    "ml",
+    "game_total"
+  ],
+  "sides_alt_requires_main": true,
+  "sides_alt_main_min_edge": 0.0
 }

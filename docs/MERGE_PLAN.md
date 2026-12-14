@@ -1,0 +1,105 @@
+# Merge-plan: propsbot + BettMoto → en maskin (utkast 2026-12-14, ej godkänd)
+
+## 1. Vad datan säger
+
+### Propsbot (data-grenen, site/csv, 9 356 avgjorda rader)
+| Mått | Värde |
+|---|---|
+| CLV snitt (alla) | **+3,8 %**, 61 % av spelen slår stängning |
+| ROI (alla, inkl. skugga/test) | +2,0 %, 95 % KI −0,4 % till +4,3 % |
+| Live (Typ=Live) | n=191, +5,6u, ROI +4,1 % (KI −13 % till +22 %) |
+| NBA Spel | n=745, +53,6u, ROI +5,4 %, CLV +4,8 % |
+
+**Slutsats:** "vinnande" bärs av CLV (stabilt positivt över ~9 400 spel), inte av ROI – ROI är ännu inte signifikant skild från 0. Det räcker för att välja propsbot som bas, men inte för att släppa *allt* live.
+
+**Vinnare (behåll/prioritera):** Fotboll 1X2 (n=2030, +4,0 %, CLV +4,7 %), Mål totalt (n=814, +11 %), Sides (+21,5 %), NBA Poäng, Assist, Trepoängare (+10,9 %), B Tier båda sporterna.
+**Förlorare (stäng/skugga):** Fouls-test (−16,8 %), Skott på mål (−33 %), Hörnor (−25 %), NBA PRA (−24,7 %), NBA spread (−40 %), NBA Returer (−5,5 %), **A Tier i båda sporterna** (NBA −19,8 %).
+**Röd flagga:** NBA Steals +30 % ROI men bara 35 % slår stängning → tur, inte edge.
+
+### Alternativa mållinjer
+| Grupp | n | ROI | CLV |
+|---|---|---|---|
+| Standard 2.5 | 315 | +21,7 % | +3,4 % |
+| Alt Över (3.0/3.5/4.5) | 234 | +14,7 % | +6,0 % |
+| Alt Under (1.5/3.0/3.5) | 265 | −6,5 % | +4,2 % |
+| 1.5 Ö/U | 9+9 | för litet | – |
+
+Alt-linjer är inte värdelösa i sig (Ö-sidan har högst CLV), men alt-Under förlorar. Din regel – *alt-linje bara om standardlinjen har värde åt samma håll* – är rimlig och lätt att bygga.
+
+### BettMoto
+- Resultat ur BettMotos fyra Sheets (Översikt = tagna spel, Modell-översikt = alla rekommenderade), läst 2026-12-14:
+
+| Sheet | Tagna (n, ROI) | Rekommenderade (n, ROI) | Props |
+|---|---|---|---|
+| NBA | 3, +196 % | 9, +30,4 % | 0 |
+| NHL | – | 18, +41,4 % | 0 |
+| Fotboll (konsensus) | 12, −2,3 % | 278, +0,7 % (sedan 4/12) | – |
+| Tennis | 0 | 0 | – |
+
+Inga CLV-kolumner i Sheets. **Slutsats:** inget i BettMoto har bevisad edge – urvalen är för små (NBA 9, NHL 18) eller nära noll (fotboll +0,7 % på 278). Propsbots fotboll 1X2 (n=2030, CLV +4,7 %) gör samma jobb bättre. Det bekräftar upplägget: BettMoto bidrar med ramverk, inte modeller.
+- Skuggspel på BettMoto-sajten (fatfockfrank888.github.io/bettmoto, läst 2026-12-14) – modellerna har **negativ CLV**:
+
+| Sport | Avgjorda skuggor | ROI | CLV | Slog stängning |
+|---|---|---|---|---|
+| NBA sidor/totaler | 54 | −23,3 % | −4,5 % | 22 % (18) |
+| NBA-props | 74 | −15,2 % | −6,8 % | 2 % (66) |
+| NHL | 155 | −14,5 % | −2,3 % | 26 % (73) |
+| Tennis | 1 | – | −3,1 % | 0 % (1) |
+
+  Spärrarna fungerar: "Låg edge" (−42 %) och "Matchspärr" (−25 %) i NBA skyddar pengar. Modellerna kalibrerar för högt (väntad träff 47–58 %, faktisk 37–45 %). Tennis följer ändå med i skugga enligt beslut; den får visa CLV under säsongen.
+- **UI att ta med till nya sajten:** sportväljare, flik "Skuggspel" med utvärdering *per spärr/skäl*, kalibreringstabell (väntad mot faktisk träff), "Mina öppna spel", livescore.
+- Ark som pensioneras i fas H (efter godkännande): BettMoto – NBA `1YuQwUC-…`, NHL `1E63gzQ_…`, Fotboll `1QnTGUKt…`, Tennis `1Broiw-t…`.
+- Live i dag: bara NBA moneyline/spreads. Tennis, NHL, NBA-totaler, props, fotboll = skugga (stoppade för att de inte slog marknaden).
+- Styrkan är **ramverket**, inte modellerna.
+
+## 2. Vad vi tar från vardera
+
+| Från propsbot (bas) | Från BettMoto (portas in) |
+|---|---|
+| Hela skanningen (Kambi vs Pinnacle, devig, NBA-/fotbollsmodeller) | Noll-hallucination: saknad data → inget spel |
+| Tier-system, CSV-export, webb-PWA, Sheet via IMPORTDATA | Outlier-källa = datafel (källkontroll) |
+| Live-/oddsvakt, ntfy | **Bevisregel per marknad** (CLV-grind innan live) |
+| ~60 testfiler | Kelly 0,20 + insatstak + avrundningsregel |
+| | Telegram polling + "Ta spelet"-knapp → bokföring |
+| | Hälsolarm (max 1/6 h), dagssammanfattning, resultatbesked |
+| | Två bokföringar: tagna spel vs alla förslag |
+
+**Tennis följer med** (beslut 2026-12-14): den är inte motbevisad, bara obevisad pga uppehåll. Portas in som skuggmodul och går live automatiskt när den klarar bevisregeln (CLV) under säsongen.
+
+Arkiveras: NHL, NBA-totaler, fotbollsmodell (alla i skugga utan bevis).
+
+**Förlorare som tas bort ur propsbot** (beslut 2026-12-14): NBA Returer, NBA spread, NBA PRA, fotboll Skott på mål, Hörnor, Fouls, A Tier-logiken ses över. Fotbollens Sides (+21,5 %) behålls – det är NBA-spreaden (−40 %) som förlorar.
+
+## 3. Valt upplägg
+**Propsbot-repot blir maskinen.** BettMoto-delar portas in som moduler (`propsbot/guard.py`, `propsbot/gate.py`, `propsbot/telegram_bot.py`, `propsbot/health.py`). BettMoto-repot arkiveras (read-only) när allt är verifierat.
+
+Förkastade alternativ:
+- *BettMoto som bas* – dess live-del är smal och resultat saknas; propsbot har bevisad CLV.
+- *Nytt tomt repo* – flyttar fungerande kod i onödan, bryter Sheet/webb-länkar och historik.
+- *Köra båda parallellt med gemensam notis* – löser inte "en maskin", dubbel drift.
+
+## 4. Risker
+- Port av Telegram-polling kan ge dubbla notiser medan båda botarna kör → BettMoto-workflows pausas samma dag som propsbot tar över.
+- Bevisregeln stänger marknader som i dag spelas → färre spel. Det är avsikten.
+- Sheet-byte bryter användarens befintliga vyer → nya Sheet byggs bredvid, gamla raderas först efter godkännande.
+- ~~Dubbletter och felräknade vinster~~ Utrett 2026-12-14, inga verkliga fel: "dubbletterna" var olika spelare i samma match; 35 av 40 "fel" vinster är insatsen avrundad till en decimal i CSV:n (resultatet räknas på exakt insats), 2 är AH-kvartslinjer (halv vinst), 5 är tier-spel där resultatet tas från källspelets odds (±0,05). sammanfattning.csv är korrekt UTF-8; "TrÃ¤ff" uppstår bara om filen läses som Latin-1.
+
+## 5. Byggplan (dina steg 4–10)
+| Fas | Innehåll | Kontroll innan nästa |
+|---|---|---|
+| A | Datastädning: dedup, rätta 41 vinster, hämta BettMoto-ledger | Siffror stämmer mot Sheet |
+| B | Alt-linjeregel + stäng förlorarmarknader (in i skugga) | Tester, torrkörning |
+| C | Porta guard + bevisgrind + Kelly-tak | Tester, torrkörning |
+| D | Telegram-bot (polling, Ta spelet, sammanfattning, hälsolarm) → pausa BettMoto | Testnotis till dig, inga dubletter |
+| E | Design: 3 förslag (webb + Telegram-format + Sheet) | Du väljer |
+| F | Ny Sheet + ny webb enligt valt förslag | Du godkänner |
+| G | Live: alla marknader som klarar bevisregeln | Ditt ja |
+| H | Städning: BettMoto arkiveras, döda moduler, gamla grenar, gamla Sheets | Lista godkänns före radering |
+| I | Utvärdering efter ~2 veckor live | – |
+
+## 6. Förbättringsförslag
+1. Dela på bokföringen: ROI/CLV ska rapporteras **per spelad typ**, aldrig blandat med skugga/test (dagens totalsiffra blandar).
+2. Stäng A Tier eller vänd logiken – högsta tier förlorar i båda sporterna, tyder på överskattad edge (sänk `max_plausible_edge` eller kalibrera).
+3. CLV-grind istället för ROI-grind för live (redan projektregel – automatisera den).
+4. Avveckla överlappande `live.py`/`livewatch.py`/`oddsvakt.py` till en modul.
+5. Telegram-chattid hårdkodat i BettMotos publika Code.gs – flytta till Script Properties.

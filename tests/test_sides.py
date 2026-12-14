@@ -203,3 +203,40 @@ def test_void_and_manual(tmp_path, monkeypatch):
 def test_repo_manual_file_parses():
     assert sides.manual_scores()["k1029826151"] == (1, 0)
     assert sides.manual_scores()["k1029469540"][0] == "void"
+
+
+def test_alt_line_needs_main_line_value(tmp_path):
+    """14/12: alternativ linje (U1.5, Ö4.5) spelas bara om huvudlinjen har värde åt samma håll."""
+    alt_k, main_k = ("total", 3.5, "over"), ("total", 2.5, "over")
+    pin = {alt_k: (0.36, 20000, True), main_k: (0.50, 20000, False)}
+    # huvudlinjen utan värde (1.90 x 0.50 = -5 %) -> alt-linjen spärras trots +8 % edge
+    r, _ = _eval({alt_k: 3.00, main_k: 1.90}, pin, tmp_path)
+    assert any("huvudlinjen saknar värde" in x for x in r[alt_k]["reasons"])
+    # huvudlinjen med värde (2.06 x 0.50 = +3 %) -> spärren släpper
+    r, _ = _eval({alt_k: 3.00, main_k: 2.06}, pin, tmp_path)
+    assert not any("huvudlinjen" in x for x in r[alt_k]["reasons"])
+    # huvudlinjen saknas hos Kambi -> spärras (värdet kan inte bekräftas)
+    r, _ = _eval({alt_k: 3.00}, pin, tmp_path)
+    assert any("huvudlinjen saknar värde" in x for x in r[alt_k]["reasons"])
+    # värde på motsatt sida räknas inte
+    under = ("total", 2.5, "under")
+    pin2 = {**pin, under: (0.50, 20000, False)}
+    r, _ = _eval({alt_k: 3.00, main_k: 1.90, under: 2.20}, pin2, tmp_path)
+    assert any("huvudlinjen saknar värde" in x for x in r[alt_k]["reasons"])
+    # orimlig edge på huvudlinjen (2.40 x 0.50 = +20 % > tak 10 %) låser inte upp alt-linjen
+    r, _ = _eval({alt_k: 3.00, main_k: 2.40}, pin, tmp_path)
+    assert any("huvudlinjen saknar värde" in x for x in r[alt_k]["reasons"])
+
+
+def test_alt_line_rule_can_be_turned_off(tmp_path):
+    alt_k = ("total", 3.5, "over")
+    h = sides.History(tmp_path / "h.json")
+    x = sides.evaluate(EVD, {"unibet": {alt_k: 3.00}}, {alt_k: (0.36, 20000, True)},
+                       dict(S, sides_alt_requires_main=False), h, 0, {"unibet"})[0]
+    assert not any("huvudlinjen" in r for r in x["reasons"])
+
+
+def test_nba_sides_markets_setting():
+    from propsbot import nba_sides
+    assert "spread" not in nba_sides._settings({"nba_sides_markets": ["ml", "game_total"]})["sides_markets"]
+    assert "spread" in nba_sides._settings({})["sides_markets"]

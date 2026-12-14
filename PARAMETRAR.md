@@ -37,12 +37,12 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 
 | Parameter | Värde | Förklaring |
 |---|---|---|
-| Hörnmodell (test) | på | Bara bokföring (bokforing_hornor_test.json), ingen notis, inte i A/B/C. Underlag: football-data.co.uk (hörnor per match, 17 ligor, innevarande + förra säsongen). Väntade hörnor = marknadens förväntan ur Pinnacles 1X2 och mål 2,5 × lagens egna hörnor utöver oddsen (vikt 0,5, halveringstid 120 d, krympning 6 matcher), negativ binomial per lag. Holdout 45 d: Brier 0,2227 mot 0,2258 (bara lagdata). |
+| Hörnmodell (test) | **av** (14/12: hörnor −25 % på 81, hörn-test −3,4 % på 290) | Bara bokföring (bokforing_hornor_test.json), ingen notis, inte i A/B/C. Underlag: football-data.co.uk (hörnor per match, 17 ligor, innevarande + förra säsongen). Väntade hörnor = marknadens förväntan ur Pinnacles 1X2 och mål 2,5 × lagens egna hörnor utöver oddsen (vikt 0,5, halveringstid 120 d, krympning 6 matcher), negativ binomial per lag. Holdout 45 d: Brier 0,2227 mot 0,2258 (bara lagdata). |
 | Hörnmodell: testspel | edge 5 %–25 % mot modellen, odds 1,40–6,50, ett per match | Unibets hörnor totalt, lagens hörnor och hörnhandikapp. Kambis pris utan marginal sparas (p_marknad) för att mäta modellen mot marknaden. |
 | Status | bara datainsamling (inga notiser) | football_live i settings.json. Pausat 2026-11-07 (on hold) tills vi hittar en skarp källa för fotbollsprops – Kambis marginal ~20 % och ingen referens. Påslaget 2026-11-04. Spelen är regelspelen (alla gemensamma krav); risktak: högst 10u per spel och 5 % per match. |
 | LIVE: insats | styrka 1–10u × 0.5, högst 10u per spel | Insatsen följer styrkan som i NBA, men i halv storlek eftersom fotbollen saknar historik med edge och CLV. Går automatiskt upp till full skala när 50 spel med stängning visar positiv CLV (t-gräns som tål upprepad prövning, se nedan), med en notis. |
 | Automatisk uppgradering | 50 spel, CLV > 0, t ≥ ~3,7 vid 50 spel (~3,0 vid 500) | Gränsen är tidsoberoende (Robbins, α 0.1 delat på 2 marknader): en marknad utan verklig CLV uppgraderas inte av slump fast den prövas vid varje skanning. Prövas vid varje skanning för fotbollsprops (halv -> full insats) och sides/totals (data -> LIVE med notiser, insats 1–10u efter styrkan). Vänder CLV till negativt över minst 30 spel går marknaden tillbaka till försiktigt läge. |
-| Marknader som spelas | shots_on_target | Övriga marknader används bara för att mäta Kambis marginal. |
+| Marknader som spelas | inga (`football_markets: []`, 14/12: skott på mål −33 % på 103) | Övriga marknader används bara för att mäta Kambis marginal. |
 | Edgekrav per marknad (före gemensamt krav) | shots 2 %, shots_on_target 2 %, goal 4 %, assist 4 % | Gemensamma kravet 6 % gäller ovanpå. |
 | Utan Pinnacle/tvåsidig källa | +3 % edge, minst 3 källor |  |
 | Försiktig skottmarginal | k ≥ 1.2 | Edgen måste hålla även med en försiktig marginal, annars skuggspel. |
@@ -58,9 +58,10 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 | Max odds-ålder | 180 s |  |
 | Max avvikelse från konsensus | 18 % |  |
 | Ligor | 35 st | England / Premier League, England / The Championship, England / Championship, Spain / La Liga, Spain / LaLiga, Germany / Bundesliga, Germany / 2. Bundesliga, Italy / Serie A, Italy / Serie B, France / Ligue 1, France / Ligue 2, Netherlands / Eredivisie, Portugal / Liga Portugal, Portugal / Primeira Liga, Belgium / Pro League, Belgium / Jupiler, Scotland / Premiership, Turkey / Süper Lig, Turkey / Super Lig, Denmark / Superliga, Norway / Eliteserien, Sweden / Allsvenskan, Austria / Bundesliga, Switzerland / Super League, Greece / Super League, USA / MLS, Brazil / Serie A, Argentina / Liga Profesional, Champions League, Europa League, Conference League, Australia / A-League, Brazil / Brasileirao, Brazil / Copa do Brasil, Mexico / Liga MX |
-| Fouls (test) | på, minst 5 % edge | Egen modell (ESPN), domarfaktor ±15 %. Bara datainsamling. |
+| Fouls (test) | **av** (14/12: −16,8 % på 97) | Egen modell (ESPN), domarfaktor ±15 %. Bara datainsamling. |
 | Sides/totals: status | datainsamling (inga notiser) | 1X2, mål över/under och asiatiskt handikapp hos Kambi mot Pinnacle utan marginal (start 5/11). LIVE slås på när ca 50 spel visar att vi slår Pinnacles stängning. |
-| Sides/totals: marknader | 1x2, total, ah, corners, cah, corners_home, corners_away | 1X2, mål över/under och asiatiskt handikapp – halvlinjer (x,5) och asiatiska linjer: hela (push = insatsen tillbaka) och kvarts (halva insatsen på var närliggande linje). 90 minuter + tillägg. |
+| Sides/totals: marknader | 1x2, total, ah (hörnor bort 14/12) | 1X2, mål över/under och asiatiskt handikapp – halvlinjer (x,5) och asiatiska linjer: hela (push = insatsen tillbaka) och kvarts (halva insatsen på var närliggande linje). 90 minuter + tillägg. |
+| Alternativa linjer | kräver värde på huvudlinjen (`sides_alt_requires_main`, edge > `sides_alt_main_min_edge` 0 %) | 14/12: en alternativ linje (t.ex. under 1,5 eller över 4,5 mål) spelas bara om Pinnacles huvudlinje har värde hos Kambi åt samma håll (samma sida/lag). Saknas huvudlinjen hos Kambi spärras den. Underlag: alt-under −6,5 % (265 spel) mot huvudlinjen 2,5 +21,7 % (315). Gäller även NBA sides. Spärrade linjer bokförs som skugga. |
 | Startelvor (props) | krävs | Används när den finns: har ESPN matchen är props spelbara först när båda elvorna är kända (ca 1 h före avspark, senast 55 min före) och spelaren måste starta. Saknar ESPN matchen (mindre ligor) bortser vi från startelvan. |
 | Startelvor (sides/totals) | väntar inte | Av sedan 7/11: Pinnacle prisar redan in laguppställningar och nyheter. Spärren stoppade 138 skuggspel som slog Pinnacles stängning med +2 pe i snitt. Startelvan syns ändå i loggen och sharp money-spärren gäller. |
 | Skarpa referenser (sides) | Pinnacle + Smarkets (börs) | Smarkets öppna API: köp/sälj-mitten när spreaden är högst 4 pe. Finns båda är facit snittet och Smarkets måste också visa värde. Hörnor – total, lagtotal och handikapp (Kambis 3-vägs = tvåvägs halvlinjer) – jämförs bara mot Smarkets (Pinnacle saknar dem), mot det försiktiga priset (mitten minus halva spreaden) och med +1 % extra edge; ett hörnspel och ett målspel per match; rättas mot ESPN:s matchprotokoll. Spelarprops, fouls och målskytt hos Smarkets saknar likviditet – används inte. |
@@ -79,6 +80,7 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 |---|---|---|
 | Status | LIVE (notiser) |  |
 | LIVE: edgekrav per marknad | points 7 %, threes 7 %, assists 7 %, rebounds 7 %, steals 7 %, blocks 7 %, pr 7 %, pra 7 %, ra 7 %, pa 7 % | Marknader som saknas här (steals, blocks, PRA …) spelas inte live. |
+| Marknader som får bli spel | points, assists, threes, steals, blocks, pr, ra, pa (`nba_play_markets`) | 14/12: returer (−5,5 % på 1 117) och PRA (−24,7 % på 121) bort – bokförs bara som skugga, så de kan släppas igen om CLV visar värde. |
 | LIVE: högsta edge | 20 % | Större edge slog inte stängningen i datan (oftast fel i linje/modell). |
 | LIVE: modellen | får inte säga emot (modellens edge ≥ 5 % om den har en rad); krävs för  | 12/11, 1 378 spel: assist/returer/trepoängare utan modellrad slog stängningen med +2,8 pe (t 11,6); poäng över utan modellens stöd gav −18 %. Spel med modellens stöd väljs först. |
 | LIVE: jämförelsekällor | minst 2, varav Pinnacle | Pinnacle, Kalshi, DraftKings (via ESPN), SportsGameOdds, The Odds API |
@@ -90,7 +92,7 @@ Genereras från de värden boten använder (`python -m propsbot parametrar`).
 | Brier modell / marknad | visas under Resultat | Mäter om modellen slår marknadens egen sannolikhet på avgjorda spel (lägre = bättre). |
 | Matcher | inom 30 h, max 15 |  |
 | US-bolag via The Odds API | 40–240 min före start | Andel av krediterna: 60 %. |
-| Sides/totals | på – moneyline, spread, totala poäng mot Pinnacle | Hela matchen inkl. förlängning. Pinnacle utan marginal är facit; samma regler som fotbollens sides (insatsgräns, alternativ linje +1 % edge, oddsfall, sharp money, ett spel per match). Inga extra anrop: priserna finns i props-svaren. |
+| Sides/totals | på – moneyline, totala poäng (`nba_sides_markets`; spread bort 14/12: −40 % på 83) mot Pinnacle | Hela matchen inkl. förlängning. Pinnacle utan marginal är facit; samma regler som fotbollens sides (insatsgräns, alternativ linje +1 % edge, oddsfall, sharp money, ett spel per match). Inga extra anrop: priserna finns i props-svaren. |
 | Sides/totals: edge | 3 %–15 % | Under = skuggspel (från 1 %). Över = nästan alltid gammal linje eller nyhet. |
 | Sides/totals: oddsram | 1,40–6,50 | Nivåerna (A/B/C) har sina egna oddsramar ovanpå. |
 | Sides/totals: utklassning | över på totalen stoppas vid risk > 40 % | P(/marginal/ > 15) ur Pinnacles spread (marginal ~ Normal(spread, 12,5)). 40 % ≈ spread 11,5: tempot går ner och startarna sätter sig. |

@@ -116,6 +116,10 @@ DEFAULT_SETTINGS = {
     "sides_min_edge": 0.03,
     "sides_max_edge": 0.15,
     "sides_alt_extra_edge": 0.01,
+    # 14/12: alternativ linje (t.ex. U1.5, Ö4.5) bara om huvudlinjen har edge > golvet åt samma håll
+    "sides_alt_requires_main": True,
+    "sides_alt_main_min_edge": 0.0,
+    "nba_sides_markets": ["ml", "spread", "game_total"],
     "sides_odds_window": [1.4, 6.0],
     "sides_min_pin_limit": 500,
     "sides_max_hours": 24,

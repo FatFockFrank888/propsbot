@@ -198,6 +198,25 @@ def label(mk: str, line: float, side: str, home: str, away: str) -> tuple[str, s
     return team, f"handikapp {line:+g}".replace("+-", "-")
 
 
+def _main_edges(keys, kambi_by_book: dict, pin: dict, playable: set[str], max_edge: float = 0.15) -> dict:
+    """{(marknad, sida): bästa edge på Pinnacles huvudlinje} – facit för alternativa linjer.
+    En alternativ linje (t.ex. under 1.5 / över 4.5) spelas bara om huvudlinjen har värde åt samma håll."""
+    out: dict = {}
+    for key in keys:
+        ref = pin.get(key)
+        if not ref or ref[2]:
+            continue
+        offers = [v[key] for b, v in kambi_by_book.items() if key in v and b in playable]
+        if not offers:
+            continue
+        e = ref[0] * max(offers) - 1
+        if e > max_edge:          # orimlig edge = gammal linje/nyhet – låser inte upp alt-linjer
+            continue
+        k = (key[0], key[2])
+        out[k] = max(out.get(k, e), e)
+    return out
+
+
 def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, now: float,
              playable: set[str], wait_reason: str | None = None, smk: dict | None = None) -> list[dict]:
     """Alla Kambi-linjer som Pinnacle också har, med edge och regelbeslut.
@@ -205,6 +224,7 @@ def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, 
     out = []
     keys = set().union(*[set(v) for v in kambi_by_book.values()]) if kambi_by_book else set()
     lo, hi = s.get("sides_odds_window", [1.40, 6.00])
+    main_edge = _main_edges(keys, kambi_by_book, pin, playable, s.get("sides_max_edge", 0.15))
     for key in keys:
         if key[0] not in s.get("sides_markets", MARKETS):
             continue
@@ -238,6 +258,11 @@ def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, 
         if edge < need:
             reasons.append(f"edge {edge:.1%} < {need:.0%}" + (" (alternativ linje)" if alt else "")
                            + (f" (Pinnacles gräns {lim:.0f})" if low else ""))
+        if alt and not single and s.get("sides_alt_requires_main", True):
+            me = main_edge.get((mk, side))
+            if me is None or me <= s.get("sides_alt_main_min_edge", 0.0):
+                reasons.append("alternativ linje: huvudlinjen saknar värde åt samma håll"
+                               + ("" if me is None else f" ({me:+.1%})"))
         if edge > s.get("sides_max_edge", 0.15):
             reasons.append(f"edge {edge:.1%} orimlig (> {s.get('sides_max_edge', 0.10):.0%}) – gammal linje eller nyhet")
         if not (lo <= odds <= hi):

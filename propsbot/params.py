@@ -114,7 +114,7 @@ def all_params(settings_path: Path) -> dict:
          "Gränsen är tidsoberoende (Robbins, α " + f"{s.get('graduation_alpha', 0.10):g}" + " delat på 2 marknader): en marknad utan verklig CLV "
          "uppgraderas inte av slump fast den prövas vid varje skanning. Prövas vid varje skanning för fotbollsprops (halv -> full insats) och sides/totals (data -> LIVE med notiser, insats 1–10u efter styrkan). "
          "Vänder CLV till negativt över minst 30 spel går marknaden tillbaka till försiktigt läge."),
-        ("Marknader som spelas", ", ".join(s.get("football_markets", ["shots_on_target"])),
+        ("Marknader som spelas", ", ".join(s.get("football_markets", ["shots_on_target"])) or "inga (skott på mål stängt 14/12: −33 % på 103 spel)",
          "Övriga marknader används bara för att mäta Kambis marginal."),
         ("Edgekrav per marknad (före gemensamt krav)", ", ".join(f"{k} {_pct(v)}" for k, v in dc.min_edge_by_market.items()),
          f"Gemensamma kravet {_pct(s.get('min_edge_all', 0.06))} gäller ovanpå."),
@@ -168,6 +168,11 @@ def all_params(settings_path: Path) -> dict:
         ("Sides/totals: edgekrav", f"{_pct(s.get('sides_min_edge', 0.03))} (alternativ Pinnacle-linje +{_pct(s.get('sides_alt_extra_edge', 0.01))})",
          "Lägre än 5 % eftersom referensen är Pinnacles huvudlinje (skarpast i världen): mot den är 3 % en verklig edge. "
          f"{_pct(s.get('sides_shadow_min_edge', 0.01))}–{_pct(s.get('sides_min_edge', 0.03))} bokförs som Sides-skugga för att mäta nivån."),
+        ("Alternativa linjer", ("kräver värde på huvudlinjen" if s.get("sides_alt_requires_main", True) else "fria")
+         + f" (edge > {_pct(s.get('sides_alt_main_min_edge', 0.0))})",
+         "14/12: en alternativ linje (t.ex. under 1,5 eller över 4,5 mål) spelas bara om Pinnacles huvudlinje har värde "
+         "hos Kambi åt samma håll (samma sida/lag). Saknas huvudlinjen hos Kambi spärras den. Underlag: alt-under −6,5 % "
+         "(265 spel) mot huvudlinjen 2,5 +21,7 % (315). Spärrade linjer bokförs som skugga."),
         ("Sides/totals: högsta edge", _pct(s.get("sides_max_edge", 0.15)),
          "Större edge mot Pinnacle = nästan alltid gammal linje, nyhet (uppställning/skada) eller fel match. Bokförs som skugga."),
         ("Sides/totals: oddsram", _odds(so_lo, so_hi), "Bredare än props uppåt så att oavgjort och små skrällar kommer med."),
@@ -216,7 +221,8 @@ def all_params(settings_path: Path) -> dict:
         ("Matcher", f"inom {s.get('nba_hours_ahead', 30)} h, max {s.get('nba_max_events', 15)}", ""),
         ("US-bolag via The Odds API", f"{s.get('nba_us_fetch_window', [40, 240])[0]}–{s.get('nba_us_fetch_window', [40, 240])[1]} min före start",
          f"Andel av krediterna: {_pct(s.get('oddsapi_share_nba', 0.6))}."),
-        ("Sides/totals", ("på" if s.get("nba_sides_enabled", True) else "av") + " – moneyline, spread, totala poäng mot Pinnacle",
+        ("Sides/totals", ("på" if s.get("nba_sides_enabled", True) else "av") + " – " + ", ".join({"ml": "moneyline", "spread": "spread", "game_total": "totala poäng"}.get(m, m)
+                       for m in s.get("nba_sides_markets", ["ml", "spread", "game_total"])) + " mot Pinnacle",
          "Hela matchen inkl. förlängning. Pinnacle utan marginal är facit; samma regler som fotbollens sides (insatsgräns, "
          "alternativ linje +1 % edge, oddsfall, sharp money, ett spel per match). Inga extra anrop: priserna finns i props-svaren."),
         ("Sides/totals: edge", f"{_pct(s.get('nba_sides_min_edge', 0.03))}–{_pct(s.get('nba_sides_max_edge', 0.15))}",
