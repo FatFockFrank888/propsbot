@@ -50,7 +50,7 @@ def configure(settings: dict) -> None:
 
 
 def send_telegram(chat_id, title: str, message: str, priority: int = 4, click: str | None = None,
-                  link: tuple | None = None) -> bool:
+                  link: tuple | None = None, buttons: list | None = None) -> bool:
     import html
     import os
     token = os.environ.get("TELEGRAM_TOKEN")
@@ -62,8 +62,9 @@ def send_telegram(chat_id, title: str, message: str, priority: int = 4, click: s
     body = {"chat_id": chat_id, "text": f"<b>{html.escape(title)}</b>\n{html.escape(message)}", "parse_mode": "HTML",
             "disable_web_page_preview": True, "disable_notification": priority <= 2}
     btns = ([{"text": "Öppna", "url": click}] if click else []) + ([{"text": link[0], "url": link[1]}] if link else [])
-    if btns:
-        body["reply_markup"] = {"inline_keyboard": [btns]}
+    rows = ([list(buttons)] if buttons else []) + ([btns] if btns else [])   # 14/12: "Ta spelet" överst
+    if rows:
+        body["reply_markup"] = {"inline_keyboard": rows}
     req = urllib.request.Request(f"{TG}/bot{token}/sendMessage", data=json.dumps(body).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json"})
     ok = False
@@ -99,13 +100,14 @@ def new_topic() -> str:
 
 
 def send(topic: str, title: str, message: str, priority: int = 4, tags: str = "soccer", click: str | None = None,
-         link: tuple | None = None) -> bool:
+         link: tuple | None = None, tg_buttons: list | None = None) -> bool:
     if not topic:
         return False
     if link and link[1] not in message:   # länken i texten: pushförhandsvisningen visar inga knappar
         message = f"{message}\n{link[0]}: {link[1]}"
     tg = TG_ROUTE.get(topic)
-    tg_ok = (send_telegram(tg, title, message, priority, click, **({"link": link} if link else {})) if tg else False)
+    tg_ok = (send_telegram(tg, title, message, priority, click, **({"link": link} if link else {}),
+                           **({"buttons": tg_buttons} if tg_buttons else {})) if tg else False)
     if TG_ONLY and tg:
         return tg_ok
     # ntfy tar emot JSON på rot-URL:en; då fungerar å, ä, ö även i rubriken.

@@ -343,6 +343,11 @@ def run(root: Path, settings: dict, log=print, now: float | None = None) -> dict
         tiers = {}
     msgs = poll(topic) if topic else []
     SENASTE[:] = msgs
+    try:   # 14/12: "Ta spelet"-knappen i Telegram – samma bokföring som klicket på sidan
+        from .telegram_bot import poll_taken
+        msgs = msgs + poll_taken(root, settings, tiers, log)
+    except Exception as e:  # noqa: BLE001 – får aldrig stoppa skanningen
+        log(f"Mina spel: Telegram-knappar fel {type(e).__name__}: {e}")
     n_new = apply_messages(book, msgs, tiers, now)
     n_set = settle(book, root, now)
     for b in book.bets.values():   # ESPN-matchen (för livescore på sidan och bevakningen)
@@ -351,6 +356,11 @@ def run(root: Path, settings: dict, log=print, now: float | None = None) -> dict
             if ev:
                 b["espn"] = list(ev)
     book.save()
+    try:   # Telegram-trycken kvitteras först nu, när bokföringen är sparad
+        from .telegram_bot import confirm_taken
+        confirm_taken(root, book.bets, tiers)
+    except Exception as e:  # noqa: BLE001
+        log(f"Mina spel: Telegram-kvitton fel {type(e).__name__}: {e}")
     site = root / "site"
     site.mkdir(parents=True, exist_ok=True)
     from .ledger import rensa_nan

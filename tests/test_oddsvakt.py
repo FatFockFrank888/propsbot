@@ -8,7 +8,8 @@ from propsbot import oddsvakt as ov
 NOW = time.time()
 KO = NOW + 6 * 3600
 S = {"kambi_offerings": {"ubse": "unibet", "svenskaspel": "svenskaspel"}, "tier_b_min_edge": 0.05,
-     "oddsvakt_bekrafta": 2, "oddsvakt_cooldown_s": 600, "site_url": "https://x/"}
+     "oddsvakt_bekrafta": 2, "oddsvakt_cooldown_s": 600, "site_url": "https://x/",
+     "oddsvakt_notify_kinds": ["up", "gone"]}   # logiken testas med båda; standard är bara "up" (14/12)
 
 NBA_BET = {"ident": "nba|nba111|gui santos", "sport": "nba", "tier": "B", "notis": True, "status": "öppen",
            "match_id": "nba111", "match": "Golden State Warriors – Boston Celtics", "hemma": "Golden State Warriors",
@@ -310,3 +311,15 @@ def test_prop_with_sharp_below_model_p_no_false_gone(tmp_path):
     v.step(NOW + 200)
     v.step(NOW + 230)
     assert len(sent) == 1 and sent[0][0].startswith("ODDS ALERT ❌")
+
+
+def test_gone_is_silent_by_default(tmp_path):
+    """14/12: ingen push när spelet inte längre är spelbart – bara loggen (och appen)."""
+    v = ov.Vakt(tmp_path, {k: x for k, x in S.items() if k != "oddsvakt_notify_kinds"},
+                send=lambda *a: SENT.append(a) or True, fetch=lambda *a: None, log=lambda *_: None)
+    SENT.clear()
+    w = {"b": {"ident": "x", "match": "A – B", "spelare": "A", "odds": 2.0}, "min": 2.0, "bolag": "paf", "typ": "niva"}
+    assert v.alert("gone", w, 1.8) is True and SENT == []
+
+
+SENT: list = []

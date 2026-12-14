@@ -72,6 +72,7 @@ DEFAULTS = {
     "oddsvakt_on": True,
     "oddsvakt_poll_s": 30,
     "oddsvakt_cooldown_s": 600,
+    "oddsvakt_notify_kinds": ["up"],   # 14/12: bara "tillbaka" plingar; "gone" (inte spelbart längre) loggas bara
     "oddsvakt_bekrafta": 2,
     "oddsvakt_omlas_s": 600,          # läs om läget (tiers.json m.m.) och spara till datagrenen
     "oddsvakt_mina_s": 60,            # läs nya klick/bevakningar från ntfy
@@ -427,6 +428,10 @@ class Vakt:
         title, msg = alert_text(kind, w, odds)
         click = self.s.get("site_url", SITE_URL) + "#ta=" + quote(w["b"].get("ident") or "", safe="")
         prio = PRIO_UP if kind == "up" else PRIO_GONE
+        if kind not in self.c.get("oddsvakt_notify_kinds", ["up"]):
+            # 14/12: inga push-notiser om att ett spel inte längre är spelbart – läget syns i appen
+            self.log(f"(ingen notis, {kind}): {title} | {msg}")
+            return True
         self.log(f"NOTIS: {title} | {msg}")
         if self._send is not None:
             return bool(self._send(title, msg, prio, click))

@@ -488,9 +488,11 @@ def notify_a(root: Path, bets: list[dict], settings: dict, log=print) -> int:
         click = settings.get("site_url", "https://fatfockfrank888.github.io/propsbot/") + "#ta=" + quote(b["ident"], safe="")
         from .msg import unibet_url
         _ub = unibet_url(b.get("match_id"), b.get("bolag"))
+        from .telegram_bot import take_button
+        tgb = [take_button(b["ident"])] if settings.get("telegram_take_button", True) else None
         if send(topic, title, msg, priority=5 if b["units"] >= 3 else 4 if b["tier"] == "A" else 3, click=click,
                 tags="basketball" if b["sport"] == "nba" else "soccer",
-                link=("Hos Unibet", _ub) if _ub else None):
+                link=("Hos Unibet", _ub) if _ub else None, tg_buttons=tgb):
             b["notis"] = True
             sent += 1
     log(f"Tiers: {sent} notiser skickade")

@@ -105,6 +105,16 @@ def _cleanup(root: Path) -> None:
             f.unlink()
 
 
+def _health(key: str, text: str, settings_path: Path) -> None:
+    """14/12 (från BettMoto): systemfel till Telegram, samma fel högst var 6:e timme."""
+    try:
+        from .scan import load_settings
+        from .telegram_bot import alert
+        alert(_state_root(), load_settings(settings_path), key, text)
+    except Exception as e:  # noqa: BLE001 – larmet får aldrig stoppa körningen
+        print(f"Hälsolarm: fel {type(e).__name__}: {e}")
+
+
 def cmd_free(args) -> None:
     from .free_scan import scan_once
     from .scan import format_scan
@@ -125,11 +135,13 @@ def cmd_free(args) -> None:
     except Exception as e:
         print(f"Fotboll: fel {type(e).__name__}: {e}")
         traceback.print_exc()
+        _health("fotboll", f"fotbollsskanningen kraschade: {type(e).__name__}: {e}", Path(args.settings))
     try:
         run_nba(_state_root(), Path(args.settings))
     except Exception as e:
         print(f"NBA: fel {type(e).__name__}: {e}")
         traceback.print_exc()
+        _health("nba", f"NBA-skanningen kraschade: {type(e).__name__}: {e}", Path(args.settings))
     try:   # A/B/C Tier (ersätter Official Bets): klassning, flat 1–3u, rättning, notis bara för A
         from .scan import load_settings as _ls_t
         from .tiers import run as tiers_run
@@ -138,9 +150,12 @@ def cmd_free(args) -> None:
             tiers_run(_state_root(), _st, notify=bool(_st.get("ntfy_topic")) and _st.get("live_enabled", True))
         from .mina import run as mina_run   # spelen du tagit: klick från sidan, rättning på ditt odds, livestart
         mina_run(_state_root(), _st)
+        from .telegram_bot import daily_summary   # 14/12: en sammanfattning per dag (telegram_summary_hour)
+        daily_summary(_state_root(), _st)
     except Exception as e:  # noqa: BLE001 – får aldrig stoppa körningen
         print(f"Tiers: fel {type(e).__name__}: {e}")
         traceback.print_exc()
+        _health("tiers", f"tiers/mina spel kraschade: {type(e).__name__}: {e}", Path(args.settings))
     try:   # Odds Alert: flagga för bevaka.yml att starta oddsvakten (oddsvakt.yml)
         from .mina import SENASTE
         from .oddsvakt import write_start_flag
