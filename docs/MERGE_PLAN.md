@@ -103,3 +103,12 @@ Förkastade alternativ:
 3. CLV-grind istället för ROI-grind för live (redan projektregel – automatisera den).
 4. Avveckla överlappande `live.py`/`livewatch.py`/`oddsvakt.py` till en modul.
 5. Telegram-chattid hårdkodat i BettMotos publika Code.gs – flytta till Script Properties.
+
+## 7. Status (2026-12-14)
+- Fas A klar: inga verkliga datafel i propsbots bokföring.
+- Fas B klar (5fc2041f1): alt-linjeregel, förlorarmarknader stängda.
+- Fas C klar (89af2c12a): matchspärr, källor oense, avvikande pris, sparrar.csv. Edgegolv fotbollssides 3 % -> 2 % (ccc932848).
+- Fas D klar (ec3d4c3da): Telegram Ta spelet, dagssammanfattning, hälsolarm, inga GONE-pushar.
+- BettMotos sex GitHub-workflows avstängda (disable, ej borttagna) 2026-12-14. Återstart: `gh workflow enable <id>` i bettmoto-repot.
+  Apps Script-tickarna i BettMotos ark triggar fortfarande repository_dispatch men startar inget; stängs i fas H.
+- Kvar: E (designförslag), F (ny Sheet + webb, inkl. Odds Alert-läget i appen), G (live), H (städning), I (utvärdering). Tennis-skuggmodul portas i samband med F/H.
