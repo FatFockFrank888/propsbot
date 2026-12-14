@@ -98,6 +98,41 @@ def format_bet(b: dict, *, tier: str, sport: str, who: str, spel: str, liga: str
     return title, "\n".join(lines)
 
 
+def kickoff_short(ts: float, now: float | None = None) -> str:
+    """'00:00' om avspark inom 24 h, annars 'tis 15/12 00:00' (svensk tid)."""
+    import time as _t
+    t = datetime.fromtimestamp(ts, timezone.utc).astimezone(STHLM)
+    if 0 <= ts - (now or _t.time()) < 24 * 3600:
+        return f"{t:%H:%M}"
+    return f"{DAG[t.weekday()]} {t.day}/{t.month} {t:%H:%M}"
+
+
+def format_bet_short(b: dict, *, tier: str, who: str, spel: str, units_txt: str = "",
+                     now: float | None = None) -> tuple[str, str]:
+    """Notisformat 2 (vald 15/12): kort, med spela från.
+    B · Julius Randle poäng över 21,5
+    1,89 hos Paf · 3u · edge 8,7 %
+    Spela från 1,83 (rum +3,3 %)
+    Pistons – Nets 00:00"""
+    title = f"{tier} · {who} {spel}" if tier else f"{who} {spel}"
+    ins = f"{b['stake_kr']:.0f} kr" if b.get("stake_kr") is not None else units_txt
+    first = [f"{sv(b['odds'])} hos {str(b.get('bolag') or '').capitalize()}"]
+    if ins:
+        first.append(ins)
+    if b.get("edge") is not None:
+        first.append(f"edge {pct(b['edge'])}")
+    lines = [" · ".join(first)]
+    if b.get("spela_fran"):
+        sf = f"Spela från {sv(b['spela_fran'])}"
+        if b.get("rum") is not None:
+            sf += f" (rum {b['rum'] * 100:+.1f} %)".replace(".", ",")
+            if b["rum"] < 0.01:
+                sf += " ⚠️ snävt"
+        lines.append(sf)
+    lines.append(f"{b['match']} {kickoff_short(b['avspark'], now)}" if b.get("avspark") else str(b.get("match") or ""))
+    return title, "\n".join(lines)
+
+
 def build_motiv(b: dict) -> dict:
     """Strukturerad, verifierbar motivering ur spelets egna fält (24/11). Maskinläsbar och visningsvänlig."""
     p, o = b.get("sannolikhet"), b.get("odds")

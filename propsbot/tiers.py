@@ -480,10 +480,14 @@ def notify_a(root: Path, bets: list[dict], settings: dict, log=print) -> int:
                                      f"{'under' if b.get('sida') == 'under' else 'över'} {b['linje']:g}")
         who = b["spelare"] if b.get("spelare_id") not in ("match", "hörnor") else b["match"]
         up = f" (uppgraderad från {b['uppgraderad_fran']})" if b.get("uppgraderad_fran") else ""
-        from .msg import format_bet, kickoff_sv
-        title, msg = format_bet(b, tier=b["tier"], sport=b["sport"], who=who, spel=txt, liga=b.get("liga") or "",
-                                ko_text=kickoff_sv(b["avspark"]), units_txt=units_text(b["units"]),
-                                unit_pct=b["unit_pct"], upg=up.strip())
+        from .msg import format_bet, format_bet_short, kickoff_sv
+        if settings.get("telegram_format", "spela_fran") == "spela_fran":   # 15/12: kort notis med spela från
+            title, msg = format_bet_short(b, tier=b["tier"], who=who, spel=txt,
+                                          units_txt=f"{b['units']:g}u".replace(".", ","))
+        else:
+            title, msg = format_bet(b, tier=b["tier"], sport=b["sport"], who=who, spel=txt, liga=b.get("liga") or "",
+                                    ko_text=kickoff_sv(b["avspark"]), units_txt=units_text(b["units"]),
+                                    unit_pct=b["unit_pct"], upg=up.strip())
         from urllib.parse import quote
         click = settings.get("site_url", "https://fatfockfrank888.github.io/propsbot/") + "#ta=" + quote(b["ident"], safe="")
         from .msg import unibet_url

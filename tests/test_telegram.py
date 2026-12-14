@@ -117,3 +117,21 @@ def test_link_is_added_to_message_text(monkeypatch):
     assert nt.send("tt", "t", "Match A", link=("Hos Unibet", "https://www.unibet.se/betting/sports/event/1")) is True
     for k in ("tg", "ntfy"):
         assert seen[k].endswith("Hos Unibet: https://www.unibet.se/betting/sports/event/1")
+
+
+def test_format_bet_short_format2():
+    """15/12: notisformat 2 – kort, med spela från."""
+    import time
+    from propsbot.msg import format_bet_short
+    now = time.time()
+    b = {"odds": 1.89, "bolag": "paf", "edge": 0.087, "spela_fran": 1.83, "rum": 0.033,
+         "match": "Pistons – Nets", "avspark": now + 3600}
+    title, msg = format_bet_short(b, tier="B", who="Julius Randle", spel="poäng över 21,5", units_txt="3u", now=now)
+    assert title == "B · Julius Randle poäng över 21,5"
+    lines = msg.split("\n")
+    assert lines[0] == "1,89 hos Paf · 3u · edge 8,7 %"
+    assert lines[1] == "Spela från 1,83 (rum +3,3 %)"
+    assert lines[2].startswith("Pistons – Nets ") and len(lines[2].split()[-1]) == 5
+    b2 = dict(b, rum=0.005, avspark=now + 3 * 86400)
+    _, msg2 = format_bet_short(b2, tier="A", who="X", spel="y", units_txt="1u", now=now)
+    assert "⚠️ snävt" in msg2 and "/" in msg2.split("\n")[-1]
