@@ -1617,7 +1617,7 @@ function renderLive() {
 }
 
 // --------------------------------------------------------------- TOPP 5
-// Samma regel som notisen (propsbot/top5.py): speldagens bokförda LIVE-spel, styrka på värdena vid bokningen.
+// Samma regel som notisen (f.d. propsbot/top5.py, borttagen 15/12): speldagens bokförda LIVE-spel, styrka på värdena vid bokningen.
 const DAY_SHIFT_H = 8;
 const playDay = ts => new Date((ts - DAY_SHIFT_H * 3600) * 1000).toLocaleDateString("sv-SE", tz);
 function betScore(r) {

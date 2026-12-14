@@ -126,7 +126,7 @@ def all_params(settings_path: Path) -> dict:
         ("Spelarmodell per 90 (fb2)", f"skugga, {s.get('fb2_matches', 15)} lagmatcher, högst {s.get('fb2_backfill_per_run', 150)} ESPN-utdrag kompletteras per körning",
          "Takt per 90 (minuter ur ESPN:s bytesminut) krympt mot ligans positionssnitt (450 min skott, 630 SOT) × E[min | start]. "
          "Bokförs som p_fb2 i benloggen bredvid p_hyb och jämförs mot utfall och marknad; styr inga spel. "
-         "Backtest 548 matcher: −0,015 till −0,020 i log-loss mot dagens modell (BACKTEST_PER90_2026-11-26.md)."),
+         "Backtest 548 matcher: −0,015 till −0,020 i log-loss mot dagens modell (docs/archive/BACKTEST_PER90_2026-11-26.md)."),
         ("Kambi-nivå mot utfall", ("på" if s.get("kambi_level_cal", True) else "av") + f", kräver ≥ {s.get('kambi_level_min_n', 150)} ben och ≥ {s.get('kambi_level_min_matches', 40)} matcher per marknad/linje",
          f"Kambis rättvisa sannolikhet (p_adj) kalibreras mot utfall i benloggen: logit p' = a + b·logit p_adj, prior mot ingen ändring "
          f"värd {s.get('kambi_level_prior_n', 300)} ben. Sparas bara om den slår rå p_adj på de nyaste 30 % av matcherna. "
@@ -207,7 +207,7 @@ def all_params(settings_path: Path) -> dict:
         ("Modellen: vikt i blandningen", f"{s.get('nba_model_weight', 0.075):g} × dq (halveras vid stor avvikelse)",
          "Logit-blandning modell/marknad i modelltestets analys och skuggfälten (p_blend, p_faktorer, p_betyg). "
          "Sänkt från 0,3 den 26/11: stängningen rör sig 7,5 % av vägen mot modellen och walk-forward på 5 374 ben "
-         "valde 0,075–0,1; 0,3 var sämre än marknaden på points, pra och assists (KVANTRAPPORT_NBA_2026-11-26.md). "
+         "valde 0,075–0,1; 0,3 var sämre än marknaden på points, pra och assists (docs/archive/KVANTRAPPORT_NBA_2026-11-26.md). "
          "Vad modelltestet bokar avgörs av kalibreringen nedan."),
         ("Modellen: kalibrering", "automatisk, per marknad, prövad framåt",
          "Alla ben modellen räknar på loggas och rättas (inte bara de som bokas). Varje körning prövas tre varianter på de "

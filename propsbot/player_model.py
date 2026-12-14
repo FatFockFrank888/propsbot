@@ -27,12 +27,12 @@ from .sources.props_text import name_key, same_match, same_person
 MARKETS = ("shots", "shots_on_target", "goal", "assist")
 ELASTICITY = {"goal": 1.0, "assist": 1.0, "shots_on_target": 0.6, "shots": 0.5}
 # 25/11: experiment, bara loggning. Värden ur brorsens modellkarta (anpassade mot ~58 000 spelarmatcher mot matchodds):
-# lagets nivå slår på mål/assist 0,5, skott på mål 0,35, skott 0,2. Styr ingen spelbeslut – se alt_elasticitet.py.
+# lagets nivå slår på mål/assist 0,5, skott på mål 0,35, skott 0,2. Styr ingen spelbeslut (alt_elasticitet.py borttagen 15/12).
 ELASTICITY_ALT = {"goal": 0.5, "assist": 0.5, "shots_on_target": 0.35, "shots": 0.2}
 # Hybrid (25/11): mitt emellan vår och brorsens. Primär modell i Spelarprops-testet (egen bokföring, inga notiser).
 ELASTICITY_HYB = {m: (ELASTICITY[m] + ELASTICITY_ALT[m]) / 2 for m in ELASTICITY}
 NB_SHAPE = {"shots": 6.0, "shots_on_target": 10.0}   # överspridning (lägre = mer spridning)
-FB2_MARKETS = ("shots", "shots_on_target")             # F5-skuggan (backtest BACKTEST_PER90_2026-11-26.md)
+FB2_MARKETS = ("shots", "shots_on_target")             # F5-skuggan (backtest docs/archive/BACKTEST_PER90_2026-11-26.md)
 FB2_PRIOR_MIN = 900.0                                   # minsta minuter för ett positionssnitt i ligan
 
 

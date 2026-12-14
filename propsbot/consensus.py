@@ -3,7 +3,7 @@
 Röst = en plattform/bolag. Bolag via Kambi (Unibet m.fl.) är en och samma röst och räknas aldrig som referens mot
 Unibet. Per röst räknas rättvis sannolikhet: tvåsidigt via power-de-vig, annars ensidigt med antagen marginal
 (`propline_one_sided_margin`, standard 7 %). Rösterna vägs i logit-rymd. Minst `min_voices` (2) röster krävs.
-Antagandet om marginal är en gissning som kalibreras mot utfallen (Brier för p_cons i alt_elasticitet).
+Antagandet om marginal är en gissning som kalibreras mot utfallen (Brier för p_cons; alt_elasticitet.py borttagen 15/12).
 """
 from __future__ import annotations
 

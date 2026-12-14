@@ -224,7 +224,7 @@ def pinnacle_nba_props(pin: PinnaclePublic, ev, match_id: str) -> tuple[list[Odd
 # ---------------------------------------------------------------- linjeflytt
 # Överspridning per marknad (negativ binomial, form r): varians = μ + μ²/r.
 # Modellversion (loggas på varje ny prognos). Byt vid metodändring; äldre rader behåller sin (eller ingen = legacy).
-NBA_MODEL_VERSION = "2026-11-26-vikt0075"   # modellvikt 0,3 -> 0,075 (KVANTRAPPORT_NBA_2026-11-26.md); + skuggfält p_faktorer(_ra), f_*, traff_* (nba_factors, styr inte)
+NBA_MODEL_VERSION = "2026-11-26-vikt0075"   # modellvikt 0,3 -> 0,075 (docs/archive/KVANTRAPPORT_NBA_2026-11-26.md); + skuggfält p_faktorer(_ra), f_*, traff_* (nba_factors, styr inte)
 LAST_MODEL: dict = {}    # senaste skanningens modell per match (models, teams) – används av news.nba_teammate_fn
 NB_R = {"points": 15, "rebounds": 10, "assists": 10, "threes": 8, "steals": 30, "blocks": 15,
         "pra": 15, "pr": 15, "ra": 12, "pa": 15}

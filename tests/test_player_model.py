@@ -92,9 +92,3 @@ def test_alt_elasticity_logged_not_used():
     assert abs(mu - 0.3 * 1.5 ** ELASTICITY["goal"]) < 1e-9          # beslut oförändrat
     assert abs(pr.mu_alt["goal"] - 0.3 * 1.5 ** ELASTICITY_ALT["goal"]) < 1e-9 and pr.mu_alt["goal"] < mu
 
-
-def test_alt_report():
-    from propsbot.alt_elasticitet import report
-    bets = [{"status": "vunnen" if i % 2 else "förlorad", "p_raw": 0.6, "p_raw_alt": 0.5, "p_marknad": 0.5} for i in range(10)]
-    r = report(bets, min_n=5)
-    assert r["n"] == 10 and r["brorsens"]["brier"] < r["nuvarande"]["brier"] and r["enough"]

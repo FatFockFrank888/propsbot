@@ -3,7 +3,7 @@
 Hybridmodell = elasticiteter mitt emellan vår och brorsens (player_model.ELASTICITY_HYB). Varje ben med minst
 MIN_EDGE edge (bara startande spelare, odds inom ramen) bokförs i bokforing_spelarprops_test.json med råa
 sannolikheter för alla tre varianter (p_raw_cur / p_raw_alt / p_raw_hyb), så att kalibreringen kan jämföras
-(`python -m propsbot.alt_elasticitet`). Inga notiser, inga insatser, ingår inte i A/B/C Tier eller "Alla".
+(utvärderingen alt_elasticitet togs bort 15/12). Inga notiser, inga insatser, ingår inte i A/B/C Tier eller "Alla".
 Fliken visar vilken nivå varje spel HADE fått enligt våra tier-regler (hade_blivit) och varför inte högre.
 """
 from __future__ import annotations
