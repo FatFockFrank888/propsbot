@@ -263,7 +263,18 @@ function nkFormats_() {
   return {1: F.int, 2: F.int, 3: F.int, 4: F.pct, 5: '0.0"u"', 6: F.u, 7: F.spct, 8: F.clv, 9: F.int, 10: F.u};
 }
 
+/** Färgad förklaring i cellen ovanför diagrammet: diagrammets egen förklaring blir oläslig på mörk botten. */
+function chartLegend_(sh, row, col, names) {
+  let s = "";
+  const runs = names.map(n => { const start = s.length; s += "━━  " + n + "      "; return [start, s.length, TIER[n].color]; });
+  const b = SpreadsheetApp.newRichTextValue().setText(s.trim());
+  runs.forEach(([a, e, c]) => b.setTextStyle(a, Math.min(e, s.trim().length),
+    SpreadsheetApp.newTextStyle().setForegroundColor(c).setBold(true).setFontSize(10).build()));
+  sh.getRange(row, col).setRichTextValue(b.build());
+}
+
 function lineChart_(sh, row, col, width, height) {
+  chartLegend_(sh, row - 1, col + 6, ["A+B", "A Tier", "B Tier", "C Tier"]);
   const src = SpreadsheetApp.getActive().getSheetByName(RAW.tier_kurva);
   const chart = sh.newChart().setChartType(Charts.ChartType.LINE)
     .addRange(src.getRange(1, 1, src.getMaxRows(), 5))   // inom flikens rader – ett område utanför ger ett tomt diagram
@@ -276,13 +287,12 @@ function lineChart_(sh, row, col, width, height) {
     .setOption("width", width).setOption("height", height)
     .setOption("colors", ["A+B", "A Tier", "B Tier", "C Tier"].map(n => TIER[n].color))
     .setOption("series", {0: {lineWidth: 3}, 1: {lineWidth: 2}, 2: {lineWidth: 2}, 3: {lineWidth: 2, lineDashStyle: [4, 3]}})
-    .setOption("legend", {position: "top", textStyle: {color: INK}})
+    .setOption("legend", {position: "none"})   // förklaringen står i cellen ovanför (chartLegend_)
     .setOption("hAxis", {textStyle: {color: MUTED}, gridlines: {color: "transparent"}, format: "d MMM"})
     .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "72%"})
     .setOption("backgroundColor", CARD)
-    .setOption("legend.textStyle.color", INK)
     .setOption("hAxis.textStyle.color", MUTED).setOption("vAxis.textStyle.color", MUTED)
     .setOption("vAxis.gridlines.color", GRID).setOption("hAxis.baselineColor", BASE_LINE).setOption("vAxis.baselineColor", BASE_LINE)
     .build();
@@ -290,6 +300,7 @@ function lineChart_(sh, row, col, width, height) {
 }
 
 function weekChart_(sh, row, col, width, height) {
+  chartLegend_(sh, row - 1, col + 6, ["A Tier", "B Tier", "C Tier"]);
   const src = SpreadsheetApp.getActive().getSheetByName(RAW.tier_vecka);
   const chart = sh.newChart().setChartType(Charts.ChartType.COLUMN)
     .addRange(src.getRange(1, 1, Math.min(500, src.getMaxRows()), 4))
@@ -301,14 +312,13 @@ function weekChart_(sh, row, col, width, height) {
     .setOption("fontName", FONT)
     .setOption("width", width).setOption("height", height)
     .setOption("colors", ["A Tier", "B Tier", "C Tier"].map(n => TIER[n].color))
-    .setOption("legend", {position: "top", textStyle: {color: INK}})
+    .setOption("legend", {position: "none"})   // förklaringen står i cellen ovanför (chartLegend_)
     .setOption("bar", {groupWidth: "70%"})
     .setOption("hAxis", {textStyle: {color: MUTED}, baselineColor: BASE_LINE})
     .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "70%"})
     .setOption("backgroundColor", CARD)
-    .setOption("legend.textStyle.color", INK)
     .setOption("hAxis.textStyle.color", MUTED).setOption("vAxis.textStyle.color", MUTED)
     .setOption("vAxis.gridlines.color", GRID).setOption("hAxis.baselineColor", BASE_LINE).setOption("vAxis.baselineColor", BASE_LINE)
     .build();
