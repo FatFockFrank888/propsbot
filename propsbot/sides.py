@@ -237,6 +237,7 @@ def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, 
         if not offers:
             continue
         odds, book = max(offers)
+        others = sorted(v[key] for b, v in kambi_by_book.items() if key in v and b != book)
         # hörnor: försiktigt pris = mitten minus halva spreaden (spread i baspunkter)
         p_pin, lim, alt = pin[key] if not single else (smk[key][0] - smk[key][1] / 20000, 10 ** 6, False)
         # Två skarpa referenser: Pinnacle och Smarkets (börs). Finns Smarkets-priset (snäv spread) är
@@ -251,6 +252,14 @@ def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, 
         reasons = [wait_reason] if wait_reason else []
         if p_smk is not None and not single and p_smk * odds - 1 < 0:
             reasons.append(f"Smarkets håller inte med: edge mot börsen {p_smk * odds - 1:+.1%}")
+        # 14/12 (från BettMoto): skarpa källor långt isär = datafel, inte edge
+        if p_smk is not None and not single and abs(p_pin - p_smk) > s.get("sides_source_disagree", 0.06):
+            reasons.append(f"källorna oense: Pinnacle {p_pin:.1%} mot Smarkets {p_smk:.1%} – datafel")
+        # 14/12 (från BettMoto): bästa Kambi-priset långt över övriga bolag = ensamt avvikande (gammal linje)
+        if len(others) >= 2:
+            med = others[len(others) // 2] if len(others) % 2 else (others[len(others) // 2 - 1] + others[len(others) // 2]) / 2
+            if odds / med - 1 > s.get("sides_price_gap_max", 0.08):
+                reasons.append(f"ensamt avvikande pris: {odds:.2f} mot {med:.2f} hos övriga bolag")
         low = lim < s.get("sides_low_limit", 2000)     # svagare Pinnacle-linje (ofta lägre divisioner)
         need = (s.get("sides_min_edge", 0.03) + (s.get("sides_alt_extra_edge", 0.01) if alt else 0.0)
                 + (s.get("sides_single_ref_extra_edge", 0.01) if single else 0.0)
@@ -280,6 +289,17 @@ def evaluate(evd: dict, kambi_by_book: dict, pin: dict, s: dict, hist: History, 
         blocked = [r for r in reasons if not r.startswith("sharp money med")]
         out.append({"key": key, "odds": odds, "book": book, "p": p, "edge": edge, "limit": lim, "alt": alt,
                     "p_pin": p_pin, "p_smk": p_smk, "playable": not blocked, "reasons": reasons})
+    # 14/12 (från BettMoto): matchspärr – har en huvudlinje orimlig edge är något fel i matchen
+    # (missad nyhet, fel data). Inget spel i hela matchen; övriga linjer bokförs som skugga.
+    lim_e = s.get("sides_match_block_edge", s.get("sides_max_edge", 0.15))
+    bad = [x for x in out if not x["alt"] and x["key"][0] not in SINGLE_REF and x["edge"] > lim_e]
+    if bad and s.get("sides_match_block", True):
+        worst = max(bad, key=lambda x: x["edge"])
+        mk_w, ln_w, sd_w = worst["key"]
+        for x in out:
+            if x is not worst:
+                x["playable"] = False
+                x["reasons"].append(f"matchspärr: huvudlinje {mk_w} {ln_w:g} {sd_w} har edge {worst['edge']:.1%}")
     # ett spel per match och grupp (mål-marknader / hörnor) – störst edge vinner
     for grp in (False, True):
         ok = sorted((x for x in out if x["playable"] and (x["key"][0] in CORNER_MARKETS) == grp), key=lambda x: -x["edge"])

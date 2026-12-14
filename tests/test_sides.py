@@ -9,9 +9,9 @@ S = {"sides_markets": ["1x2", "total", "ah"], "sides_min_edge": 0.03, "sides_max
 EVD = {"id": "k1", "home_team": "A", "away_team": "B", "commence_time": 10_000, "league": "L"}
 
 
-def _eval(kambi, pin, tmp_path, now=0):
+def _eval(kambi, pin, tmp_path, now=0, s=S):
     h = sides.History(tmp_path / "h.json")
-    return {x["key"]: x for x in sides.evaluate(EVD, {"unibet": kambi}, pin, S, h, now, {"unibet"})}, h
+    return {x["key"]: x for x in sides.evaluate(EVD, {"unibet": kambi}, pin, s, h, now, {"unibet"})}, h
 
 
 def test_edge_rules_and_one_per_match(tmp_path):
@@ -22,7 +22,7 @@ def test_edge_rules_and_one_per_match(tmp_path):
            ("ah", -0.5, "home"): (0.48, 20000, True),         # +4,6 %, alternativ
            ("1x2", 0.0, "away"): (0.24, 20000, False),        # +20 % -> orimlig + utanför oddsram
            ("total", 3.5, "over"): (0.32, 500, False)}        # +5,6 % men svag referens
-    r, _ = _eval(kambi, pin, tmp_path)
+    r, _ = _eval(kambi, pin, tmp_path, s=dict(S, sides_match_block=False))   # matchspärren testas i test_sparr
     assert r[("1x2", 0.0, "home")]["playable"]
     assert not r[("total", 2.5, "over")]["playable"]          # ett spel per match
     assert "redan ett spel" in r[("total", 2.5, "over")]["reasons"][-1]

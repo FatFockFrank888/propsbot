@@ -443,6 +443,17 @@ def write_csv_exports(root: Path, out_dir: Path) -> int:
                         round(stake, 1), round(res, 1), round(100 * res / stake, 1) if stake else "",
                         round(sum(clv) / len(clv), 2) if clv else "", sum(r[16] == "öppen" for r in rs), now])
     write_tier_stats(tiers, out_dir)
+    try:   # 14/12: utvärdering per spärr (skuggspel i sides), läses av webben och arket
+        from .sparr import report
+        sp = report(root)
+        with open(out_dir / "sparrar.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            head = ["Sport", "Spärr", "Förklaring", "Skuggspel", "Öppna", "Avgjorda", "Vunna", "Resultat (u, flat)",
+                    "ROI %", "Snitt-CLV %", "Slog stängning %"]
+            w.writerow(head)
+            w.writerows([r[h] for h in head] for r in sp)
+    except Exception as e:  # noqa: BLE001 – rapporten får aldrig stoppa exporten
+        print(f"sparrar.csv: FEL {type(e).__name__}: {e}")
     return len(rows)
 
 

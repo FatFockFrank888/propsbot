@@ -120,6 +120,10 @@ DEFAULT_SETTINGS = {
     "sides_alt_requires_main": True,
     "sides_alt_main_min_edge": 0.0,
     "nba_sides_markets": ["ml", "spread", "game_total"],
+    # 14/12 spärrar från BettMoto (skugga med eget skäl, utvärderas i sparrar.csv)
+    "sides_match_block": True,       # orimlig edge på en huvudlinje stoppar hela matchen
+    "sides_source_disagree": 0.06,   # Pinnacle och Smarkets mer än 6 pe isär = datafel
+    "sides_price_gap_max": 0.08,     # bästa Kambi-pris > 8 % över övriga bolags median = avvikande
     "sides_odds_window": [1.4, 6.0],
     "sides_min_pin_limit": 500,
     "sides_max_hours": 24,
