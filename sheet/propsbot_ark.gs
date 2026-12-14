@@ -276,13 +276,13 @@ function lineChart_(sh, row, col, width, height) {
     .setOption("width", width).setOption("height", height)
     .setOption("colors", ["A+B", "A Tier", "B Tier", "C Tier"].map(n => TIER[n].color))
     .setOption("series", {0: {lineWidth: 3}, 1: {lineWidth: 2}, 2: {lineWidth: 2}, 3: {lineWidth: 2, lineDashStyle: [4, 3]}})
-    .setOption("legend", {position: "top", textStyle: {color: MUTED}})
+    .setOption("legend", {position: "top", textStyle: {color: INK}})
     .setOption("hAxis", {textStyle: {color: MUTED}, gridlines: {color: "transparent"}, format: "d MMM"})
     .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "72%"})
     .setOption("backgroundColor", CARD)
-    .setOption("legend.textStyle.color", MUTED)
+    .setOption("legend.textStyle.color", INK)
     .setOption("hAxis.textStyle.color", MUTED).setOption("vAxis.textStyle.color", MUTED)
     .setOption("vAxis.gridlines.color", GRID).setOption("hAxis.baselineColor", BASE_LINE).setOption("vAxis.baselineColor", BASE_LINE)
     .build();
@@ -301,14 +301,14 @@ function weekChart_(sh, row, col, width, height) {
     .setOption("fontName", FONT)
     .setOption("width", width).setOption("height", height)
     .setOption("colors", ["A Tier", "B Tier", "C Tier"].map(n => TIER[n].color))
-    .setOption("legend", {position: "top", textStyle: {color: MUTED}})
+    .setOption("legend", {position: "top", textStyle: {color: INK}})
     .setOption("bar", {groupWidth: "70%"})
     .setOption("hAxis", {textStyle: {color: MUTED}, baselineColor: BASE_LINE})
     .setOption("vAxis", {textStyle: {color: MUTED}, gridlines: {color: GRID}, baselineColor: BASE_LINE,
                          format: "+0.0;-0.0;0"})
     .setOption("chartArea", {left: 60, top: 50, width: "88%", height: "70%"})
     .setOption("backgroundColor", CARD)
-    .setOption("legend.textStyle.color", MUTED)
+    .setOption("legend.textStyle.color", INK)
     .setOption("hAxis.textStyle.color", MUTED).setOption("vAxis.textStyle.color", MUTED)
     .setOption("vAxis.gridlines.color", GRID).setOption("hAxis.baselineColor", BASE_LINE).setOption("vAxis.baselineColor", BASE_LINE)
     .build();
