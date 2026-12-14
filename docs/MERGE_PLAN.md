@@ -111,4 +111,5 @@ Förkastade alternativ:
 - Fas D klar (ec3d4c3da): Telegram Ta spelet, dagssammanfattning, hälsolarm, inga GONE-pushar.
 - BettMotos sex GitHub-workflows avstängda (disable, ej borttagna) 2026-12-14. Återstart: `gh workflow enable <id>` i bettmoto-repot.
   Apps Script-tickarna i BettMotos ark triggar fortfarande repository_dispatch men startar inget; stängs i fas H.
-- Kvar: E (designförslag), F (ny Sheet + webb, inkl. Odds Alert-läget i appen), G (live), H (städning), I (utvärdering). Tennis-skuggmodul portas i samband med F/H.
+- Fas E: designriktning vald 2026-12-15 = **E · Kupongen mörk** (canvas https://claude.ai/artifact/A47d1wVrXYtBbsfo2Lh5nV): djup marin #111A2B, kort #1B2539, orange knappar #FF6A2B, mätare "spela från" grön #3CC6B8/#3FCB94 och gul #E8A93A, Big Shoulders Display (odds) + Spline Sans. Telegram följer appens tema i Telegram (boten kan inte färga notiser).
+- Kvar: E (Telegram-format), F (ny Sheet + webb, inkl. Odds Alert-läget i appen), G (live), H (städning), I (utvärdering). Tennis-skuggmodul portas i samband med F/H.
