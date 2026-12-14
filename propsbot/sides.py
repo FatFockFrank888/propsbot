@@ -2,7 +2,7 @@
 
 Pinnacles pris utan marginal är facit (skarpaste marknaden). Edge = p_pinnacle × Kambi-odds − 1.
 Samma regler som övriga boten, anpassade för en stor och effektiv marknad:
-  * edge >= sides_min_edge (3 %): mot Pinnacles huvudlinje är 3 % en verklig edge – 5 % händer
+  * edge >= sides_min_edge (2 % sedan 14/12, var 3 %): mot Pinnacles huvudlinje är det en verklig edge – 5 % händer
     nästan bara när en linje är gammal. 1–3 % bokförs som skugga för att mäta nivån.
   * edge <= sides_max_edge (15 %): större = gammal linje, fel match eller nyhet (laguppställning).
   * Pinnacles insatsgräns >= sides_min_pin_limit: låg gräns = svag liga, linjen inte skarp.
