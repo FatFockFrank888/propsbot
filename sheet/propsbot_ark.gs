@@ -266,7 +266,7 @@ function nkFormats_() {
 function lineChart_(sh, row, col, width, height) {
   const src = SpreadsheetApp.getActive().getSheetByName(RAW.tier_kurva);
   const chart = sh.newChart().setChartType(Charts.ChartType.LINE)
-    .addRange(src.getRange("A1:E2000"))
+    .addRange(src.getRange(1, 1, src.getMaxRows(), 5))   // inom flikens rader – ett område utanför ger ett tomt diagram
     .setNumHeaders(1)
     .setHiddenDimensionStrategy(Charts.ChartHiddenDimensionStrategy.SHOW_BOTH)
     .setPosition(row, col, 0, 0)
@@ -292,7 +292,7 @@ function lineChart_(sh, row, col, width, height) {
 function weekChart_(sh, row, col, width, height) {
   const src = SpreadsheetApp.getActive().getSheetByName(RAW.tier_vecka);
   const chart = sh.newChart().setChartType(Charts.ChartType.COLUMN)
-    .addRange(src.getRange("A1:D500"))
+    .addRange(src.getRange(1, 1, Math.min(500, src.getMaxRows()), 4))
     .setNumHeaders(1)
     .setHiddenDimensionStrategy(Charts.ChartHiddenDimensionStrategy.SHOW_BOTH)
     .setPosition(row, col, 0, 0)
