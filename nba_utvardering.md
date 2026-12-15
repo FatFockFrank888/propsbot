@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-15T01:30:13+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-15T01:32:46+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 | spel | 1 | 1 | 1 | 1 | 0 | – | – | 0.0 | 3.17 (–) | 3.17 | 1.00 | +100.0 % | 1.20 | – |
-| skugga | 23 | 23 | 7 | 1 | 0 | – | – | 0.0 | 1.44 (–) | 1.44 | 1.00 | +77.8 % | 0.54 | – |
+| skugga | 23 | 23 | 7 | 1 | 0 | – | – | 0.0 | 1.53 (–) | 1.53 | 1.00 | +80.0 % | 0.73 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -19,7 +19,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | points | **insufficient_data** | 4 | 3.96 (–) | +100.0 % | – |
 | pra | **insufficient_data** | 2 | 0.91 (–) | +50.0 % | – |
 | ra | **insufficient_data** | 1 | – (–) | – | – |
-| rebounds | **insufficient_data** | 4 | 1.19 (–) | +100.0 % | – |
+| rebounds | **insufficient_data** | 4 | 1.55 (–) | +100.0 % | – |
 | steals | **insufficient_data** | 2 | – (–) | – | – |
 | threes | **insufficient_data** | 1 | – (–) | – | – |
 
@@ -30,7 +30,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | Bokföring | Status | n | CLV pe skarp | ROI flat |
 |---|---|---|---|---|
 | spel | ? | 1 | 3.17 | – |
-| skugga | ? | 9 | 1.44 | – |
+| skugga | ? | 10 | 1.53 | – |
 
 ## Status per marknad
 
