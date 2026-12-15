@@ -117,4 +117,11 @@ Förkastade alternativ:
 - Fas G (2026-12-15): ingen ändring – alla spelade marknader har positiv CLV, ingen har nog spel för säker ROI. A Tier behålls (högst CLV, +2,5 pe NBA). Avstängda marknader blir högst C i nivåerna (0424e5ee4). Att följa: steals slog stängningen i 100 % (misstänkt död DK-referens).
 - Fas H (2026-12-15): BettMoto-repot arkiverat på GitHub (gh repo unarchive ångrar), de fyra BettMoto-arken omdöpta "ARKIV – …", 15 gamla grenar sparade som taggar arkiv/* och raderade (data-arkiven shadow-data och archive/clv-era-data kvar), top5.py och alt_elasticitet.py borttagna, gamla rapporter flyttade till docs/archive/. Kvar för dig: radera tidsutlösarna i BettMoto-arkens Apps Script, döp om gamla "Propsbot"-arket (1/11). Avstängd men kvar i koden (går att slå på i settings): corners, fouls, spelarprops, parlays.
 - Tennis (2026-12-15): skuggmodul propsbot/tennis.py – Kambi matchvinnare mot Pinnacle utan marginal, ATP/WTA singel, rättning via ESPN, CLV mot Pinnacles stängning. Ingen notis, ingen insats, inte i A/B/C Tier. BettMotos modell flyttades inte (förlorade mot stängningen). Live först efter bevisregeln och ett beslut av användaren. Nytt ark: "Propsbot v2.0".
-- Kvar: I (utvärdering).
+- Fas I, första avstämning (2026-12-15, data-grenen 00:20 UTC). Full utvärdering efter ~2 veckor live (kring 2026-12-29).
+  - Nivåer, avgjorda (units-viktad ROI, CLV mot skarp stängning): NBA A n87 −19,8 % CLV +2,50 · NBA B n697 +2,7 % CLV +2,07 · NBA C n637 +1,7 % · Fotboll A n65 −0,2 % CLV +2,07 · Fotboll B n51 +61,3 % · Fotboll C n306 +0,1 %.
+  - Mina spel: 126 avgjorda 18–28/11, +13,3u, ROI +9,3 %, CLV +1,52 pe, 71 % slog stängningen. Inga tagna efter 28/11 (spelnotiser var avstängda 28/11–14/12).
+  - Sedan fas B: 2 A/B-spel på avstängda marknader (pra 22:37, returer 23:43 UTC 14/12), båda före spärren 0424e5ee4 (23:49 UTC). Inga efter.
+  - Steals och blocks: CLV går inte att mäta. Skarpa referensen rör sig inte (median 0 pe, i hälften av spelen exakt lika bokförd sannolikhet; Pinnacle 0 och DK 1–4 av 27–53 spel). "100 % slog stängningen" är alltså edgen vid bokning, inte bevis. Poäng/trepoängare rör sig normalt (−1,1 pe median).
+  - Pinnacle-avbrott: HTTP 503 14/12 12–16 UTC (26 skanningar), fotbollens sides hittade 0 matcher hela söndagseftermiddagen. Inget larm, eftersom inget kraschade. Enda avbrottet i december.
+  - Tennis: 0 matcher (uppehåll), steget kör utan fel.
+- Kvar: åtgärder från fas I (larm vid referensavbrott, beslut om steals/blocks), full utvärdering kring 2026-12-29.
