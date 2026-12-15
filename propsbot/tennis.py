@@ -329,11 +329,13 @@ def run(root: Path, settings: dict, log=print, kambi=None, pinnacle=None, espn_g
             kms += kambi_matches(raw, book, now, c)
         except Exception as e:  # noqa: BLE001 – en källa får aldrig stoppa skanningen
             log(f"Tennis: Kambi {book} fel {type(e).__name__}: {e}")
-    pins = []
+    pins, n_pin_lg, n_pin_all = [], 0, None
     try:
         from .sources.pinnacle_public import BASE
-        leagues = [lg_ for lg_ in (pinnacle.c.get(f"{BASE}/sports/{PIN_TENNIS}/leagues", {"all": "false"}, ttl=3600) or [])
-                   if _wanted(lg_.get("name", ""), c)]
+        all_lg = pinnacle.c.get(f"{BASE}/sports/{PIN_TENNIS}/leagues", {"all": "false"}, ttl=3600) or []
+        n_pin_all = len(all_lg)
+        leagues = [lg_ for lg_ in all_lg if _wanted(lg_.get("name", ""), c)]
+        n_pin_lg = len(leagues)
         mus, mks = {}, {}
         for lg_ in leagues:
             mus[lg_["id"]] = pinnacle.c.get(f"{BASE}/leagues/{lg_['id']}/matchups") or []
@@ -358,7 +360,8 @@ def run(root: Path, settings: dict, log=print, kambi=None, pinnacle=None, espn_g
     settled = settle(lg, espn_results(boards))
     lg.save()
     sm = summary(lg)
-    log(f"Tennis (skugga): Kambi {len(kms)} matcher, Pinnacle {len(pins)}, ej ihopparade {unpaired}, "
+    log(f"Tennis (skugga): Kambi {len(kms)} matcher, Pinnacle {len(pins)} matcher i {n_pin_lg} ATP/WTA-ligor "
+        f"(av {n_pin_all if n_pin_all is not None else '?'} tennisligor), ej ihopparade {unpaired}, "
         f"{len(cands)} sidor, {len(new)} nya skuggspel, {len(settled)} rättade; avgjorda {sm['avgjorda']}, "
         + (f"ROI {sm['roi']:+.1%}, CLV {sm['clv_pp']:+.2f} pe" if sm["roi"] is not None and sm["clv_pp"] is not None
            else "för lite data än"))
