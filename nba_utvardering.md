@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-15T01:14:07+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-15T01:16:47+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 | spel | 1 | 1 | 1 | 1 | 0 | – | – | 0.0 | – (–) | – | 0.00 | – | – | – |
-| skugga | 20 | 20 | 7 | 1 | 0 | – | – | 0.0 | 2.55 (–) | 2.55 | 1.00 | +100.0 % | -0.09 | – |
+| skugga | 21 | 21 | 7 | 1 | 0 | – | – | 0.0 | 2.55 (–) | 2.55 | 1.00 | +100.0 % | -0.09 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -14,6 +14,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
 | assists | **insufficient_data** | 4 | – (–) | – | – |
+| blocks | **insufficient_data** | 1 | – (–) | – | – |
 | pa | **insufficient_data** | 5 | 1.63 (–) | +100.0 % | – |
 | points | **insufficient_data** | 4 | 3.96 (–) | +100.0 % | – |
 | pra | **insufficient_data** | 2 | – (–) | – | – |
