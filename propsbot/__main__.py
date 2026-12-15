@@ -142,6 +142,13 @@ def cmd_free(args) -> None:
         print(f"NBA: fel {type(e).__name__}: {e}")
         traceback.print_exc()
         _health("nba", f"NBA-skanningen kraschade: {type(e).__name__}: {e}", Path(args.settings))
+    try:   # 15/12: tennis i skuggläge (bara bokföring, inga notiser, inte i A/B/C Tier)
+        from .scan import load_settings as _ls_te
+        from .tennis import run as tennis_run
+        tennis_run(_state_root(), _ls_te(Path(args.settings)))
+    except Exception as e:  # noqa: BLE001 – får aldrig stoppa körningen
+        print(f"Tennis: fel {type(e).__name__}: {e}")
+        traceback.print_exc()
     try:   # A/B/C Tier (ersätter Official Bets): klassning, flat 1–3u, rättning, notis bara för A
         from .scan import load_settings as _ls_t
         from .tiers import run as tiers_run
