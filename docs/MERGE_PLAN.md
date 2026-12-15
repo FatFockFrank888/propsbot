@@ -124,4 +124,6 @@ Förkastade alternativ:
   - Steals och blocks: CLV går inte att mäta. Skarpa referensen rör sig inte (median 0 pe, i hälften av spelen exakt lika bokförd sannolikhet; Pinnacle 0 och DK 1–4 av 27–53 spel). "100 % slog stängningen" är alltså edgen vid bokning, inte bevis. Poäng/trepoängare rör sig normalt (−1,1 pe median).
   - Pinnacle-avbrott: HTTP 503 14/12 12–16 UTC (26 skanningar), fotbollens sides hittade 0 matcher hela söndagseftermiddagen. Inget larm, eftersom inget kraschade. Enda avbrottet i december.
   - Tennis: 0 matcher (uppehåll), steget kör utan fel.
-- Kvar: åtgärder från fas I (larm vid referensavbrott, beslut om steals/blocks), full utvärdering kring 2026-12-29.
+- Avbrottslarm för Pinnacle byggt 2026-12-15 (4c60dff99).
+- Beslut 2026-12-15: steals och blocks **behålls i B** men bevakas. CLV kan inte användas som bevis för dem (referensen rör sig inte), så de bedöms på ROI och antal avgjorda. Vid 29/12: räkna ROI med medelfel för steals och blocks var för sig; sänks till C om ROI vänder negativt eller medelfelet visar att plus inte kan skiljas från noll när ~150 avgjorda nåtts.
+- Kvar: full utvärdering kring 2026-12-29 (inkl. steals/blocks enligt ovan, Ta spelet-knappen i bruk, tennisläget efter säsongsstart).
