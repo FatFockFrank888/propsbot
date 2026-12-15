@@ -161,6 +161,9 @@ def collect(settings: dict, diag: Diag, cache_dir: Path) -> list[tuple[dict, lis
             if failed:
                 diag.log(f"Pinnacle: {len(failed)} ligor svarade inte och hoppas över: "
                          + "; ".join(failed)[:300])
+            # avbrottslarm: nere om ligalistan eller alla ligor fallerar
+            _pin_status(cache_dir, settings, not (leagues and len(failed) == len(leagues)),
+                        "alla ligor svarade inte: " + "; ".join(failed)[:150] if failed else "")
             n_props = 0
             for kid, (evd, quotes, names) in per_event.items():
                 pe = next((p for p in pevs if same_match(evd["home_team"], evd["away_team"],
@@ -200,8 +203,10 @@ def collect(settings: dict, diag: Diag, cache_dir: Path) -> list[tuple[dict, lis
                     diag.lines.append(f"  {k}  ->  {v}")
         except SourceError as e:
             diag.log(f"Pinnacle: FEL {e} (kan vara geoblockerat från er uppkoppling)")
+            _pin_status(cache_dir, settings, False, str(e))
         except Exception as e:  # inofficiellt format – logga och fortsätt
             diag.log(f"Pinnacle: oväntat format ({type(e).__name__}: {e})")
+            _pin_status(cache_dir, settings, False, f"oväntat format ({type(e).__name__})")
             diag.lines.append(traceback.format_exc())
 
     # --------------------------------------------------------- The Odds API
@@ -308,6 +313,15 @@ def apply_lineups(root: Path, rows: list[ScanRow], data: list, settings: dict) -
             r.lu_state = "start"
         n_ok += 1
     return f"{n_ok} spelbara ben klara, {n_wait} väntar på startelvan, {n_bench} stoppade (inte i startelvan)"
+
+
+def _pin_status(cache_dir, settings: dict, ok: bool, detail: str = "") -> None:
+    """15/12: avbrottslarm för Pinnacle (telegram_bot.source_status). Får aldrig stoppa skanningen."""
+    try:
+        from .telegram_bot import source_status
+        source_status(Path(cache_dir).parent, settings, "Pinnacle", ok, detail)
+    except Exception as e:  # noqa: BLE001
+        print(f"Avbrottslarm: fel {type(e).__name__}: {e}")
 
 
 def scan_once(root: Path, settings_path: Path, notify: bool = True) -> list[ScanRow]:

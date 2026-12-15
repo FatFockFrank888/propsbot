@@ -106,3 +106,45 @@ def test_alert_throttled(tmp_path):
 def test_no_token_no_network(tmp_path, monkeypatch):
     monkeypatch.delenv("TELEGRAM_TOKEN", raising=False)
     assert tg.poll_taken(tmp_path, S, TIERS, log=lambda *_: None) == []
+
+
+def test_source_outage_alarm_once_and_back(tmp_path):
+    api = FakeApi()
+    t0 = 1_800_000_000
+    st = lambda ok, dt: tg.source_status(tmp_path, S, "Pinnacle", ok, "HTTP 503", now=t0 + dt, api=api)
+    assert st(True, 0) is None and not (tmp_path / tg.STATE).exists()       # normalläget skriver inget
+    assert st(False, 0) is None and st(False, 600) is None                   # enstaka fel: inget larm
+    assert st(False, 1200) is None                                           # 3 skanningar men bara 20 min
+    assert st(False, 1800) == "larm"
+    assert st(False, 2400) is None and st(False, 9000) is None               # ett larm per avbrott
+    assert st(True, 9600) == "tillbaka"
+    sent = [b for m, b in api.calls if m == "sendMessage"]
+    assert len(sent) == 2 and "svarar inte sedan" in sent[0]["text"] and "HTTP 503" in sent[0]["text"]
+    assert sent[1]["disable_notification"] and "160 min" in sent[1]["text"]
+    assert st(False, 20000) is None                                          # nytt avbrott räknas från början
+    assert tg.load_state(tmp_path)["avbrott"]["Pinnacle"]["n"] == 1
+
+
+def test_source_outage_short_blip_no_message(tmp_path):
+    api = FakeApi()
+    for dt in (0, 600):
+        tg.source_status(tmp_path, S, "Pinnacle", False, "503", now=1_800_000_000 + dt, api=api)
+    assert tg.source_status(tmp_path, S, "Pinnacle", True, now=1_800_001_200, api=api) is None
+    assert api.calls == [] and "Pinnacle" not in tg.load_state(tmp_path)["avbrott"]
+
+
+def test_source_outage_silent_without_chat(tmp_path):
+    api = FakeApi()
+    for dt in range(0, 4000, 600):
+        assert tg.source_status(tmp_path, {}, "Pinnacle", False, "503", now=1_800_000_000 + dt, api=api) is None
+    assert api.calls == []
+
+
+def test_source_status_keeps_other_state_keys(tmp_path):
+    tg.save_state(tmp_path, {"alerts": {"nba": 1}, "offset": 7})
+    api = FakeApi()
+    for dt in range(0, 2400, 600):
+        tg.source_status(tmp_path, S, "Pinnacle", False, "503", now=1_800_000_000 + dt, api=api)
+    st = tg.load_state(tmp_path)
+    assert st["alerts"] == {"nba": 1} and st["offset"] == 7 and st["avbrott"]["Pinnacle"]["larmat"]
+    assert not (tmp_path / (tg.STATE + ".tmp")).exists()

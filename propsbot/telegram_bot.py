@@ -47,7 +47,10 @@ def load_state(root: Path) -> dict:
 
 
 def save_state(root: Path, st: dict) -> None:
-    (root / STATE).write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    """Atomärt (15/12): en halvskriven fil får aldrig läsas som {} och radera övriga nycklar."""
+    tmp = root / (STATE + ".tmp")
+    tmp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, root / STATE)
 
 
 # ------------------------------------------------------------------ Telegram-API
@@ -245,3 +248,48 @@ def alert(root: Path, settings: dict, key: str, text: str, now: float | None = N
         save_state(root, st)
         return True
     return False
+
+
+OUTAGE_MIN_S = 30 * 60      # 15/12: larma först när källan varit nere minst 30 min ...
+OUTAGE_MIN_SCANS = 3        # ... och i minst 3 skanningar i rad (enstaka fel larmar aldrig)
+
+
+def source_status(root: Path, settings: dict, source: str, ok: bool, detail: str = "",
+                  now: float | None = None, api=_api) -> str | None:
+    """Avbrottslarm per källa (15/12, Pinnacle låg nere 14/12 12–16 UTC utan larm).
+    Ett larm per avbrott när källan varit nere i OUTAGE_MIN_S och OUTAGE_MIN_SCANS skanningar,
+    och ett tyst besked när den svarar igen. Returnerar "larm", "tillbaka" eller None."""
+    now = now or time.time()
+    st = load_state(root)
+    if ok and source not in (st.get("avbrott") or {}):
+        return None                                      # normalläget: inget att spara
+    o = (st.setdefault("avbrott", {})).get(source) or {}
+    chat = (settings.get("telegram_chats") or {}).get("main")
+    on = bool(chat) and settings.get("telegram_health", True)
+    out = None
+    if ok:
+        if o.get("larmat") and on:
+            mins = round((now - o["sedan"]) / 60)
+            r = api("sendMessage", {"chat_id": chat, "disable_notification": True,
+                                    "text": f"✅ Propsbot: {source} svarar igen efter cirka {mins} min."})
+            if r and r.get("ok"):
+                out = "tillbaka"
+        o = None
+    else:
+        o = {"sedan": o.get("sedan", now), "n": o.get("n", 0) + 1, "larmat": o.get("larmat", False),
+             "fel": detail[:200]}
+        if on and not o["larmat"] and o["n"] >= OUTAGE_MIN_SCANS and now - o["sedan"] >= OUTAGE_MIN_S:
+            since = _local(o["sedan"]).strftime("%H:%M")
+            r = api("sendMessage", {"chat_id": chat, "text":
+                    f"⚠️ Propsbot: {source} svarar inte sedan {since} ({o['n']} skanningar i rad). "
+                    f"Spel som jämförs mot {source} hittas inte under tiden. Senaste fel: {detail[:150]}"})
+            if r and r.get("ok"):
+                o["larmat"] = True
+                out = "larm"
+    st = load_state(root)                                # läs om efter nätverksanropet: rör bara vår nyckel
+    if o is None:
+        (st.get("avbrott") or {}).pop(source, None)
+    else:
+        st.setdefault("avbrott", {})[source] = o
+    save_state(root, st)
+    return out
