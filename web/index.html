@@ -435,6 +435,7 @@
       <button class="sp" data-s="fotboll">⚽ Fotboll</button>
       <button class="sp" data-s="nba">🏀 NBA</button>
       <button class="sp" data-s="spelarprops">🧪 Spelarprops</button>
+      <button class="sp" data-s="tennis">🎾 Tennis</button>
     </div>
   </div>
   <!-- ======================================================= SPELA NU -->
@@ -468,6 +469,15 @@
       <select id="spSort" onchange="spSort=this.value;renderSp()" title="Sortera"><option value="avspark">Sortera: tid (senast först)</option><option value="edge">Edge (högst först)</option><option value="clv">CLV (högst först)</option></select>
       <span class="cnt" id="spCnt"></span></div>
     <div class="cards" id="spCards"></div>
+  </section>
+
+  <section id="tennis" class="hidden">
+    <div class="note" style="margin-top:0"><b>🎾 Skuggläge.</b> Kambi-bolagens odds på matchvinnare (ATP/WTA singel) mot Pinnacle utan marginal. Bara bokföring – inga notiser, ingen insats, ingår inte i A/B/C Tier. Går live först efter ca 150 avgjorda med positiv CLV och ROI.</div>
+    <div id="teSum" class="cards"></div>
+    <div class="fbar"><input class="grow" type="search" id="teQ" placeholder="Sök spelare eller turnering…" oninput="renderTennis()">
+      <select id="teStatus" onchange="renderTennis()" title="Status"><option value="">Status: alla</option><option value="öppen">Öppna</option><option value="vunnen">Vunna</option><option value="förlorad">Förlorade</option><option value="struken">Strukna</option></select>
+      <span class="cnt" id="teCnt"></span></div>
+    <div class="bc"><div class="wrap"><table class="ft" id="teTab"></table></div></div>
   </section>
 
   <!-- ======================================================= LIVE -->
@@ -2139,19 +2149,39 @@ function renderSp() {
   document.getElementById("spCards").innerHTML = rs.map(spCard).join("") || (all.length ? `<div class="emptybox"><b>Inga spel matchar filtret</b></div>`
     : `<div class="emptybox"><b>Inga testspel än</b>De bokförs när modellen hittar edge ≥ 2 % på bekräftade startare.</div>`);
 }
+let TEND = null;
+function renderTennis() {
+  const all = (TEND?.bets || []).slice(), sm = TEND?.sammanfattning || {}, q = nkey(document.getElementById("teQ").value || ""), st = document.getElementById("teStatus").value;
+  const tile = (k, v, x, c) => `<div><div class="k">${k}</div><div class="v ${c || ""}">${v}</div>${x ? `<div class="x">${x}</div>` : ""}</div>`;
+  const n = sm.avgjorda || 0, upd = TEND?.uppdaterad_ts ? fmtTs(TEND.uppdaterad_ts) : "–";
+  document.getElementById("teSum").innerHTML = `<div class="bc" style="grid-column:1/-1"><div class="stats">
+    ${tile("Skuggspel", all.length, `${sm.oppna || 0} öppna`)}
+    ${tile("Avgjorda", n, `av ca 150 som krävs`)}
+    ${tile("ROI flat", sm.roi == null ? "–" : sgn(sm.roi * 100) + " %", "vinst = odds − 1", cls(sm.roi))}
+    ${tile("CLV mot Pinnacle", sm.clv_pp == null ? "–" : sgn(sm.clv_pp, 2) + " pe", sm.slog_stangning == null ? "" : pct(sm.slog_stangning, 0) + " slog stängningen", cls(sm.clv_pp))}
+    ${tile("Senaste skanning", upd, "")}</div></div>`;
+  const rs = all.filter(b => (!st || b.status === st) && (!q || nkey(`${b.match} ${b.liga} ${b.spelare}`).includes(q))).sort((a, b) => (b.avspark || 0) - (a.avspark || 0));
+  document.getElementById("teCnt").textContent = `${rs.length} av ${all.length} spel`;
+  const clvOf = b => b.pin_stang_p && b.odds ? (b.pin_stang_p - 1 / b.odds) * 100 : null;
+  document.getElementById("teTab").innerHTML = rs.length ? `<tr><td class="why">Start</td><td class="why">Match</td><td class="why">Spel</td><td class="why">Bolag</td><td class="n why">Odds</td><td class="n why">Edge</td><td class="n why">CLV</td><td class="why">Status</td></tr>`
+    + rs.map(b => { const c = clvOf(b); return `<tr><td>${fmtTs(b.avspark)}</td><td>${esc(b.match)}<div class="x">${esc(b.liga)}</div></td><td>${esc(b.spelare)}</td><td>${esc(b.bolag)}</td>
+      <td class="n">${nf(b.odds)}</td><td class="n">${pct(b.edge)}</td><td class="n ${cls(c)}">${c == null ? "–" : sgn(c, 2)}</td><td>${statusBadge(b.status)}</td></tr>`; }).join("")
+    : `<tr><td><div class="emptybox"><b>Inga tennisspel än</b>Tennisen har uppehåll. Skuggspel bokförs när ATP- och WTA-säsongen startar efter årsskiftet.</div></td></tr>`;
+}
 function render() {
   AN.length = 0;
   document.querySelectorAll(".sp").forEach(b => b.classList.toggle("on", b.dataset.s === cur));
-  const SPV = cur === "spelarprops";
+  const TEV = cur === "tennis", SPV = cur === "spelarprops" || TEV;
   document.getElementById("tabs").classList.toggle("hidden", SPV);
-  const sp = SPV ? "🧪 Spelarprops" : cur === "alla" ? "Fotboll & NBA" : SPORTS[cur].name;
+  const sp = TEV ? "🎾 Tennis" : SPV ? "🧪 Spelarprops" : cur === "alla" ? "Fotboll & NBA" : SPORTS[cur].name;
   document.getElementById("heroEye").textContent = `${sp} · ${new Date().toLocaleDateString("sv-SE", {...tz, weekday: "long", day: "numeric", month: "long"})}`;
-  document.getElementById("heroTitle").textContent = SPV ? "Spelarprops (test)" : HERO[tab][0];
-  document.getElementById("heroLead").textContent = SPV ? "Testspår: vad hybridmodellen hade spelat på bekräftade startare, och vilken nivå spelet hade fått. Ingen insats, inga notiser." : HERO[tab][1];
+  document.getElementById("heroTitle").textContent = TEV ? "Tennis (skuggläge)" : SPV ? "Spelarprops (test)" : HERO[tab][0];
+  document.getElementById("heroLead").textContent = TEV ? "Matchvinnare hos Paf, ATG och Svenska Spel mot Pinnacle utan marginal. Loggas för att bevisa edge – inga notiser, ingen insats." : SPV ? "Testspår: vad hybridmodellen hade spelat på bekräftade startare, och vilken nivå spelet hade fått. Ingen insats, inga notiser." : HERO[tab][1];
   document.querySelectorAll(".tab[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === tab));
   ["nu", "live", "avg", "mina", "minbok", "topp", "radar", "res", "bok", "param"].forEach(id => document.getElementById(id).classList.toggle("hidden", SPV || id !== tab));
-  document.getElementById("spelarprops").classList.toggle("hidden", !SPV);
-  if (SPV) renderSp(); else ({nu: renderNu, live: renderLive, avg: renderAvg, mina: renderMina, minbok: renderMinbok, topp: renderTopp, radar: renderRadar, res: renderRes, bok: renderBok, param: renderParam})[tab]();
+  document.getElementById("spelarprops").classList.toggle("hidden", !SPV || TEV);
+  document.getElementById("tennis").classList.toggle("hidden", !TEV);
+  if (TEV) renderTennis(); else if (SPV) renderSp(); else ({nu: renderNu, live: renderLive, avg: renderAvg, mina: renderMina, minbok: renderMinbok, topp: renderTopp, radar: renderRadar, res: renderRes, bok: renderBok, param: renderParam})[tab]();
   history.replaceState(null, "", `#${cur}${tab === "nu" ? "" : "/" + tab}`);
 }
 async function load() {
@@ -2164,6 +2194,7 @@ async function load() {
   try { MINAD = await (await fetch("mina_spel.json?t=" + Date.now(), {cache: "no-store"})).json(); } catch (e) { MINAD = null; }
   try { const r = await fetch("spelarprops.json?t=" + Date.now(), {cache: "no-store"}); SPD = r.ok ? await r.json() : null; } catch (e) { SPD = null; }
   try { const r = await fetch("oddsvakt.json?t=" + Date.now(), {cache: "no-store"}); VAKTD = r.ok ? await r.json() : null; } catch (e) { VAKTD = null; }
+  try { const r = await fetch("tennis.json?t=" + Date.now(), {cache: "no-store"}); TEND = r.ok ? await r.json() : null; } catch (e) { TEND = null; }
   buildAll(); buildTiers();
   { const tm = new Map(TIER.map(t => [t.ident, t.tier])); ALL.forEach(r => { r.tier = tm.get(r.pk) || "-"; }); }
   // Notisens knapp "Öppna" (#ta=<spel>): öppna "Jag tog spelet" för just det spelet direkt.
@@ -2199,7 +2230,7 @@ let TAKE_ID = null;
            setTimeout(() => toast("✅ <b>Kopplad till boten</b> – spelen du tar synkas nu mellan dina enheter.", "won"), 800);
            for (const [id, x] of Object.entries(pending())) sendMina({...x, bet: undefined}); } }
 { const [s, t] = location.hash.slice(1).split("/");
-  if (SPORTS[s] || s === "alla" || s === "spelarprops") cur = s;
+  if (SPORTS[s] || s === "alla" || s === "spelarprops" || s === "tennis") cur = s;
   if (["nu", "live", "avg", "mina", "minbok", "topp", "radar", "res", "bok", "param"].includes(t)) tab = t;
   if (location.hash === "#bokforing") tab = "bok"; }
 load(); setInterval(load, 120000);
