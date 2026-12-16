@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-16T05:12:44+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-16T06:10:16+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,23 +6,23 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 2 | 2 | 1 | 1 | 0 | – | – | 0.0 | 3.24 (–) | 3.24 | 1.00 | +100.0 % | 1.11 | – |
 | spel | 20 | 20 | 7 | 3 | 12 | -4.1 % | +13.0 % | 1.6 | 3.50 (–) | 3.50 | 1.00 | +83.3 % | 0.96 | – |
-| skugga | 55 | 55 | 11 | 3 | 37 | -4.9 % | -1.8 % | 6.1 | 2.03 (–) | 1.98 | 0.91 | +76.6 % | 1.40 | – |
+| skugga | 59 | 59 | 11 | 3 | 37 | -4.9 % | -1.8 % | 6.1 | 2.03 (–) | 1.98 | 0.91 | +76.6 % | 1.40 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **insufficient_data** | 18 | 1.80 (–) | +60.0 % | -78.0 % |
+| assists | **insufficient_data** | 19 | 1.80 (–) | +60.0 % | -78.0 % |
 | blocks | **insufficient_data** | 7 | 5.03 (–) | +100.0 % | +54.8 % |
 | pa | **insufficient_data** | 7 | 1.46 (–) | +71.4 % | +6.9 % |
 | points | **insufficient_data** | 11 | 4.21 (–) | +90.9 % | +63.4 % |
 | pr | **insufficient_data** | 3 | 1.93 (–) | +100.0 % | +3.5 % |
 | pra | **insufficient_data** | 3 | 1.51 (–) | +66.7 % | -37.0 % |
-| ra | **insufficient_data** | 6 | 3.11 (–) | +100.0 % | -100.0 % |
-| rebounds | **insufficient_data** | 8 | 1.92 (–) | +100.0 % | -28.0 % |
+| ra | **insufficient_data** | 7 | 3.11 (–) | +100.0 % | -100.0 % |
+| rebounds | **insufficient_data** | 9 | 1.92 (–) | +100.0 % | -28.0 % |
 | steals | **insufficient_data** | 3 | 4.23 (–) | +100.0 % | +76.7 % |
-| threes | **insufficient_data** | 11 | 0.11 (–) | +55.6 % | -0.2 % |
+| threes | **insufficient_data** | 12 | 0.11 (–) | +55.6 % | -0.2 % |
 
 ## Skarp stängning per status
 
