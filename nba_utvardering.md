@@ -1,11 +1,11 @@
-# NBA – utvärdering på framåtriktad data (2026-12-16T04:07:31+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-16T04:11:14+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 2 | 2 | 1 | 1 | 0 | – | – | 0.0 | 3.24 (–) | 3.24 | 1.00 | +100.0 % | 1.11 | – |
-| spel | 19 | 19 | 6 | 3 | 6 | +0.5 % | +24.6 % | 1.0 | 3.38 (–) | 3.38 | 1.00 | +82.4 % | 1.01 | – |
+| spel | 19 | 19 | 6 | 3 | 6 | +0.5 % | +24.6 % | 1.0 | 3.50 (–) | 3.50 | 1.00 | +83.3 % | 0.96 | – |
 | skugga | 48 | 48 | 10 | 3 | 27 | +10.9 % | +11.6 % | 2.0 | 2.03 (–) | 1.98 | 0.91 | +76.6 % | 1.40 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
@@ -14,7 +14,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
 | assists | **insufficient_data** | 16 | 1.80 (–) | +60.0 % | -56.0 % |
-| blocks | **insufficient_data** | 7 | 4.95 (–) | +100.0 % | +54.8 % |
+| blocks | **insufficient_data** | 7 | 5.03 (–) | +100.0 % | +54.8 % |
 | pa | **insufficient_data** | 7 | 1.46 (–) | +71.4 % | +24.7 % |
 | points | **insufficient_data** | 11 | 4.21 (–) | +90.9 % | +89.0 % |
 | pr | **insufficient_data** | 2 | 1.93 (–) | +100.0 % | +107.0 % |
@@ -31,7 +31,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | Bokföring | Status | n | CLV pe skarp | ROI flat |
 |---|---|---|---|---|
 | live | ? | 2 | 3.24 | – |
-| spel | ? | 17 | 3.38 | +0.5 % |
+| spel | ? | 18 | 3.50 | +0.5 % |
 | skugga | ? | 41 | 1.76 | +10.9 % |
 | skugga | borttagen | 3 | 2.08 | – |
 | skugga | flyttad linje (för oss) | 2 | 7.01 | – |
