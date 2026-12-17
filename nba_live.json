@@ -2324,16 +2324,16 @@
 "utfall": null,
 "resultat_enheter": null,
 "modell_edge": 0.21401513137477846,
-"stangning_ts": 1797536083.7255344,
+"stangning_ts": 1797536555.827599,
 "analys": {
-"p_stack": 0.625,
+"p_stack": 0.6048,
 "p_modell_min": 0.4976,
 "minuter": 40.4,
 "minuter_sd": 4.7,
-"p_faktorer": 0.6228,
+"p_faktorer": 0.6039,
 "p_faktorer_ra": 0.5884,
 "vantat_faktorer": 2.35,
-"p_betyg": 0.6155,
+"p_betyg": 0.5964,
 "p_betyg_ra": 0.4599,
 "vantat_betyg": 2.88,
 "minuter_faktorer": 34.3,
@@ -2360,12 +2360,12 @@
 "traff_mot_n": 2,
 "traff_hemmaborta": 0.571,
 "traff_hemmaborta_n": 14,
-"p_kalib": 0.6577,
-"p_blend": 0.6176,
+"p_kalib": 0.6397,
+"p_blend": 0.5985,
 "kalib_modell": "M2",
 "p_modell": 0.4968,
-"p_marknad": 0.625,
-"p_slutlig": 0.6176,
+"p_marknad": 0.6048,
+"p_slutlig": 0.5985,
 "vantat": 2.72,
 "nb_r": 30,
 "modell_vikt": 0.06,
@@ -2464,7 +2464,7 @@
 "minuter_sd_faktorer": 4.7,
 "ref": {
 "pin_p": null,
-"dk_p": null,
+"dk_p": 0.5971112459955764,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -2510,18 +2510,28 @@
 "bolag": "unibet",
 "over": 1.82,
 "under": 1.91
+},
+{
+"bolag": "us_draftkings",
+"over": 2.27,
+"under": 1.592
+},
+{
+"bolag": "us_fanduel",
+"over": 2.24,
+"under": 1.602
 }
 ]
 },
 "prognos": 2.7181306397025335,
-"analys_ts": 1797536083.7260041,
+"analys_ts": 1797536555.8284342,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797525025.3825173,
-"skarp_stang_p": 0.625,
-"skarp_stang_ts": 1797536083.5882654,
+"skarp_stang_p": 0.6048413434246143,
+"skarp_stang_ts": 1797536555.5948222,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.5937205092797914,
-"fd_stang_p": 0.5955310889066772,
+"dk_stang_p": 0.5971112459955764,
+"fd_stang_p": 0.5921276363614534,
 "bolag_bokning": {
 "ts": 1797525025.3934476,
 "odds": {
@@ -2548,11 +2558,19 @@
 "fd_p": 0.5921276363614534
 },
 "bolag_stangning": {
-"ts": 1797536083.7423358,
+"ts": 1797536555.8442764,
 "odds": {
 "unibet": {
 "over": 1.82,
 "under": 1.91
+},
+"fanduel": {
+"over": 2.24,
+"under": 1.602
+},
+"draftkings": {
+"over": 2.27,
+"under": 1.592
 }
 },
 "pin_flyttad": false,
@@ -2560,15 +2578,17 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.5971112459955764,
+"fd_p": 0.5921276363614534
 },
-"bolag_stang_ts": 1797536083.7423358,
+"bolag_stang_ts": 1797536555.8442764,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 10.143979057591624,
+"clv_skarp_pp": 8.12811340005305,
 "clv_pin_pp": null,
-"clv_dk_pp": 7.01602998557076,
-"clv_fd_pp": 7.197087948259339,
+"clv_dk_pp": 7.3551036571492645,
+"clv_fd_pp": 6.856742693736962,
 "clv_bv_pp": null
 },
 {
@@ -2811,7 +2831,7 @@
 "skarp_stang_ts": 1797528442.952967,
 "skarp_kalla": "skanning",
 "pin_stang_p": 0.4973759881632933,
-"dk_stang_p": 0.483578218291135,
+"dk_stang_p": 0.48435233985191184,
 "bolag_bokning": {
 "ts": 1797525806.636967,
 "odds": {
@@ -2838,11 +2858,19 @@
 "dk_p": 0.5088863474819337
 },
 "bolag_stangning": {
-"ts": 1797536083.7423358,
+"ts": 1797536555.8442764,
 "odds": {
+"fanduel": {
+"over": 1.833,
+"under": 1.909
+},
 "draftkings": {
-"over": 1.81,
-"under": 1.92
+"over": 1.82,
+"under": 1.926
+},
+"bovada": {
+"over": 1.833,
+"under": 1.909
 },
 "pinnacle (16.5)": {
 "over": 2.305,
@@ -2856,18 +2884,20 @@
 "fd_linje": null,
 "bv_linje": null,
 "pin_p": 0.4973759881632933,
-"dk_p": 0.483578218291135
+"dk_p": 0.48435233985191184,
+"fd_p": 0.4887567765354278,
+"bv_p": 0.4887567765354278
 },
-"bolag_stang_ts": 1797536083.7423358,
+"bolag_stang_ts": 1797536555.8442764,
 "skarp_verifierad": false,
 "skarp_status": null,
 "clv_skarp_pp": 1.462742424629171,
 "clv_pin_pp": 2.118551197281715,
-"clv_dk_pp": 0.7387742100658845,
-"clv_fd_pp": 0.8161863661435675,
-"clv_bv_pp": 0.14341608163875863,
-"fd_stang_p": 0.48435233985191184,
-"bv_stang_p": 0.47762463700686375,
+"clv_dk_pp": 0.8161863661435675,
+"clv_fd_pp": 1.2566300344951653,
+"clv_bv_pp": 1.2566300344951653,
+"fd_stang_p": 0.4887567765354278,
+"bv_stang_p": 0.4887567765354278,
 "nyhet_lag_status": "lag:kyrie irving",
 "nyhet_lag": "Lagkamrat ute: Kyrie Irving (out). Modellen nu: Zaccharie Risacher väntat 17.1 (29 min), under 15.5 43%, edge vid 2.10: -10% (vid bokning modell +12%)",
 "nyhet_lag_ts": "2026-12-17T18:29:16+00:00",
