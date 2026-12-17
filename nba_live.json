@@ -894,7 +894,7 @@
 },
 "bolag_stang_ts": 1797433201.4174328,
 "skarp_verifierad": false,
-"skarp_status": null,
+"skarp_status": "borttagen",
 "clv_skarp_pp": 4.883499625143751,
 "clv_pin_pp": 4.7219753497314105,
 "clv_dk_pp": 1.3452047994939265,
@@ -931,7 +931,7 @@
 "edge": 0.10947846510909254,
 "spela_fran": 1.58,
 "insats_pct": 0.012,
-"stangning": 1.71,
+"stangning": 1.68,
 "status": "öppen",
 "stopp": "",
 "clv_signal": false,
@@ -941,20 +941,20 @@
 "utfall": null,
 "resultat_enheter": null,
 "modell_edge": 0.10947846510909254,
-"stangning_ts": 1797441912.6619635,
+"stangning_ts": 1797465777.7077072,
 "analys": {
-"p_stack": 0.6564,
-"p_modell_min": 0.8421,
-"minuter": 30.6,
+"p_stack": 0.6166,
+"p_modell_min": 0.8033,
+"minuter": 35.4,
 "minuter_sd": 4.0,
-"p_faktorer": 0.6594,
-"p_faktorer_ra": 0.849,
-"vantat_faktorer": 0.65,
-"p_betyg": 0.6551,
-"p_betyg_ra": 0.6067,
-"vantat_betyg": 1.37,
-"minuter_faktorer": 27.0,
-"f_anv": 1.0,
+"p_faktorer": 0.6195,
+"p_faktorer_ra": 0.8143,
+"vantat_faktorer": 0.78,
+"p_betyg": 0.6146,
+"p_betyg_ra": 0.5365,
+"vantat_betyg": 1.58,
+"minuter_faktorer": 31.7,
+"f_anv": 1.015,
 "f_miljo": 1.0,
 "f_tempo": 1.013,
 "f_pos": 1.035,
@@ -965,7 +965,7 @@
 "f_minutbegransning": false,
 "f_tillbaka": false,
 "f_miljo_kalla": "pinnacle",
-"f_lag_poang": 113.5,
+"f_lag_poang": 113.0,
 "f_mot_n": 0,
 "traff_l5": 1.0,
 "traff_l5_n": 5,
@@ -977,18 +977,18 @@
 "traff_mot_n": 0,
 "traff_hemmaborta": 0.5,
 "traff_hemmaborta_n": 12,
-"p_kalib": 0.6564,
-"p_blend": 0.6596,
+"p_kalib": 0.6166,
+"p_blend": 0.6199,
 "kalib_modell": "M0",
-"p_modell": 0.8566,
-"p_marknad": 0.6564,
-"p_slutlig": 0.6596,
-"vantat": 0.71,
+"p_modell": 0.8309,
+"p_marknad": 0.6166,
+"p_slutlig": 0.6199,
+"vantat": 0.81,
 "nb_r": 30,
 "modell_vikt": 0.01,
 "dq": 0.33,
 "matcher": 5,
-"nivajustering": 0.12,
+"nivajustering": 0.19,
 "logg": [
 {
 "ts": 1797300000.0,
@@ -1064,13 +1064,19 @@
 "franvaro": [
 {
 "namn": "Terrence Shannon Jr.",
-"status": "day-to-day",
+"status": "out",
 "min": 27.8,
 "redan_borta": false
 },
 {
-"namn": "Joan Beringer",
+"namn": "Bones Hyland",
 "status": "day-to-day",
+"min": 24.6,
+"redan_borta": false
+},
+{
+"namn": "Joan Beringer",
+"status": "out",
 "min": 18.0,
 "redan_borta": false
 }
@@ -1081,7 +1087,7 @@
 "minuter_sd_faktorer": 4.0,
 "ref": {
 "pin_p": null,
-"dk_p": 0.6447077735080733,
+"dk_p": 0.6108332761381289,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -1090,60 +1096,60 @@
 "odds_bolag": [
 {
 "bolag": "atg",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "betmgm",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "expekt",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "leovegas",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "paf",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "svenskaspel",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "unibet",
-"over": 2.05,
-"under": 1.71
+"over": 2.07,
+"under": 1.68
 },
 {
 "bolag": "us_draftkings",
-"over": 2.54,
-"under": 1.485
+"over": 2.34,
+"under": 1.559
 },
 {
 "bolag": "us_fanduel",
-"over": 2.68,
-"under": 1.435
+"over": 2.4,
+"under": 1.532
 }
 ]
 },
-"prognos": 0.7058542836335999,
-"analys_ts": 1797441912.6663892,
+"prognos": 0.8147895079628987,
+"analys_ts": 1797465777.7118912,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797436445.4814494,
-"skarp_stang_p": 0.6563521686384965,
-"skarp_stang_ts": 1797441912.4987283,
+"skarp_stang_p": 0.6165685126131029,
+"skarp_stang_ts": 1797465777.528593,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.6447077735080733,
-"fd_stang_p": 0.6678115678465072,
+"dk_stang_p": 0.6108332761381289,
+"fd_stang_p": 0.6222714942078365,
 "bolag_bokning": {
 "ts": 1797436445.504017,
 "odds": {
@@ -1170,11 +1176,19 @@
 "fd_p": 0.6529059101012261
 },
 "bolag_stangning": {
-"ts": 1797465368.144055,
+"ts": 1797465777.7342684,
 "odds": {
 "unibet": {
 "over": 2.07,
 "under": 1.68
+},
+"draftkings": {
+"over": 2.34,
+"under": 1.559
+},
+"fanduel": {
+"over": 2.4,
+"under": 1.532
 }
 },
 "pin_flyttad": false,
@@ -1182,15 +1196,17 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.6108332761381289,
+"fd_p": 0.6222714942078365
 },
-"bolag_stang_ts": 1797465368.144055,
+"bolag_stang_ts": 1797465777.7342684,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 7.155684700106968,
+"clv_skarp_pp": 3.177319097567599,
 "clv_pin_pp": null,
-"clv_dk_pp": 5.991245187064642,
-"clv_fd_pp": 8.301624620908033,
+"clv_dk_pp": 2.603795450070201,
+"clv_fd_pp": 3.7476172570409583,
 "clv_bv_pp": null,
 "nyhet_lag_status": "lag:joan beringer,terrence shannon jr",
 "nyhet_lag": "Lagkamrat ute: Terrence Shannon Jr. (out), Joan Beringer (out). Modellen nu: LaMelo Ball väntat 0.8 (35 min), under 1.5 80%, edge vid 1.71: +37% (vid bokning modell +11%)",
@@ -1221,7 +1237,7 @@
 "edge": 0.10261394831292203,
 "spela_fran": 1.7,
 "insats_pct": 0.01,
-"stangning": 1.65,
+"stangning": 1.64,
 "status": "öppen",
 "stopp": "",
 "clv_signal": false,
@@ -1231,20 +1247,20 @@
 "utfall": null,
 "resultat_enheter": null,
 "modell_edge": 0.10261394831292203,
-"stangning_ts": 1797441912.6619635,
+"stangning_ts": 1797465777.7077072,
 "analys": {
-"p_stack": 0.5983,
-"p_modell_min": 0.6248,
-"minuter": 32.8,
+"p_stack": 0.5804,
+"p_modell_min": 0.5563,
+"minuter": 37.9,
 "minuter_sd": 4.2,
-"p_faktorer": 0.6024,
-"p_faktorer_ra": 0.6699,
-"vantat_faktorer": 1.19,
-"p_betyg": 0.6044,
-"p_betyg_ra": 0.7016,
-"vantat_betyg": 1.1,
-"minuter_faktorer": 29.4,
-"f_anv": 1.0,
+"p_faktorer": 0.5802,
+"p_faktorer_ra": 0.5769,
+"vantat_faktorer": 1.4,
+"p_betyg": 0.5838,
+"p_betyg_ra": 0.6421,
+"vantat_betyg": 1.27,
+"minuter_faktorer": 33.2,
+"f_anv": 1.045,
 "f_miljo": 1.0,
 "f_tempo": 1.01,
 "f_pos": 0.994,
@@ -1255,7 +1271,7 @@
 "f_minutbegransning": false,
 "f_tillbaka": false,
 "f_miljo_kalla": "pinnacle",
-"f_lag_poang": 113.5,
+"f_lag_poang": 113.0,
 "f_mot_n": 3,
 "traff_l5": 0.6,
 "traff_l5_n": 5,
@@ -1267,18 +1283,18 @@
 "traff_mot_n": 3,
 "traff_hemmaborta": 0.786,
 "traff_hemmaborta_n": 14,
-"p_kalib": 0.5983,
-"p_blend": 0.5998,
+"p_kalib": 0.5804,
+"p_blend": 0.5797,
 "kalib_modell": "M0",
-"p_modell": 0.625,
-"p_marknad": 0.5983,
-"p_slutlig": 0.5998,
-"vantat": 1.32,
+"p_modell": 0.5673,
+"p_marknad": 0.5804,
+"p_slutlig": 0.5797,
+"vantat": 1.52,
 "nb_r": 15,
 "modell_vikt": 0.05,
 "dq": 0.73,
 "matcher": 11,
-"nivajustering": 0.0,
+"nivajustering": 0.03,
 "logg": [
 {
 "ts": 1797300000.0,
@@ -1354,13 +1370,19 @@
 "franvaro": [
 {
 "namn": "Terrence Shannon Jr.",
-"status": "day-to-day",
+"status": "out",
 "min": 27.8,
 "redan_borta": false
 },
 {
-"namn": "Joan Beringer",
+"namn": "Bones Hyland",
 "status": "day-to-day",
+"min": 24.6,
+"redan_borta": false
+},
+{
+"namn": "Joan Beringer",
+"status": "out",
 "min": 18.0,
 "redan_borta": false
 }
@@ -1371,7 +1393,7 @@
 "minuter_sd_faktorer": 4.2,
 "ref": {
 "pin_p": null,
-"dk_p": 0.6045246022507758,
+"dk_p": 0.5685147025303039,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -1380,43 +1402,43 @@
 "odds_bolag": [
 {
 "bolag": "atg",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "betmgm",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "expekt",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "leovegas",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "paf",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "svenskaspel",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "unibet",
-"over": 2.14,
-"under": 1.65
+"over": 2.16,
+"under": 1.64
 },
 {
 "bolag": "us_draftkings",
-"over": 2.31,
-"under": 1.575
+"over": 2.13,
+"under": 1.662
 },
 {
 "bolag": "us_fanduel",
@@ -1425,14 +1447,14 @@
 }
 ]
 },
-"prognos": 1.318650663317534,
-"analys_ts": 1797441912.6663892,
+"prognos": 1.5221593890576468,
+"analys_ts": 1797465777.7118912,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797436445.4814668,
-"skarp_stang_p": 0.5983418410383343,
-"skarp_stang_ts": 1797441912.4987283,
+"skarp_stang_p": 0.5803671675236244,
+"skarp_stang_ts": 1797465777.528593,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.6045246022507758,
+"dk_stang_p": 0.5685147025303039,
 "fd_stang_p": 0.5921276363614534,
 "bolag_bokning": {
 "ts": 1797436445.504017,
@@ -1460,11 +1482,19 @@
 "fd_p": 0.6005145222696868
 },
 "bolag_stangning": {
-"ts": 1797465368.144055,
+"ts": 1797465777.7342684,
 "odds": {
 "unibet": {
 "under": 1.64,
 "over": 2.16
+},
+"draftkings": {
+"over": 2.13,
+"under": 1.662
+},
+"fanduel": {
+"over": 2.24,
+"under": 1.602
 }
 },
 "pin_flyttad": false,
@@ -1472,14 +1502,16 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.5685147025303039,
+"fd_p": 0.5921276363614534
 },
-"bolag_stang_ts": 1797465368.144055,
+"bolag_stang_ts": 1797465777.7342684,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 5.189375360664039,
+"clv_skarp_pp": 3.3919080091930454,
 "clv_pin_pp": null,
-"clv_dk_pp": 5.807651481908183,
+"clv_dk_pp": 2.2066615098609965,
 "clv_fd_pp": 4.567954892975945,
 "clv_bv_pp": null,
 "nyhet_lag_status": "lag:joan beringer,terrence shannon jr",
@@ -1693,19 +1725,23 @@
 "pin_p": 0.45664904687384533
 },
 "bolag_stangning": {
-"ts": 1797465368.144055,
+"ts": 1797465777.7342684,
 "odds": {
-"unibet": {
-"over": 1.58,
-"under": 2.25
-},
 "pinnacle": {
 "over": 1.735,
 "under": 2.03
 },
+"fanduel": {
+"over": 1.667,
+"under": 2.18
+},
 "draftkings": {
-"over": 1.68,
-"under": 2.11
+"over": 1.658,
+"under": 2.15
+},
+"bovada": {
+"over": 1.667,
+"under": 2.15
 }
 },
 "pin_flyttad": false,
@@ -1715,16 +1751,303 @@
 "fd_linje": null,
 "bv_linje": null,
 "pin_p": 0.45664904687384533,
-"dk_p": 0.4372048676800969
+"dk_p": 0.4285857674075846,
+"fd_p": 0.4273464513549996,
+"bv_p": 0.43039756982832067
 },
-"bolag_stang_ts": 1797465368.144055,
+"bolag_stang_ts": 1797465777.7342684,
 "skarp_verifierad": false,
 "skarp_status": null,
 "clv_skarp_pp": 1.6992069403806542,
 "clv_pin_pp": 0.8218553600302714,
-"clv_dk_pp": -1.1225625593445698,
+"clv_dk_pp": -1.9844725865958035,
+"clv_fd_pp": -2.1084041918543015,
+"clv_bv_pp": -1.803292344522195,
+"dk_stang_p": 0.4285857674075846,
+"fd_stang_p": 0.4273464513549996,
+"bv_stang_p": 0.43039756982832067
+},
+{
+"key": "nba1028754481|jalen brunson|blocks|0.5|paf|under",
+"id": 7,
+"bokford": 1797465777.7076893,
+"match_id": "nba1028754481",
+"match": "New Orleans Pelicans – New York Knicks",
+"hemma": "New Orleans Pelicans",
+"borta": "New York Knicks",
+"liga": "NBA",
+"avspark": 1797469200.0,
+"spelare": "Jalen Brunson",
+"spelare_id": "jalen brunson",
+"marknad": "blocks",
+"linje": 0.5,
+"sida": "under",
+"bolag": "paf",
+"odds": 1.6,
+"sannolikhet": 0.7481677588381923,
+"ratt_odds": 1.3365986280307915,
+"edge": 0.19706841414110765,
+"spela_fran": 1.4,
+"insats_pct": 0.016,
+"stangning": 1.6,
+"status": "öppen",
+"stopp": "",
+"clv_signal": false,
+"forv_clv_pp": 12.316775883819231,
+"p_modell": null,
+"p_marknad": 0.7481677588381923,
+"utfall": null,
+"resultat_enheter": null,
+"modell_edge": 0.19706841414110765,
+"stangning_ts": 1797465777.7077072,
+"analys": {
+"p_stack": 0.7482,
+"p_modell_min": 0.623,
+"minuter": 40.1,
+"minuter_sd": 3.4,
+"p_faktorer": 0.74,
+"p_faktorer_ra": 0.5929,
+"vantat_faktorer": 0.5,
+"p_betyg": 0.7421,
+"p_betyg_ra": 0.6358,
+"vantat_betyg": 0.46,
+"minuter_faktorer": 35.9,
+"f_anv": 1.009,
+"f_miljo": 1.0,
+"f_tempo": 1.035,
+"f_pos": 1.111,
+"f_mot": 1.0,
+"f_minuter_bas": 36.2,
+"f_b2b": false,
+"f_tre_pa_fyra": true,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 115.8,
+"f_mot_n": 2,
+"traff_l5": 0.8,
+"traff_l5_n": 5,
+"traff_l10": 0.8,
+"traff_l10_n": 10,
+"traff_sasong": 0.769,
+"traff_sasong_n": 26,
+"traff_mot": 1.0,
+"traff_mot_n": 2,
+"traff_hemmaborta": 0.769,
+"traff_hemmaborta_n": 13,
+"p_kalib": 0.7482,
+"p_blend": 0.7418,
+"kalib_modell": "M0",
+"p_modell": 0.6305,
+"p_marknad": 0.7482,
+"p_slutlig": 0.7418,
+"vantat": 0.48,
+"nb_r": 15,
+"modell_vikt": 0.06,
+"dq": 0.8,
+"matcher": 12,
+"nivajustering": 0.03,
+"logg": [
+{
+"ts": 1797298200.0,
+"mot": "HOU",
+"hemma": false,
+"min": 36.0,
+"v": 2.0
+},
+{
+"ts": 1797125400.0,
+"mot": "MIA",
+"hemma": false,
+"min": 37.0,
+"v": 0.0
+},
+{
+"ts": 1796947200.0,
+"mot": "CHA",
+"hemma": false,
+"min": 37.0,
+"v": 0.0
+},
+{
+"ts": 1796598000.0,
+"mot": "WSH",
+"hemma": true,
+"min": 38.0,
+"v": 0.0
+},
+{
+"ts": 1796259600.0,
+"mot": "MIL",
+"hemma": false,
+"min": 38.0,
+"v": 0.0
+},
+{
+"ts": 1796173200.0,
+"mot": "CHI",
+"hemma": false,
+"min": 35.0,
+"v": 0.0
+},
+{
+"ts": 1795993200.0,
+"mot": "ATL",
+"hemma": true,
+"min": 31.0,
+"v": 1.0
+},
+{
+"ts": 1795824000.0,
+"mot": "MIA",
+"hemma": true,
+"min": 40.0,
+"v": 0.0
+},
+{
+"ts": 1795653000.0,
+"mot": "CLE",
+"hemma": true,
+"min": 36.0,
+"v": 0.0
+},
+{
+"ts": 1795395600.0,
+"mot": "IND",
+"hemma": true,
+"min": 32.0,
+"v": 0.0
+}
+],
+"franvaro": [
+{
+"namn": "Miles McBride",
+"status": "out",
+"min": 19.7,
+"redan_borta": false
+},
+{
+"namn": "Mohamed Diawara",
+"status": "out",
+"min": 11.4,
+"redan_borta": false
+}
+],
+"lag": "New York Knicks",
+"mot": "NO",
+"hemma": false,
+"minuter_sd_faktorer": 3.4,
+"ref": {
+"pin_p": null,
+"dk_p": 0.7412102961162226,
+"pin_linje": null,
+"dk_linje": null,
+"pin_flyttad": false,
+"pin_komb": false
+},
+"odds_bolag": [
+{
+"bolag": "atg",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "betmgm",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "expekt",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "kalshi",
+"over": 4.082,
+"under": 1.325
+},
+{
+"bolag": "leovegas",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "paf",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "svenskaspel",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "unibet",
+"over": 2.23,
+"under": 1.6
+},
+{
+"bolag": "us_draftkings",
+"over": 3.36,
+"under": 1.308
+}
+]
+},
+"prognos": 0.48171973451338024,
+"analys_ts": 1797465777.7118912,
+"modellversion": "2026-11-26-vikt0075",
+"prognos_ts": 1797465777.7076893,
+"skarp_stang_p": 0.7481677588381923,
+"skarp_stang_ts": 1797465777.528593,
+"skarp_kalla": "skanning",
+"dk_stang_p": 0.7412102961162226,
+"bolag_bokning": {
+"ts": 1797465777.7342684,
+"odds": {
+"unibet": {
+"over": 2.23,
+"under": 1.6
+},
+"draftkings": {
+"over": 3.36,
+"under": 1.308
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.7412102961162226
+},
+"bolag_stangning": {
+"ts": 1797465777.7342684,
+"odds": {
+"unibet": {
+"over": 2.23,
+"under": 1.6
+},
+"draftkings": {
+"over": 3.36,
+"under": 1.308
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.7412102961162226
+},
+"bolag_stang_ts": 1797465777.7342684,
+"skarp_verifierad": true,
+"skarp_status": null,
+"clv_skarp_pp": 12.316775883819231,
+"clv_pin_pp": null,
+"clv_dk_pp": 11.621029611622259,
 "clv_fd_pp": null,
-"clv_bv_pp": null,
-"dk_stang_p": 0.4372048676800969
+"clv_bv_pp": null
 }
 ]

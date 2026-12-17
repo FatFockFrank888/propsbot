@@ -1,28 +1,28 @@
-# NBA – utvärdering på framåtriktad data (2026-12-16T23:56:09+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-17T00:03:00+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| live | 6 | 6 | 4 | 2 | 2 | +14.0 % | -14.5 % | 1.0 | 3.24 (–) | 3.24 | 1.00 | +100.0 % | 1.11 | – |
-| spel | 40 | 40 | 12 | 3 | 18 | -1.3 % | +6.1 % | 2.5 | 3.50 (–) | 3.50 | 1.00 | +83.3 % | 0.96 | – |
-| skugga | 137 | 137 | 22 | 3 | 47 | -4.1 % | +1.6 % | 10.3 | 2.03 (–) | 1.98 | 0.91 | +76.6 % | 1.40 | – |
+| live | 7 | 7 | 4 | 2 | 2 | +14.0 % | -14.5 % | 1.0 | 3.79 (–) | 3.24 | 0.67 | +100.0 % | 2.31 | – |
+| spel | 44 | 44 | 15 | 3 | 18 | -1.3 % | +6.1 % | 2.5 | 2.59 (+1.09…+5.68) | 3.16 | 0.93 | +75.9 % | 1.52 | – |
+| skugga | 140 | 140 | 22 | 3 | 47 | -4.1 % | +1.6 % | 10.3 | 1.23 (+0.25…+2.27) | 1.72 | 0.88 | +69.4 % | 1.78 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **insufficient_data** | 35 | 1.80 (–) | +60.0 % | -61.1 % |
-| blocks | **insufficient_data** | 13 | 5.03 (–) | +100.0 % | +42.0 % |
-| pa | **insufficient_data** | 13 | 1.46 (–) | +71.4 % | +6.9 % |
-| points | **insufficient_data** | 38 | 4.21 (–) | +90.9 % | +36.7 % |
-| pr | **insufficient_data** | 10 | 1.93 (–) | +100.0 % | +3.5 % |
-| pra | **insufficient_data** | 5 | 1.51 (–) | +66.7 % | -37.0 % |
-| ra | **insufficient_data** | 14 | 3.11 (–) | +100.0 % | -100.0 % |
-| rebounds | **insufficient_data** | 24 | 1.92 (–) | +100.0 % | -3.3 % |
-| steals | **insufficient_data** | 9 | 4.23 (–) | +100.0 % | +76.7 % |
-| threes | **insufficient_data** | 22 | 0.11 (–) | +55.6 % | +30.6 % |
+| assists | **ok** | 35 | 2.32 (+1.75…+2.63) | +69.2 % | -61.1 % |
+| blocks | **ok** | 18 | 5.47 (+3.79…+7.00) | +100.0 % | +42.0 % |
+| pa | **osäker** | 13 | 1.75 (-3.14…+2.75) | +77.8 % | +6.9 % |
+| points | **ok** | 38 | 0.48 (+0.31…+5.94) | +77.3 % | +36.7 % |
+| pr | **ok** | 10 | 0.63 (+1.27…+2.58) | +50.0 % | +3.5 % |
+| pra | **osäker** | 5 | 0.26 (-3.49…+2.70) | +50.0 % | -37.0 % |
+| ra | **ok** | 15 | 2.79 (+2.36…+5.34) | +77.8 % | -100.0 % |
+| rebounds | **ok** | 24 | 1.03 (+1.12…+2.95) | +80.0 % | -3.3 % |
+| steals | **insufficient_data** | 11 | 4.77 (–) | +100.0 % | +76.7 % |
+| threes | **osäker** | 22 | -0.72 (-3.41…+1.11) | +38.5 % | +30.6 % |
 
 ## Skarp stängning per status
 
@@ -31,11 +31,14 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | Bokföring | Status | n | CLV pe skarp | ROI flat |
 |---|---|---|---|---|
 | live | ? | 2 | 3.24 | +14.0 % |
-| spel | ? | 18 | 3.50 | -1.3 % |
-| skugga | ? | 41 | 1.76 | -0.0 % |
-| skugga | borttagen | 3 | 2.08 | -37.7 % |
-| skugga | flyttad linje (för oss) | 2 | 7.01 | -100.0 % |
-| skugga | flyttad linje (mot oss) | 1 | 2.95 | +120.0 % |
+| live | borttagen | 1 | 4.88 | – |
+| spel | ? | 27 | 3.16 | -1.3 % |
+| spel | borttagen | 1 | 4.88 | – |
+| spel | flyttad linje (mot oss) | 1 | -15.02 | – |
+| skugga | ? | 69 | 1.62 | -0.0 % |
+| skugga | borttagen | 7 | -0.63 | -37.7 % |
+| skugga | flyttad linje (för oss) | 5 | 6.83 | -100.0 % |
+| skugga | flyttad linje (mot oss) | 4 | -9.17 | +120.0 % |
 
 ## Status per marknad
 
@@ -51,7 +54,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 
 | Odds | Avgjorda | ROI flat | CLV pe |
 |---|---|---|---|
-| 1.60–2.00 | 0 | – | – |
+| 1.60–2.00 | 0 | – | 4.88 |
 | 2.00–2.50 | 2 | +14.0 % | 3.24 |
 
 Status-kriterier och begränsningar: se modulens docstring och GRANSKNING_NBA.md.
