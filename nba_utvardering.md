@@ -1,27 +1,27 @@
-# NBA – utvärdering på framåtriktad data (2026-12-17T05:09:57+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-17T06:09:32+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| live | 8 | 8 | 5 | 2 | 6 | -7.7 % | +9.5 % | 1.4 | 4.93 (–) | 5.20 | 0.75 | +87.5 % | 2.04 | – |
-| spel | 59 | 59 | 17 | 3 | 57 | +15.5 % | +18.3 % | 6.0 | 2.95 (+2.41…+5.68) | 3.00 | 0.93 | +76.3 % | 1.02 | – |
-| skugga | 161 | 161 | 22 | 3 | 150 | +2.5 % | +5.1 % | 10.4 | 1.43 (+1.18…+2.27) | 1.40 | 0.86 | +71.4 % | 1.71 | – |
+| live | 8 | 8 | 5 | 2 | 8 | +13.5 % | +30.5 % | 1.4 | 4.93 (–) | 5.20 | 0.75 | +87.5 % | 2.04 | – |
+| spel | 59 | 59 | 17 | 3 | 59 | +17.6 % | +21.4 % | 6.0 | 2.95 (+2.41…+5.68) | 3.00 | 0.93 | +76.3 % | 1.02 | – |
+| skugga | 161 | 161 | 22 | 3 | 157 | +0.1 % | +3.0 % | 10.4 | 1.43 (+1.18…+2.27) | 1.40 | 0.86 | +71.4 % | 1.71 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 39 | 1.91 (+1.72…+1.90) | +69.2 % | -8.2 % |
-| blocks | **ok** | 21 | 5.84 (+3.79…+7.17) | +100.0 % | +24.8 % |
+| assists | **ok** | 39 | 1.91 (+1.72…+1.90) | +69.2 % | -10.5 % |
+| blocks | **ok** | 21 | 5.84 (+3.79…+7.17) | +100.0 % | +30.3 % |
 | pa | **osäker** | 14 | 1.09 (-3.14…+2.23) | +64.3 % | +17.2 % |
-| points | **ok** | 48 | 1.24 (+1.02…+5.94) | +77.1 % | +12.1 % |
+| points | **ok** | 48 | 1.24 (+1.02…+5.94) | +77.1 % | +9.8 % |
 | pr | **ok** | 11 | 2.19 (+1.27…+3.42) | +72.7 % | -6.0 % |
 | pra | **osäker** | 5 | 0.81 (-0.24…+2.70) | +60.0 % | -27.0 % |
 | ra | **ok** | 15 | 0.98 (+0.28…+5.34) | +66.7 % | -31.9 % |
-| rebounds | **ok** | 32 | 1.68 (+1.38…+2.95) | +84.4 % | +7.3 % |
-| steals | **insufficient_data** | 16 | 4.59 (–) | +87.5 % | +31.9 % |
+| rebounds | **ok** | 32 | 1.68 (+1.38…+2.95) | +84.4 % | -0.9 % |
+| steals | **insufficient_data** | 16 | 4.59 (–) | +87.5 % | +39.4 % |
 | threes | **osäker** | 27 | 0.02 (-3.41…+1.11) | +40.7 % | +10.6 % |
 
 ## Skarp stängning per status
@@ -30,12 +30,12 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 
 | Bokföring | Status | n | CLV pe skarp | ROI flat |
 |---|---|---|---|---|
-| live | ? | 6 | 5.20 | -22.4 % |
-| live | borttagen | 2 | 4.14 | +66.0 % |
-| spel | ? | 54 | 3.11 | +17.0 % |
-| spel | borttagen | 3 | 7.97 | -17.0 % |
+| live | ? | 6 | 5.20 | -6.8 % |
+| live | borttagen | 2 | 4.14 | +74.5 % |
+| spel | ? | 54 | 3.11 | +18.0 % |
+| spel | borttagen | 3 | 7.97 | +16.3 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
-| skugga | ? | 129 | 1.32 | +6.0 % |
+| skugga | ? | 129 | 1.32 | +2.9 % |
 | skugga | borttagen | 15 | 2.20 | -30.8 % |
 | skugga | flyttad linje (för oss) | 11 | 6.29 | +10.7 % |
 | skugga | flyttad linje (mot oss) | 6 | -7.12 | -12.6 % |
@@ -45,16 +45,16 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | Marknad | Status | Brier modell / marknad (n) | Skillnad 95 % | CLV pe (95 %) modelltest | LIVE avgjorda | LIVE ROI flat |
 |---|---|---|---|---|---|---|
 | assists | **insufficient_data** | – | – | – (–) | 1 | +66.0 % |
-| blocks | **insufficient_data** | – | – | – (–) | 1 | +60.0 % |
+| blocks | **insufficient_data** | – | – | – (–) | 2 | +71.5 % |
 | ra | **insufficient_data** | – | – | – (–) | 1 | -100.0 % |
-| steals | **insufficient_data** | – | – | – (–) | 0 | – |
+| steals | **insufficient_data** | – | – | – (–) | 1 | +71.0 % |
 | threes | **insufficient_data** | – | – | – (–) | 3 | -24.0 % |
 
 ## LIVE per oddsintervall
 
 | Odds | Avgjorda | ROI flat | CLV pe |
 |---|---|---|---|
-| 1.60–2.00 | 3 | +8.7 % | 6.69 |
+| 1.60–2.00 | 5 | +36.0 % | 6.69 |
 | 2.00–2.50 | 3 | -24.0 % | 2.00 |
 
 Status-kriterier och begränsningar: se modulens docstring och GRANSKNING_NBA.md.
