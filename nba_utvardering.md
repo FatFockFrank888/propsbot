@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-17T02:34:30+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-17T02:39:35+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 8 | 8 | 5 | 2 | 2 | +14.0 % | -14.5 % | 1.0 | 4.93 (–) | 5.20 | 0.75 | +87.5 % | 2.04 | – |
 | spel | 59 | 59 | 17 | 3 | 18 | -1.3 % | +6.1 % | 2.5 | 2.95 (+2.41…+5.68) | 3.00 | 0.93 | +76.3 % | 1.02 | – |
-| skugga | 161 | 161 | 22 | 3 | 47 | -4.1 % | +1.6 % | 10.3 | 1.40 (+1.14…+2.27) | 1.37 | 0.86 | +71.2 % | 1.72 | – |
+| skugga | 161 | 161 | 22 | 3 | 47 | -4.1 % | +1.6 % | 10.3 | 1.43 (+1.18…+2.27) | 1.40 | 0.86 | +71.4 % | 1.71 | – |
 | modelltest | 0 | 0 | 0 | 0 | 0 | – | – | 0.0 | – (–) | – | – | – | – | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -20,7 +20,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | pr | **ok** | 11 | 2.19 (+1.27…+3.42) | +72.7 % | +3.5 % |
 | pra | **osäker** | 5 | 0.81 (-0.24…+2.70) | +60.0 % | -37.0 % |
 | ra | **ok** | 15 | 0.98 (+0.28…+5.34) | +66.7 % | -100.0 % |
-| rebounds | **ok** | 32 | 1.57 (+1.38…+2.95) | +83.9 % | -3.3 % |
+| rebounds | **ok** | 32 | 1.68 (+1.38…+2.95) | +84.4 % | -3.3 % |
 | steals | **insufficient_data** | 16 | 4.59 (–) | +87.5 % | +76.7 % |
 | threes | **osäker** | 27 | 0.02 (-3.41…+1.11) | +40.7 % | +30.6 % |
 
@@ -35,7 +35,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | ? | 54 | 3.11 | -1.3 % |
 | spel | borttagen | 3 | 7.97 | – |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | – |
-| skugga | ? | 128 | 1.29 | -0.0 % |
+| skugga | ? | 129 | 1.32 | -0.0 % |
 | skugga | borttagen | 15 | 2.20 | -37.7 % |
 | skugga | flyttad linje (för oss) | 11 | 6.29 | -100.0 % |
 | skugga | flyttad linje (mot oss) | 6 | -7.12 | +120.0 % |
