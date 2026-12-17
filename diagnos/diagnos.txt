@@ -1,24 +1,121 @@
-Skanning 2026-12-17 01:18
-Kambi unibet (ubse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/ubse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi paf (paf): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/paf/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi atg (atg): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/atg/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi leovegas (leose): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/leose/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi svenskaspel (svenskaspel): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/svenskaspel/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi expekt (expektse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/expektse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-Kambi betmgm (betmgmse): FEL URLError för https://eu-offering.kambicdn.org/offering/v2018/betmgmse/listView/football/all/all/all/matches.json: <urlopen error timed out>
-VARNING: inget Kambi-bolag svarade.
+Skanning 2026-12-17 01:46
+Kambi unibet (ubse): OK, 19 matcher i valda ligor
+Kambi paf (paf): OK
+Kambi atg (atg): OK
+Kambi leovegas (leose): OK
+Kambi svenskaspel (svenskaspel): OK
+Kambi expekt (expektse): OK
+Kambi betmgm (betmgmse): OK
+Pinnacle: OK, 19 ligor
+Pinnacle: 19 matcher, matchlinjer för 15 av 19 Kambi-matcher, 0 spelarodds som används
+Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
+  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Pafos Or Hearts,Draw Or Hearts,Draw Or Pafos  ->  används inte (lagmarknad)
+  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Pafos & Over 2.5,Pafos & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Hearts & Over 2.5,Hearts & Under 2.5  ->  används inte (lagmarknad)
+  Double Chance | units=Regular | kategori=Team Props | deltagare=Pafos Or Hearts,Draw Or Hearts,Draw Or Pafos  ->  används inte (lagmarknad)
+  Half Time/Full Time | units=CombinedResult | kategori=Team Props | deltagare=Pafos - Pafos,Pafos - Hearts,Pafos - Draw,Draw - Pafos,Draw - Draw,Draw - Hearts,Hearts - Pafos,Hearts - Draw,Hearts - Hearts  ->  används inte (lagmarknad)
+  Hearts To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Winning Margin 1st Half | units=Regular | kategori=Team Props | deltagare=Pafos By 1,Pafos By 2+,Hearts By 1,Hearts By 2+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  3-Way Handicap Pafos -2 | units=Regular | kategori=Team Props | deltagare=Pafos (-2),Draw - (Pafos -2),Hearts (+2)  ->  används inte (lagmarknad)
+  Pafos Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  3-Way Handicap Pafos +1 | units=Regular | kategori=Team Props | deltagare=Pafos (+1),Draw - (Pafos +1),Hearts (-1)  ->  används inte (lagmarknad)
+  Pafos Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Total Goals Odd/Even 1st Half | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Either Team To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score | units=1st Goal | kategori=Team Props | deltagare=Pafos,Hearts,Neither  ->  används inte (lagmarknad)
+  Total Goals Range | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4 - 6,7+  ->  används inte (lagmarknad)
+  Pafos To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Pafos To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score 1st Half | units=1st Goal | kategori=Team Props | deltagare=Pafos,Hearts,Neither  ->  används inte (lagmarknad)
+  Correct Score 1st Half | units=Regular | kategori=Team Props | deltagare=Pafos 0, Hearts 0,Pafos 0, Hearts 1,Pafos 0, Hearts 2,Pafos 0, Hearts 3,Pafos 1, Hearts 0,Pafos 1, Hearts 1,Pafos 1, Hearts 2,Pafos 1, Hearts 3,Pafos 2, Hearts 0,Pafos 2, Hearts 1,Pafos 2, Hearts 2,Pafos 2, Hearts 3,Pafos 3, Hearts 0,Pafos 3, Hearts 1,Pafos 3, Hearts 2,Pafos 3, Hearts 3  ->  används inte (lagmarknad)
+  Hearts Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  Winning Margin | units=Regular | kategori=Team Props | deltagare=Pafos By 1,Pafos By 2,Pafos By 3,Pafos By 4+,Hearts By 1,Hearts By 2,Hearts By 3,Hearts By 4+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  Total Goals Range 1st Half | units=Regular | kategori=Team Props | deltagare=0 - 1,2 - 3,4+  ->  används inte (lagmarknad)
+  Hearts To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Pafos To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Hearts To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Pafos To Win To Nil 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Hearts To Win To Nil 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  3-Way Handicap Pafos -1 | units=Regular | kategori=Team Props | deltagare=Pafos (-1),Draw - (Pafos -1),Hearts (+1)  ->  används inte (lagmarknad)
+  Correct Score | units=Regular | kategori=Team Props | deltagare=Pafos 0, Hearts 0,Pafos 0, Hearts 1,Pafos 0, Hearts 2,Pafos 0, Hearts 3,Pafos 0, Hearts 4,Pafos 0, Hearts 5,Pafos 0, Hearts 6,Pafos 1, Hearts 0,Pafos 1, Hearts 1,Pafos 1, Hearts 2,Pafos 1, Hearts 3,Pafos 1, Hearts 4,Pafos 1, Hearts 5,Pafos 1, Hearts 6,Pafos 2, Hearts 0,Pafos 2, Hearts 1,Pafos 2, Hearts 2,Pafos 2, Hearts 3,Pafos 2, Hearts 4,Pafos 2, Hearts 5,Pafos 2, Hearts 6,Pafos 3, Hearts 0,Pafos 3, Hearts 1,Pafos 3, Hearts 2,Pafos 3, Hearts 3,Pafos 3, Hearts 4,Pafos 3, Hearts 5,Pafos 3, Hearts 6,Pafos 4, Hearts 0,Pafos 4, Hearts 1,Pafos 4, Hearts 2,Pafos 4, Hearts 3,Pafos 4, Hearts 4,Pafos 4, Hearts 5,Pafos 4, Hearts 6,Pafos 5, Hearts 0,Pafos 5, Hearts 1,Pafos 5, Hearts 2,Pafos 5, Hearts 3,Pafos 5, Hearts 4,Pafos 5, Hearts 5,Pafos 5, Hearts 6,Pafos 6, Hearts 0,Pafos 6, Hearts 1,Pafos 6, Hearts 2,Pafos 6, Hearts 3,Pafos 6, Hearts 4,Pafos 6, Hearts 5,Pafos 6, Hearts 6  ->  används inte (lagmarknad)
+  Exact Total Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Hearts Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Both Teams To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Hearts Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Draw No Bet 1st Half | units=Regular | kategori=Team Props | deltagare=Pafos,Hearts  ->  används inte (lagmarknad)
+  Total Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Exact Total Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5,6+  ->  används inte (lagmarknad)
+  Draw No Bet | units=Regular | kategori=Team Props | deltagare=Pafos,Hearts  ->  används inte (lagmarknad)
+  Pafos Goals Odd/Even | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
+  Both Teams To Score and Moneyline | units=Regular | kategori=Team Props | deltagare=Yes & Pafos,Yes & Draw,Yes & Hearts,No & Pafos,No & Draw,No & Hearts  ->  används inte (lagmarknad)
+  Odd/Even and Total Goals | units=Regular | kategori=Team Props | deltagare=Odd & Over 3.5,Odd & Under 3.5,Even & Over 3.5,Even & Under 3.5  ->  används inte (lagmarknad)
+  Both Teams To Score and Total Goals | units=Regular | kategori=Team Props | deltagare=Yes & Over 3.5,Yes & Under 3.5,No & Over 3.5,No & Under 3.5  ->  används inte (lagmarknad)
+  Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Jablonec Or Iberia 1999,Draw Or Iberia 1999,Draw Or Jablonec  ->  används inte (lagmarknad)
+  Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Jablonec & Over 2.5,Jablonec & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Iberia 1999 & Over 2.5,Iberia 1999 & Under 2.5  ->  används inte (lagmarknad)
+  Double Chance | units=Regular | kategori=Team Props | deltagare=Jablonec Or Iberia 1999,Draw Or Iberia 1999,Draw Or Jablonec  ->  används inte (lagmarknad)
+  Half Time/Full Time | units=CombinedResult | kategori=Team Props | deltagare=Jablonec - Jablonec,Jablonec - Iberia 1999,Jablonec - Draw,Draw - Jablonec,Draw - Draw,Draw - Iberia 1999,Iberia 1999 - Jablonec,Iberia 1999 - Draw,Iberia 1999 - Iberia 1999  ->  används inte (lagmarknad)
+  Iberia 1999 To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Winning Margin 1st Half | units=Regular | kategori=Team Props | deltagare=Jablonec By 1,Jablonec By 2+,Iberia 1999 By 1,Iberia 1999 By 2+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
+  3-Way Handicap Jablonec -2 | units=Regular | kategori=Team Props | deltagare=Jablonec (-2),Draw - (Jablonec -2),Iberia 1999 (+2)  ->  används inte (lagmarknad)
+  Jablonec Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  Jablonec Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
+  Jablonec To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score | units=1st Goal | kategori=Team Props | deltagare=Jablonec,Iberia 1999,Neither  ->  används inte (lagmarknad)
+  3-Way Handicap Jablonec -3 | units=Regular | kategori=Team Props | deltagare=Jablonec (-3),Draw - (Jablonec -3),Iberia 1999 (+3)  ->  används inte (lagmarknad)
+  Jablonec To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  Jablonec To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
+  First Team To Score 1st Half | units=1st Goal | kategori=Team Props | deltagare=Jablonec,Iberia 1999,Neither  ->  används inte (lagmarknad)
+  Correct Score 1st Half | units=Regular | kategori=Team Props | deltagare=Jablonec 0, Iberia 1999 0,Jablonec 0, Iberia 1999 1,Jablonec 0, Iberia 1999 2,Jablonec 0, Iberia 1999 3,Jablonec 1, Iberia 1999 0,Jablonec 1, Iberia 1999 1,Jablonec 1, Iberia 1999 2,Jablonec 1, Iberia 1999 3,Jablonec 2, Iberia 1999 0,Jablonec 2, Iberia 1999 1,Jablonec 2, Iberia 1999 2,Jablonec 2, Iberia 1999 3,Jablonec 3, Iberia 1999 0,Jablonec 3, Iberia 1999 1,Jablonec 3, Iberia 1999 2,Jablonec 3, Iberia 1999 3  ->  används inte (lagmarknad)
+  Iberia 1999 Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
+  Winning Margin | units=Regular | kategori=Team Props | deltagare=Jablonec By 1,Jablonec By 2,Jablonec By 3,Jablonec By 4+,Iberia 1999 By 1,Iberia 1999 By 2,Iberia 1999 By 3,Iberia 1999 By 4+,Any Score Draw (0:0 Excluded),No Goal  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 0 anrop i dag
-Sides/totals: 0 matcher med Kambi + Pinnacle, 0 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 0 av 0; bästa edge 
+Sides/totals: 16 matcher med Kambi + Pinnacle, 457 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 14 av 14; bästa edge +3.4% (Panathinaikos 1X2: 1), +2.8% (KAA Gent 1X2: 2), +2.4% (FK Kauno Zalgiris handikapp -2)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 271, dagsbudget 17 (andel 40%), förbrukat idag 0
-Tid: hämtning 470 s
-Marginal över alla matcher: uppmätt marginal: otillräckligt underlag i matchen
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): 
-Spelarmodell per 90 (fb2, skugga): 0 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: inga än
-Tid: modell och utvärdering 0 s
-Bolag med spelarodds: inga
-Spelarodds per marknad: 
-Kambi-marknader: 
+Tid: hämtning 136 s
+Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.06 (36 spelare; marginal vid 3,00 ≈ 7%)
+  Pafos FC – Hearts: modell – hittar inte matchen hos ESPN
+  FK Baumit Jablonec – Iberia 1999: modell uefa.europa.conf, 25 spelare
+  FK Kauno Zalgiris – SC Freiburg: modell uefa.europa.conf, 24 spelare
+  Universitatea Craiova – FC Copenhagen: modell uefa.europa.conf, 22 spelare
+  Borac Banja Luka – Riga FC: modell uefa.europa.conf, 23 spelare
+  Panathinaikos – Brighton: modell – hittar inte matchen hos ESPN
+  Crvena Zvezda – Trabzonspor: modell – hittar inte matchen hos ESPN
+  CSKA Sofia – Thun: modell uefa.europa.conf, 23 spelare
+  FC Nordsjælland – KuPS: modell – hittar inte matchen hos ESPN
+  KAA Gent – Brann: modell uefa.europa.conf, 24 spelare
+  Lugano – Sint-Truiden: modell uefa.europa.conf, 24 spelare
+  FC Midtjylland – Hajduk Split: modell uefa.europa.conf, 23 spelare
+  FC Twente – Kairat Almaty: modell uefa.europa.conf, 24 spelare
+  Ajax – Getafe: modell – hittar inte matchen hos ESPN
+  Atalanta – Mjällby AIF: modell uefa.europa.conf, 23 spelare
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.29, shots -0.70, shots_on_target -0.34
+  Pafos FC – Hearts: väntade mål Pinnacle 3.13 mot Kambi 3.07 (kvot 1.019); uppmätt marginal: goal k=1.44, assist k=1.35
+Exempel uppmätt marginal: goal k=1.44, assist k=1.35
+  FK Baumit Jablonec – Iberia 1999: väntade mål Pinnacle 3.01 mot Kambi 3.01 (kvot 1.002); uppmätt marginal: goal k=1.47
+  S.C. Braga – FK Egnatia: saknar matchlinjer från Pinnacle
+  FK Kauno Zalgiris – SC Freiburg: väntade mål Pinnacle 3.21 mot Kambi 3.09 (kvot 1.042); uppmätt marginal: goal k=1.32
+  Universitatea Craiova – FC Copenhagen: väntade mål Pinnacle 2.66 mot Kambi 2.61 (kvot 1.019); uppmätt marginal: goal k=1.42, assist k=1.18
+  Borac Banja Luka – Riga FC: väntade mål Pinnacle 3.13 mot Kambi 3.07 (kvot 1.022); uppmätt marginal: goal k=1.33, assist k=1.20
+  Panathinaikos – Brighton: väntade mål Pinnacle 2.84 mot Kambi 2.79 (kvot 1.017); uppmätt marginal: goal k=1.55, assist k=1.39, shots_on_target stege k=1.18 (14 spelare; marginal vid 3,00 ≈ 22%)
+  Crvena Zvezda – Trabzonspor: väntade mål Pinnacle 3.08 mot Kambi 3.07 (kvot 1.000); uppmätt marginal: goal k=1.38, assist k=1.23
+  CSKA Sofia – Thun: väntade mål Pinnacle 3.19 mot Kambi 3.15 (kvot 1.012); uppmätt marginal: goal k=1.30, assist k=1.15
+  FC Nordsjælland – KuPS: väntade mål Pinnacle 3.75 mot Kambi 3.58 (kvot 1.046); uppmätt marginal: goal k=1.58, assist k=1.36
+  AS Monaco – Lincoln Red IMPS FC: saknar matchlinjer från Pinnacle
+  Inter Club d'Escaldes – AGF Aarhus: saknar matchlinjer från Pinnacle
+  KAA Gent – Brann: väntade mål Pinnacle 3.27 mot Kambi 3.12 (kvot 1.046); uppmätt marginal: goal k=1.46, assist k=1.30
+  Lugano – Sint-Truiden: väntade mål Pinnacle 3.29 mot Kambi 3.17 (kvot 1.036); uppmätt marginal: goal k=1.39, assist k=1.22
+  FC Midtjylland – Hajduk Split: väntade mål Pinnacle 2.88 mot Kambi 3.07 (kvot 0.935); uppmätt marginal: goal k=1.50, assist k=1.24
+  FC Twente – Kairat Almaty: väntade mål Pinnacle 3.76 mot Kambi 3.67 (kvot 1.024); uppmätt marginal: goal k=1.41
+  Ajax – Getafe: väntade mål Pinnacle 3.20 mot Kambi 3.16 (kvot 1.012); uppmätt marginal: goal k=1.44, assist k=1.31, shots_on_target stege k=1.08 (15 spelare; marginal vid 3,00 ≈ 9%)
+  Atalanta – Mjällby AIF: väntade mål Pinnacle 3.72 mot Kambi 3.67 (kvot 1.012); uppmätt marginal: goal k=1.54, assist k=1.42, shots_on_target stege k=1.02 (7 spelare; marginal vid 3,00 ≈ 2%)
+  Sydney FC – Perth Glory: saknar matchlinjer från Pinnacle
+Spelarmodell per 90 (fb2, skugga): 399 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: uefa.europa.conf
+Tid: modell och utvärdering 51 s
+Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
+Spelarodds per marknad: assist 1920, goal 8477, shots 1386, shots_on_target 3974
+Kambi-marknader: assist='to give an assist (settled using opta data)':1920; goal='1st goalscorer':3222; goal='to score':3222; goal='to score at least 2 goals':1745; goal='to score at least 3 goals':253; goal='to score at least 4 goals':35; shots="player's shots (settled using opta data)":1386; shots_on_target="player's shots on target (settled using opta data)":3974
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
