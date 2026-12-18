@@ -1,26 +1,26 @@
-# NBA – utvärdering på framåtriktad data (2026-12-18T01:20:00+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-18T01:25:27+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 12 | 12 | 8 | 3 | 8 | +13.5 % | +30.5 % | 1.4 | 5.26 (+3.24…+6.55) | 6.12 | 0.70 | +90.0 % | 2.01 | – |
-| spel | 72 | 72 | 20 | 4 | 59 | +17.6 % | +21.4 % | 6.0 | 3.08 (+2.64…+4.87) | 3.22 | 0.89 | +77.3 % | 1.05 | – |
-| skugga | 191 | 191 | 27 | 5 | 157 | +0.1 % | +3.0 % | 10.4 | 1.57 (+1.26…+2.62) | 1.54 | 0.87 | +73.6 % | 1.75 | – |
-| modelltest | 38 | 38 | 5 | 2 | 0 | – | – | 0.0 | -1.10 (–) | -1.38 | 0.78 | +34.8 % | 0.55 | – |
+| spel | 73 | 73 | 21 | 5 | 59 | +17.6 % | +21.4 % | 6.0 | 3.08 (+2.64…+4.87) | 3.22 | 0.89 | +77.3 % | 1.05 | – |
+| skugga | 192 | 192 | 27 | 5 | 157 | +0.1 % | +3.0 % | 10.4 | 1.57 (+1.26…+2.62) | 1.54 | 0.87 | +73.6 % | 1.75 | – |
+| modelltest | 41 | 41 | 5 | 2 | 0 | – | – | 0.0 | -1.10 (–) | -1.38 | 0.78 | +34.8 % | 0.55 | – |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 43 | 2.08 (+1.72…+2.95) | +71.4 % | -10.5 % |
+| assists | **ok** | 44 | 2.08 (+1.72…+2.95) | +71.4 % | -10.5 % |
 | blocks | **ok** | 27 | 5.94 (+5.03…+8.01) | +96.3 % | +30.3 % |
 | pa | **osäker** | 14 | 1.09 (-3.14…+2.23) | +64.3 % | +17.2 % |
 | points | **ok** | 54 | 1.33 (+1.15…+5.05) | +78.8 % | +9.8 % |
 | pr | **osäker** | 15 | 2.13 (-0.52…+3.29) | +73.3 % | -6.0 % |
 | pra | **osäker** | 6 | 0.81 (-0.24…+2.70) | +60.0 % | -27.0 % |
 | ra | **ok** | 18 | 1.10 (+0.51…+3.85) | +70.6 % | -31.9 % |
-| rebounds | **ok** | 38 | 1.69 (+1.50…+2.14) | +85.3 % | -0.9 % |
+| rebounds | **ok** | 39 | 1.69 (+1.50…+2.14) | +85.3 % | -0.9 % |
 | steals | **ok** | 28 | 4.58 (+2.68…+6.03) | +89.5 % | +39.4 % |
 | threes | **osäker** | 32 | 0.15 (-0.98…+1.28) | +44.8 % | +10.6 % |
 
