@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-20T20:03:07+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-20T20:08:33+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 18 | 18 | 14 | 5 | 17 | +1.6 % | +15.1 % | 5.0 | 4.20 (+2.11…+5.75) | 4.76 | 0.67 | +83.3 % | 2.31 | – |
-| spel | 116 | 116 | 39 | 7 | 103 | +15.5 % | +17.0 % | 7.2 | 2.85 (+2.49…+3.64) | 2.81 | 0.86 | +78.5 % | 1.51 | – |
-| skugga | 393 | 393 | 51 | 7 | 314 | +0.7 % | +1.8 % | 13.7 | 1.23 (+0.70…+1.73) | 1.21 | 0.82 | +70.7 % | 1.80 | – |
+| spel | 116 | 116 | 39 | 7 | 103 | +15.5 % | +17.0 % | 7.2 | 2.86 (+2.51…+3.64) | 2.82 | 0.86 | +78.7 % | 1.50 | – |
+| skugga | 394 | 394 | 51 | 7 | 314 | +0.7 % | +1.8 % | 13.7 | 1.23 (+0.70…+1.73) | 1.21 | 0.82 | +70.7 % | 1.80 | – |
 | modelltest | 68 | 68 | 13 | 2 | 66 | -6.8 % | -7.3 % | 9.3 | -0.85 (–) | -0.95 | 0.81 | +33.8 % | 0.98 | 0.2905 / 0.2533 (66) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -16,7 +16,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | assists | **ok** | 86 | 1.60 (+0.56…+1.89) | +71.6 % | -2.5 % |
 | blocks | **ok** | 34 | 5.85 (+5.07…+7.43) | +94.1 % | +26.6 % |
 | pa | **osäker** | 24 | 1.46 (-0.60…+1.81) | +70.8 % | +27.3 % |
-| points | **ok** | 114 | 1.28 (+0.82…+3.22) | +77.8 % | +7.4 % |
+| points | **ok** | 115 | 1.30 (+0.92…+3.21) | +78.0 % | +7.4 % |
 | pr | **osäker** | 33 | 1.30 (-1.32…+2.88) | +65.5 % | +1.6 % |
 | pra | **osäker** | 14 | 1.20 (-0.73…+1.75) | +61.5 % | -28.5 % |
 | ra | **ok** | 43 | 1.11 (+0.83…+2.71) | +76.9 % | -36.1 % |
@@ -32,7 +32,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 |---|---|---|---|---|
 | live | ? | 12 | 4.76 | -19.9 % |
 | live | borttagen | 6 | 3.09 | +53.2 % |
-| spel | ? | 91 | 2.87 | +17.0 % |
+| spel | ? | 92 | 2.88 | +17.0 % |
 | spel | borttagen | 14 | 4.38 | +4.5 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
 | skugga | ? | 255 | 1.09 | +5.1 % |
