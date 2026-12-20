@@ -1,19 +1,19 @@
-# NBA – utvärdering på framåtriktad data (2026-12-20T23:01:48+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-20T23:06:33+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 19 | 19 | 15 | 6 | 17 | +1.6 % | +15.1 % | 5.0 | 4.20 (+2.11…+5.75) | 4.76 | 0.67 | +83.3 % | 2.31 | – |
-| spel | 118 | 118 | 40 | 7 | 103 | +15.5 % | +17.0 % | 7.2 | 2.86 (+2.53…+3.57) | 2.81 | 0.86 | +78.8 % | 1.57 | – |
-| skugga | 403 | 403 | 51 | 7 | 314 | +0.7 % | +1.8 % | 13.7 | 1.32 (+0.97…+1.78) | 1.28 | 0.82 | +71.4 % | 1.85 | – |
+| spel | 119 | 119 | 40 | 7 | 103 | +15.5 % | +17.0 % | 7.2 | 2.86 (+2.53…+3.57) | 2.81 | 0.86 | +78.8 % | 1.57 | – |
+| skugga | 403 | 403 | 51 | 7 | 314 | +0.7 % | +1.8 % | 13.7 | 1.32 (+0.97…+1.79) | 1.28 | 0.82 | +71.5 % | 1.84 | – |
 | modelltest | 68 | 68 | 13 | 2 | 66 | -6.8 % | -7.3 % | 9.3 | -0.85 (–) | -0.95 | 0.81 | +33.8 % | 0.98 | 0.2905 / 0.2533 (66) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 87 | 1.63 (+0.66…+1.96) | +72.2 % | -2.5 % |
+| assists | **ok** | 88 | 1.64 (+0.69…+1.97) | +72.5 % | -2.5 % |
 | blocks | **ok** | 34 | 5.85 (+5.07…+7.43) | +94.1 % | +26.6 % |
 | pa | **osäker** | 24 | 1.46 (-0.60…+1.81) | +70.8 % | +27.3 % |
 | points | **ok** | 116 | 1.72 (+1.18…+3.31) | +80.2 % | +7.4 % |
@@ -36,7 +36,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | borttagen | 15 | 4.37 | +4.5 % |
 | spel | flyttad linje (för oss) | 1 | 11.54 | – |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
-| skugga | ? | 285 | 1.14 | +5.1 % |
+| skugga | ? | 286 | 1.14 | +5.1 % |
 | skugga | borttagen | 53 | 2.08 | -8.6 % |
 | skugga | flyttad linje (för oss) | 28 | 5.19 | -28.6 % |
 | skugga | flyttad linje (mot oss) | 8 | -10.78 | -13.3 % |
