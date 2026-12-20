@@ -29569,7 +29569,7 @@
 "edge": 0.06085140705563341,
 "spela_fran": 2.12,
 "insats_pct": 0.0075066581527284005,
-"stangning": 2.17,
+"stangning": 2.08,
 "status": "öppen",
 "stopp": "",
 "clv_signal": false,
@@ -29578,16 +29578,16 @@
 "p_marknad": 0.4822051850252879,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797792911.5554624,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.4764,
+"p_stack": 0.4744,
 "p_modell_min": 0.4275,
 "minuter": 33.7,
 "minuter_sd": 4.5,
-"p_faktorer": 0.4584,
-"p_faktorer_ra": 0.4482,
+"p_faktorer": 0.4569,
+"p_faktorer_ra": 0.4511,
 "vantat_faktorer": 1.4,
-"p_betyg": 0.4597,
+"p_betyg": 0.4581,
 "p_betyg_ra": 0.4699,
 "vantat_betyg": 1.64,
 "minuter_faktorer": 31.3,
@@ -29614,18 +29614,18 @@
 "traff_mot_n": 3,
 "traff_hemmaborta": 0.583,
 "traff_hemmaborta_n": 12,
-"p_kalib": 0.4591,
-"p_blend": 0.4568,
+"p_kalib": 0.4573,
+"p_blend": 0.4555,
 "kalib_modell": "M0",
-"p_modell": 0.4214,
-"p_marknad": 0.4591,
-"p_slutlig": 0.4568,
+"p_modell": 0.4266,
+"p_marknad": 0.4573,
+"p_slutlig": 0.4555,
 "vantat": 1.51,
 "nb_r": 8,
 "modell_vikt": 0.06,
 "dq": 0.8,
 "matcher": 12,
-"nivajustering": 0.04,
+"nivajustering": 0.01,
 "logg": [
 {
 "ts": 1797642000.0,
@@ -29712,7 +29712,7 @@
 "minuter_sd_faktorer": 4.5,
 "ref": {
 "pin_p": 0.45664904687384533,
-"dk_p": 0.46472734871103655,
+"dk_p": 0.4741630013310134,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -29721,28 +29721,28 @@
 "odds_bolag": [
 {
 "bolag": "atg",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "betmgm",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "expekt",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "leovegas",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "paf",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "pinnacle",
@@ -29751,29 +29751,54 @@
 },
 {
 "bolag": "svenskaspel",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 {
 "bolag": "unibet",
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
+},
+{
+"bolag": "us_betmgm",
+"over": 2.1,
+"under": 1.667
+},
+{
+"bolag": "us_bovada",
+"over": 2.0,
+"under": 1.769
 },
 {
 "bolag": "us_draftkings",
+"over": 1.962,
+"under": 1.787
+},
+{
+"bolag": "us_espnbet",
 "over": 2.0,
-"under": 1.76
+"under": 1.769
+},
+{
+"bolag": "us_fanduel",
+"over": 2.06,
+"under": 1.735
+},
+{
+"bolag": "us_williamhill_us",
+"over": 2.02,
+"under": 1.735
 }
 ]
 },
 "prognos": 1.507833458168506,
-"analys_ts": 1797792911.6400058,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797737962.8052447,
-"skarp_stang_p": 0.45907033957962107,
-"skarp_stang_ts": 1797792911.446434,
+"skarp_stang_p": 0.45731658977482864,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.46472734871103655,
+"dk_stang_p": 0.4741630013310134,
 "bolag_bokning": {
 "ts": 1797737962.8737283,
 "odds": {
@@ -29795,19 +29820,27 @@
 "dk_p": 0.482205185025288
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
-"over": 2.17,
-"under": 1.63
+"over": 2.08,
+"under": 1.68
 },
 "pinnacle": {
 "over": 2.03,
 "under": 1.735
 },
+"fanduel": {
+"over": 2.06,
+"under": 1.735
+},
 "draftkings": {
+"over": 1.962,
+"under": 1.787
+},
+"bovada": {
 "over": 2.0,
-"under": 1.76
+"under": 1.769
 }
 },
 "pin_flyttad": false,
@@ -29817,19 +29850,21 @@
 "fd_linje": null,
 "bv_linje": null,
 "pin_p": 0.45664904687384533,
-"dk_p": 0.46472734871103655
+"dk_p": 0.4741630013310134,
+"fd_p": 0.4531218764288207,
+"bv_p": 0.46627703682021066
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 0.4524885034166537,
+"clv_skarp_pp": 0.2771135229374111,
 "clv_pin_pp": 0.2103592328390802,
-"clv_dk_pp": 1.0181894165582017,
-"clv_fd_pp": -2.7199003190454816,
-"clv_bv_pp": 2.3079182461409165,
+"clv_dk_pp": 1.9617546785558881,
+"clv_fd_pp": -0.14235781166338501,
+"clv_bv_pp": 1.1731582274756125,
 "pin_stang_p": 0.45664904687384533,
-"fd_stang_p": 0.4273464513549997,
-"bv_stang_p": 0.4776246370068637
+"fd_stang_p": 0.4531218764288207,
+"bv_stang_p": 0.46627703682021066
 },
 {
 "key": "nba1028754471|t j mcconnell|points|7.5|paf",
@@ -29862,16 +29897,16 @@
 "p_marknad": 0.551886680693816,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797792911.5554624,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.5125,
+"p_stack": 0.5158,
 "p_modell_min": 0.5563,
 "minuter": 18.2,
 "minuter_sd": 3.6,
-"p_faktorer": 0.5024,
-"p_faktorer_ra": 0.3988,
+"p_faktorer": 0.5065,
+"p_faktorer_ra": 0.403,
 "vantat_faktorer": 6.46,
-"p_betyg": 0.5108,
+"p_betyg": 0.5146,
 "p_betyg_ra": 0.6045,
 "vantat_betyg": 8.82,
 "minuter_faktorer": 15.9,
@@ -29898,18 +29933,18 @@
 "traff_mot_n": 2,
 "traff_hemmaborta": 0.5,
 "traff_hemmaborta_n": 6,
-"p_kalib": 0.5068,
-"p_blend": 0.5054,
+"p_kalib": 0.5108,
+"p_blend": 0.5095,
 "kalib_modell": "M0",
-"p_modell": 0.4705,
-"p_marknad": 0.5068,
-"p_slutlig": 0.5054,
+"p_modell": 0.4764,
+"p_marknad": 0.5108,
+"p_slutlig": 0.5095,
 "vantat": 8.2,
 "nb_r": 15,
 "modell_vikt": 0.04,
 "dq": 0.53,
 "matcher": 8,
-"nivajustering": 0.28,
+"nivajustering": 0.26,
 "logg": [
 {
 "ts": 1797552000.0,
@@ -30008,7 +30043,7 @@
 "minuter_sd_faktorer": 3.6,
 "ref": {
 "pin_p": 0.5068117035845247,
-"dk_p": null,
+"dk_p": 0.536181780685509,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -30054,17 +30089,42 @@
 "bolag": "unibet",
 "over": 1.92,
 "under": 1.81
+},
+{
+"bolag": "us_bovada",
+"over": 1.769,
+"under": 2.0
+},
+{
+"bolag": "us_draftkings",
+"over": 1.769,
+"under": 2.02
+},
+{
+"bolag": "us_espnbet",
+"over": 1.833,
+"under": 1.909
+},
+{
+"bolag": "us_fanduel",
+"over": 1.847,
+"under": 1.893
+},
+{
+"bolag": "us_williamhill_us",
+"over": 1.775,
+"under": 1.962
 }
 ]
 },
 "prognos": 8.204021030212346,
-"analys_ts": 1797792911.6400058,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797748708.1654174,
-"skarp_stang_p": 0.5068117035845247,
-"skarp_stang_ts": 1797792911.446434,
+"skarp_stang_p": 0.5108380536346122,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.5384183612472102,
+"dk_stang_p": 0.536181780685509,
 "bolag_bokning": {
 "ts": 1797748708.2447286,
 "odds": {
@@ -30086,7 +30146,7 @@
 "dk_p": 0.551886680693816
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
 "over": 1.92,
@@ -30095,6 +30155,18 @@
 "pinnacle": {
 "over": 1.847,
 "under": 1.893
+},
+"fanduel": {
+"over": 1.847,
+"under": 1.893
+},
+"draftkings": {
+"over": 1.769,
+"under": 2.02
+},
+"bovada": {
+"over": 1.769,
+"under": 2.0
 }
 },
 "pin_flyttad": false,
@@ -30103,18 +30175,21 @@
 "dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"pin_p": 0.5068117035845247
+"pin_p": 0.5068117035845247,
+"dk_p": 0.536181780685509,
+"fd_p": 0.5068117035845247,
+"bv_p": 0.5337229631797894
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": -1.1323011441382147,
+"clv_skarp_pp": -0.729666139129459,
 "clv_pin_pp": -1.1323011441382147,
-"clv_dk_pp": 2.028364622130341,
-"clv_fd_pp": -1.81347150259068,
-"clv_bv_pp": 2.6507681648123116,
-"fd_stang_p": 0.5,
-"bv_stang_p": 0.5446423966740299,
+"clv_dk_pp": 1.8047065659602235,
+"clv_fd_pp": -1.1323011441382147,
+"clv_bv_pp": 1.55882481538826,
+"fd_stang_p": 0.5068117035845247,
+"bv_stang_p": 0.5337229631797894,
 "pin_stang_p": 0.5068117035845247
 },
 {
@@ -30148,16 +30223,16 @@
 "p_marknad": 0.562795132319903,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797792911.5554624,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.4931,
+"p_stack": 0.4972,
 "p_modell_min": 0.6686,
 "minuter": 31.3,
 "minuter_sd": 5.6,
-"p_faktorer": 0.5217,
-"p_faktorer_ra": 0.6323,
+"p_faktorer": 0.5253,
+"p_faktorer_ra": 0.6295,
 "vantat_faktorer": 1.99,
-"p_betyg": 0.5223,
+"p_betyg": 0.5262,
 "p_betyg_ra": 0.6429,
 "vantat_betyg": 2.15,
 "minuter_faktorer": 27.4,
@@ -30184,18 +30259,18 @@
 "traff_mot_n": 2,
 "traff_hemmaborta": 0.364,
 "traff_hemmaborta_n": 11,
-"p_kalib": 0.5144,
-"p_blend": 0.5244,
+"p_kalib": 0.5185,
+"p_blend": 0.5279,
 "kalib_modell": "M0",
-"p_modell": 0.6738,
-"p_marknad": 0.5144,
-"p_slutlig": 0.5244,
+"p_modell": 0.6691,
+"p_marknad": 0.5185,
+"p_slutlig": 0.5279,
 "vantat": 2.05,
 "nb_r": 8,
 "modell_vikt": 0.06,
 "dq": 0.8,
 "matcher": 12,
-"nivajustering": 0.04,
+"nivajustering": 0.01,
 "logg": [
 {
 "ts": 1797642000.0,
@@ -30294,7 +30369,7 @@
 "minuter_sd_faktorer": 5.6,
 "ref": {
 "pin_p": 0.5144059274893726,
-"dk_p": null,
+"dk_p": 0.532470331528275,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -30340,15 +30415,45 @@
 "bolag": "unibet",
 "over": 1.85,
 "under": 1.88
+},
+{
+"bolag": "us_betmgm",
+"over": 2.0,
+"under": 1.741
+},
+{
+"bolag": "us_bovada",
+"over": 2.0,
+"under": 1.769
+},
+{
+"bolag": "us_draftkings",
+"over": 1.99,
+"under": 1.769
+},
+{
+"bolag": "us_espnbet",
+"over": 1.952,
+"under": 1.8
+},
+{
+"bolag": "us_fanduel",
+"over": 1.98,
+"under": 1.769
+},
+{
+"bolag": "us_williamhill_us",
+"over": 1.917,
+"under": 1.82
 }
 ]
 },
 "prognos": 2.049041892640922,
-"analys_ts": 1797792911.6400058,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797759277.7269948,
-"skarp_stang_p": 0.5144059274893726,
-"skarp_stang_ts": 1797792911.446434,
+"skarp_stang_p": 0.5184713361000841,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
 "dk_stang_p": 0.532470331528275,
 "bolag_bokning": {
@@ -30372,7 +30477,7 @@
 "dk_p": 0.562795132319903
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
 "over": 1.85,
@@ -30381,6 +30486,18 @@
 "pinnacle": {
 "over": 1.917,
 "under": 1.82
+},
+"fanduel": {
+"over": 1.98,
+"under": 1.769
+},
+"draftkings": {
+"over": 1.99,
+"under": 1.769
+},
+"bovada": {
+"over": 2.0,
+"under": 1.769
 }
 },
 "pin_flyttad": false,
@@ -30389,17 +30506,20 @@
 "dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"pin_p": 0.5144059274893726
+"pin_p": 0.5144059274893726,
+"dk_p": 0.532470331528275,
+"fd_p": 0.531201779320483,
+"bv_p": 0.5337229631797893
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": -1.4694601611156544,
+"clv_skarp_pp": -1.062919300044507,
 "clv_pin_pp": -1.4694601611156544,
 "clv_dk_pp": 0.33698024277458716,
-"clv_fd_pp": -1.7857305635956888,
+"clv_fd_pp": 0.21012502199537764,
 "clv_bv_pp": 0.4622434079260107,
-"fd_stang_p": 0.5112432234645723,
+"fd_stang_p": 0.531201779320483,
 "bv_stang_p": 0.5337229631797893,
 "pin_stang_p": 0.5144059274893726
 },
@@ -30434,16 +30554,16 @@
 "p_marknad": 0.5221100549556397,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797792911.5554624,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.4611,
+"p_stack": 0.4576,
 "p_modell_min": 0.5208,
 "minuter": 30.4,
 "minuter_sd": 4.2,
-"p_faktorer": 0.4706,
-"p_faktorer_ra": 0.5776,
+"p_faktorer": 0.4682,
+"p_faktorer_ra": 0.5959,
 "vantat_faktorer": 4.0,
-"p_betyg": 0.4698,
+"p_betyg": 0.4663,
 "p_betyg_ra": 0.5621,
 "vantat_betyg": 4.42,
 "minuter_faktorer": 26.9,
@@ -30470,18 +30590,18 @@
 "traff_mot_n": 6,
 "traff_hemmaborta": 0.583,
 "traff_hemmaborta_n": 12,
-"p_kalib": 0.4644,
-"p_blend": 0.4676,
+"p_kalib": 0.4607,
+"p_blend": 0.4647,
 "kalib_modell": "M0",
-"p_modell": 0.523,
-"p_marknad": 0.4644,
-"p_slutlig": 0.4676,
+"p_modell": 0.5335,
+"p_marknad": 0.4607,
+"p_slutlig": 0.4647,
 "vantat": 4.74,
 "nb_r": 10,
 "modell_vikt": 0.05,
 "dq": 0.73,
 "matcher": 11,
-"nivajustering": 0.04,
+"nivajustering": 0.08,
 "logg": [
 {
 "ts": 1797640200.0,
@@ -30568,7 +30688,7 @@
 "minuter_sd_faktorer": 4.2,
 "ref": {
 "pin_p": 0.4536454121831923,
-"dk_p": 0.48955852373863673,
+"dk_p": 0.4887567765354278,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -30616,20 +30736,45 @@
 "under": 2.12
 },
 {
+"bolag": "us_betmgm",
+"over": 1.769,
+"under": 1.952
+},
+{
+"bolag": "us_bovada",
+"over": 1.781,
+"under": 1.99
+},
+{
 "bolag": "us_draftkings",
-"over": 1.83,
-"under": 1.9
+"over": 1.833,
+"under": 1.909
+},
+{
+"bolag": "us_espnbet",
+"over": 1.714,
+"under": 2.05
+},
+{
+"bolag": "us_fanduel",
+"over": 1.735,
+"under": 2.02
+},
+{
+"bolag": "us_williamhill_us",
+"over": 1.735,
+"under": 2.02
 }
 ]
 },
 "prognos": 4.742723051692982,
-"analys_ts": 1797792911.6400058,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797775353.3564878,
-"skarp_stang_p": 0.4643858568611817,
-"skarp_stang_ts": 1797792911.446434,
+"skarp_stang_p": 0.4606985451067884,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.48955852373863673,
+"dk_stang_p": 0.4887567765354278,
 "bolag_bokning": {
 "ts": 1797775353.4247417,
 "odds": {
@@ -30651,7 +30796,7 @@
 "dk_p": 0.5221100549556397
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
 "over": 1.67,
@@ -30661,9 +30806,17 @@
 "over": 1.725,
 "under": 2.04
 },
+"fanduel": {
+"over": 1.735,
+"under": 2.02
+},
 "draftkings": {
-"over": 1.83,
-"under": 1.9
+"over": 1.833,
+"under": 1.909
+},
+"bovada": {
+"over": 1.781,
+"under": 1.99
 }
 },
 "pin_flyttad": false,
@@ -30673,18 +30826,20 @@
 "fd_linje": null,
 "bv_linje": null,
 "pin_p": 0.4536454121831923,
-"dk_p": 0.48955852373863673
+"dk_p": 0.4887567765354278,
+"fd_p": 0.45785375479485935,
+"bv_p": 0.46956398357693563
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": -2.105103634270178,
+"clv_skarp_pp": -2.4738348097095075,
 "clv_pin_pp": -3.179148102069118,
-"clv_dk_pp": 0.4121630534753229,
+"clv_dk_pp": 0.33198833315443155,
 "clv_fd_pp": -2.7583138409024155,
-"clv_bv_pp": 1.4563106796116498,
+"clv_bv_pp": -1.5872909626947873,
 "fd_stang_p": 0.45785375479485935,
-"bv_stang_p": 0.5,
+"bv_stang_p": 0.46956398357693563,
 "pin_stang_p": 0.4536454121831923
 },
 {
@@ -30978,7 +31133,7 @@
 "edge": 0.11286718608434976,
 "spela_fran": 2.34,
 "insats_pct": 0.006143554852758219,
-"stangning": 2.55,
+"stangning": 2.48,
 "status": "öppen",
 "stopp": "",
 "clv_signal": false,
@@ -30987,16 +31142,16 @@
 "p_marknad": 0.43641850434680385,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797787637.4074628,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.4399,
+"p_stack": 0.4376,
 "p_modell_min": 0.4261,
 "minuter": 39.3,
 "minuter_sd": 3.5,
-"p_faktorer": 0.4326,
-"p_faktorer_ra": 0.374,
+"p_faktorer": 0.4316,
+"p_faktorer_ra": 0.3887,
 "vantat_faktorer": 0.84,
-"p_betyg": 0.4337,
+"p_betyg": 0.4318,
 "p_betyg_ra": 0.3925,
 "vantat_betyg": 0.95,
 "minuter_faktorer": 36.3,
@@ -31011,7 +31166,7 @@
 "f_minutbegransning": false,
 "f_tillbaka": false,
 "f_miljo_kalla": "pinnacle",
-"f_lag_poang": 110.0,
+"f_lag_poang": 109.2,
 "f_mot_n": 1,
 "traff_l5": 0.4,
 "traff_l5_n": 5,
@@ -31023,18 +31178,18 @@
 "traff_mot_n": 1,
 "traff_hemmaborta": 0.545,
 "traff_hemmaborta_n": 11,
-"p_kalib": 0.4364,
-"p_blend": 0.4342,
+"p_kalib": 0.4344,
+"p_blend": 0.4332,
 "kalib_modell": "M0",
-"p_modell": 0.4005,
-"p_marknad": 0.4364,
-"p_slutlig": 0.4342,
+"p_modell": 0.4147,
+"p_marknad": 0.4344,
+"p_slutlig": 0.4332,
 "vantat": 0.89,
 "nb_r": 30,
 "modell_vikt": 0.06,
 "dq": 0.8,
 "matcher": 12,
-"nivajustering": -0.06,
+"nivajustering": -0.0,
 "logg": [
 {
 "ts": 1797642000.0,
@@ -31121,7 +31276,7 @@
 "minuter_sd_faktorer": 3.5,
 "ref": {
 "pin_p": null,
-"dk_p": 0.43641850434680385,
+"dk_p": 0.4343513947415618,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -31130,54 +31285,54 @@
 "odds_bolag": [
 {
 "bolag": "atg",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "betmgm",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "expekt",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "leovegas",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "paf",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "svenskaspel",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "unibet",
-"over": 1.47,
-"under": 2.55
+"over": 1.49,
+"under": 2.48
 },
 {
 "bolag": "us_draftkings",
-"over": 1.676,
-"under": 2.11
+"over": 1.671,
+"under": 2.12
 }
 ]
 },
 "prognos": 0.8912084432340378,
-"analys_ts": 1797787637.464818,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797787637.407446,
-"skarp_stang_p": 0.43641850434680385,
-"skarp_stang_ts": 1797787637.2773736,
+"skarp_stang_p": 0.4343513947415618,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.43641850434680385,
+"dk_stang_p": 0.4343513947415618,
 "bolag_bokning": {
 "ts": 1797787637.4745562,
 "odds": {
@@ -31199,11 +31354,15 @@
 "dk_p": 0.43641850434680385
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
 "over": 1.49,
 "under": 2.48
+},
+"draftkings": {
+"over": 1.671,
+"under": 2.12
 }
 },
 "pin_flyttad": false,
@@ -31211,14 +31370,15 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.4343513947415618
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": 4.4261641601705755,
+"clv_skarp_pp": 4.219453199646372,
 "clv_pin_pp": null,
-"clv_dk_pp": 4.4261641601705755,
+"clv_dk_pp": 4.219453199646372,
 "clv_fd_pp": null,
 "clv_bv_pp": null
 },
@@ -31253,14 +31413,14 @@
 "p_marknad": 0.495558205753976,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797792911.5554624,
+"stangning_ts": 1797793297.5751512,
 "analys": {
-"p_stack": 0.4608,
+"p_stack": 0.4606,
 "p_modell_min": 0.3002,
 "minuter": 41.0,
 "minuter_sd": 4.5,
-"p_faktorer": 0.4567,
-"p_faktorer_ra": 0.419,
+"p_faktorer": 0.4578,
+"p_faktorer_ra": 0.4375,
 "vantat_faktorer": 2.83,
 "p_betyg": 0.4469,
 "p_betyg_ra": 0.2598,
@@ -31289,18 +31449,18 @@
 "traff_mot_n": 4,
 "traff_hemmaborta": 0.538,
 "traff_hemmaborta_n": 13,
-"p_kalib": 0.4589,
-"p_blend": 0.4507,
+"p_kalib": 0.459,
+"p_blend": 0.4513,
 "kalib_modell": "M0",
-"p_modell": 0.3166,
-"p_marknad": 0.4589,
-"p_slutlig": 0.4507,
+"p_modell": 0.3257,
+"p_marknad": 0.459,
+"p_slutlig": 0.4513,
 "vantat": 3.86,
 "nb_r": 10,
 "modell_vikt": 0.05,
 "dq": 0.73,
 "matcher": 11,
-"nivajustering": 0.04,
+"nivajustering": 0.08,
 "logg": [
 {
 "ts": 1797642000.0,
@@ -31399,7 +31559,7 @@
 "minuter_sd_faktorer": 4.5,
 "ref": {
 "pin_p": 0.4589291896608574,
-"dk_p": null,
+"dk_p": 0.4652462714253929,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -31445,15 +31605,40 @@
 "bolag": "unibet",
 "over": 1.65,
 "under": 2.12
+},
+{
+"bolag": "us_betmgm",
+"over": 1.714,
+"under": 2.05
+},
+{
+"bolag": "us_bovada",
+"over": 1.769,
+"under": 2.0
+},
+{
+"bolag": "us_draftkings",
+"over": 1.763,
+"under": 2.0
+},
+{
+"bolag": "us_espnbet",
+"over": 1.769,
+"under": 2.0
+},
+{
+"bolag": "us_fanduel",
+"over": 1.725,
+"under": 2.04
 }
 ]
 },
 "prognos": 3.8575169827765627,
-"analys_ts": 1797792911.6400058,
+"analys_ts": 1797793297.6382213,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797788770.57101,
-"skarp_stang_p": 0.4589291896608574,
-"skarp_stang_ts": 1797792911.446434,
+"skarp_stang_p": 0.4589574709592035,
+"skarp_stang_ts": 1797793297.4397414,
 "skarp_kalla": "skanning",
 "pin_stang_p": 0.4589291896608574,
 "bolag_bokning": {
@@ -31477,7 +31662,7 @@
 "pin_p": 0.495558205753976
 },
 "bolag_stangning": {
-"ts": 1797792911.6502297,
+"ts": 1797793297.6491084,
 "odds": {
 "unibet": {
 "over": 1.65,
@@ -31486,6 +31671,18 @@
 "pinnacle": {
 "over": 1.741,
 "under": 2.02
+},
+"fanduel": {
+"over": 1.725,
+"under": 2.04
+},
+"draftkings": {
+"over": 1.763,
+"under": 2.0
+},
+"bovada": {
+"over": 1.769,
+"under": 2.0
 }
 },
 "pin_flyttad": false,
@@ -31494,15 +31691,327 @@
 "dk_linje": null,
 "fd_linje": null,
 "bv_linje": null,
-"pin_p": 0.4589291896608574
+"pin_p": 0.4589291896608574,
+"dk_p": 0.4652462714253929,
+"fd_p": 0.4536454121831923,
+"bv_p": 0.4662770368202106
 },
-"bolag_stang_ts": 1797792911.6502297,
+"bolag_stang_ts": 1797793297.6491084,
 "skarp_verifierad": false,
 "skarp_status": null,
-"clv_skarp_pp": -0.6187089408910051,
+"clv_skarp_pp": -0.6158808110563962,
 "clv_pin_pp": -0.6187089408910051,
-"clv_dk_pp": null,
-"clv_fd_pp": null,
-"clv_bv_pp": null
+"clv_dk_pp": 0.01299923556254412,
+"clv_fd_pp": -1.1470866886575115,
+"clv_bv_pp": 0.11607577504431643,
+"dk_stang_p": 0.4652462714253929,
+"fd_stang_p": 0.4536454121831923,
+"bv_stang_p": 0.4662770368202106
+},
+{
+"key": "nba1028754373|bobby portis|threes|1.5|paf|under",
+"id": 114,
+"bokford": 1797793297.5751288,
+"match_id": "nba1028754373",
+"match": "Miami Heat – Sacramento Kings",
+"hemma": "Miami Heat",
+"borta": "Sacramento Kings",
+"liga": "NBA",
+"avspark": 1797807600.0,
+"spelare": "Bobby Portis",
+"spelare_id": "bobby portis",
+"marknad": "threes",
+"linje": 1.5,
+"sida": "under",
+"bolag": "paf",
+"odds": 1.75,
+"sannolikhet": 0.6169002070586269,
+"ratt_odds": 1.621007723061058,
+"edge": 0.07957536235259699,
+"spela_fran": 1.66,
+"insats_pct": 0.009596770957453931,
+"stangning": 1.75,
+"status": "öppen",
+"stopp": "",
+"clv_signal": false,
+"forv_clv_pp": 5.24948117315191,
+"p_modell": null,
+"p_marknad": 0.6169002070586269,
+"utfall": null,
+"resultat_enheter": null,
+"stangning_ts": 1797793297.5751512,
+"analys": {
+"p_stack": 0.5901,
+"p_modell_min": 0.6145,
+"minuter": 16.8,
+"minuter_sd": 3.4,
+"p_faktorer": 0.6183,
+"p_faktorer_ra": 0.6405,
+"vantat_faktorer": 1.09,
+"p_betyg": 0.6204,
+"p_betyg_ra": 0.6727,
+"vantat_betyg": 1.19,
+"minuter_faktorer": 13.6,
+"f_anv": 1.0,
+"f_miljo": 1.033,
+"f_tempo": 1.0,
+"f_pos": 1.042,
+"f_mot": 0.958,
+"f_minuter_bas": 16.2,
+"f_b2b": false,
+"f_tre_pa_fyra": true,
+"f_minutbegransning": false,
+"f_tillbaka": false,
+"f_miljo_kalla": "pinnacle",
+"f_lag_poang": 122.8,
+"f_mot_n": 1,
+"traff_l5": 0.4,
+"traff_l5_n": 5,
+"traff_l10": 0.5,
+"traff_l10_n": 10,
+"traff_sasong": 0.63,
+"traff_sasong_n": 27,
+"traff_mot": 1.0,
+"traff_mot_n": 1,
+"traff_hemmaborta": 0.5,
+"traff_hemmaborta_n": 14,
+"p_kalib": 0.6169,
+"p_blend": 0.6181,
+"kalib_modell": "M0",
+"p_modell": 0.6365,
+"p_marknad": 0.6169,
+"p_slutlig": 0.6181,
+"vantat": 1.31,
+"nb_r": 8,
+"modell_vikt": 0.06,
+"dq": 0.8,
+"matcher": 12,
+"nivajustering": 0.01,
+"logg": [
+{
+"ts": 1797642000.0,
+"mot": "LAC",
+"hemma": true,
+"min": 14.0,
+"v": 0.0
+},
+{
+"ts": 1797469200.0,
+"mot": "MEM",
+"hemma": false,
+"min": 16.0,
+"v": 2.0
+},
+{
+"ts": 1797296400.0,
+"mot": "CHI",
+"hemma": false,
+"min": 15.0,
+"v": 1.0
+},
+{
+"ts": 1797125400.0,
+"mot": "NY",
+"hemma": true,
+"min": 15.0,
+"v": 4.0
+},
+{
+"ts": 1796949000.0,
+"mot": "CLE",
+"hemma": true,
+"min": 21.0,
+"v": 2.0
+},
+{
+"ts": 1796688000.0,
+"mot": "IND",
+"hemma": false,
+"min": 17.0,
+"v": 1.0
+},
+{
+"ts": 1796344200.0,
+"mot": "WSH",
+"hemma": true,
+"min": 14.0,
+"v": 2.0
+},
+{
+"ts": 1796171400.0,
+"mot": "ATL",
+"hemma": true,
+"min": 17.0,
+"v": 0.0
+},
+{
+"ts": 1795984200.0,
+"mot": "CLE",
+"hemma": false,
+"min": 18.0,
+"v": 2.0
+},
+{
+"ts": 1795824000.0,
+"mot": "NY",
+"hemma": false,
+"min": 15.0,
+"v": 1.0
+}
+],
+"franvaro": [],
+"lag": "Miami Heat",
+"mot": "SAC",
+"hemma": true,
+"minuter_sd_faktorer": 3.4,
+"ref": {
+"pin_p": null,
+"dk_p": 0.6351104624560837,
+"pin_linje": null,
+"dk_linje": null,
+"pin_flyttad": false,
+"pin_komb": false
+},
+"odds_bolag": [
+{
+"bolag": "atg",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "betmgm",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "expekt",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "leovegas",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "paf",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "svenskaspel",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "unibet",
+"over": 1.98,
+"under": 1.75
+},
+{
+"bolag": "us_bovada",
+"over": 2.5,
+"under": 1.5
+},
+{
+"bolag": "us_draftkings",
+"over": 2.49,
+"under": 1.508
+},
+{
+"bolag": "us_espnbet",
+"over": 2.35,
+"under": 1.556
+},
+{
+"bolag": "us_fanduel",
+"over": 2.32,
+"under": 1.562
+},
+{
+"bolag": "us_williamhill_us",
+"over": 2.33,
+"under": 1.559
+}
+]
+},
+"prognos": 1.3056619746891334,
+"analys_ts": 1797793297.6382213,
+"modellversion": "2026-11-26-vikt0075",
+"prognos_ts": 1797793297.5751288,
+"skarp_stang_p": 0.6169002070586269,
+"skarp_stang_ts": 1797793297.4397414,
+"skarp_kalla": "skanning",
+"dk_stang_p": 0.6351104624560837,
+"fd_stang_p": 0.6084370070987969,
+"bv_stang_p": 0.6379213858088064,
+"bolag_bokning": {
+"ts": 1797793297.6491084,
+"odds": {
+"unibet": {
+"over": 1.98,
+"under": 1.75
+},
+"fanduel": {
+"over": 2.32,
+"under": 1.562
+},
+"draftkings": {
+"over": 2.49,
+"under": 1.508
+},
+"bovada": {
+"over": 2.5,
+"under": 1.5
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.6351104624560837,
+"fd_p": 0.6084370070987969,
+"bv_p": 0.6379213858088064
+},
+"bolag_stangning": {
+"ts": 1797793297.6491084,
+"odds": {
+"unibet": {
+"over": 1.98,
+"under": 1.75
+},
+"fanduel": {
+"over": 2.32,
+"under": 1.562
+},
+"draftkings": {
+"over": 2.49,
+"under": 1.508
+},
+"bovada": {
+"over": 2.5,
+"under": 1.5
+}
+},
+"pin_flyttad": false,
+"pin_komb": false,
+"pin_linje": null,
+"dk_linje": null,
+"fd_linje": null,
+"bv_linje": null,
+"dk_p": 0.6351104624560837,
+"fd_p": 0.6084370070987969,
+"bv_p": 0.6379213858088064
+},
+"bolag_stang_ts": 1797793297.6491084,
+"skarp_verifierad": false,
+"skarp_status": null,
+"clv_skarp_pp": 4.547163563005552,
+"clv_pin_pp": null,
+"clv_dk_pp": 6.368189102751232,
+"clv_fd_pp": 3.7008435670225492,
+"clv_bv_pp": 6.649281438023502
 }
 ]
