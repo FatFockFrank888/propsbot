@@ -63,6 +63,8 @@ DEFAULTS = {
     "tier_unit": 0.01,
     "tier_c_min_edge": 0.04, "tier_c_odds": [1.40, 6.50], "tier_max_edge": 0.25,
     "tier_b_min_edge": 0.05, "tier_b_max_edge": 0.20, "tier_b_odds": [1.60, 6.00],
+    # 21/12: egna edgegolv för fotboll (användarens beslut, för mer underlag); None = samma som ovan
+    "tier_fotboll_c_min_edge": None, "tier_fotboll_b_min_edge": None, "tier_fotboll_a_min_edge": None,
     "tier_a_odds": [1.60, 3.50],
     "tier_2u_edge": 0.09, "tier_3u_edge": 0.12, "tier_3u_max_edge": 0.20,
     "tier_notify_max_age_s": 3600,
@@ -168,15 +170,21 @@ def _source_krav(b: dict, sport: str, c: dict) -> float:
     return need
 
 
+def min_edge(c: dict, level: str, sport: str) -> float:
+    """Edgegolv för nivå C eller B, med sportens eget golv om det finns (tier_fotboll_b_min_edge)."""
+    own = c.get(f"tier_{sport}_{level}_min_edge")
+    return own if own is not None else c[f"tier_{level}_min_edge"]
+
+
 def krav_edge(b: dict, tier: str, src: str, sport: str, c: dict) -> float:
     """Den edge spelet faktiskt måste klara för sin nivå.
     C: tier_c_min_edge. B: tier_b_min_edge (B kräver inte källans regler – ett skuggspel kan vara B).
     A: max(tier_b_min_edge, källans krav för att klara alla regler, se _source_krav)."""
     if tier == "C":
-        return c["tier_c_min_edge"]
-    need = c["tier_b_min_edge"]
+        return min_edge(c, "c", sport)
+    need = min_edge(c, "b", sport)
     if tier == "A":
-        need = max(need, _source_krav(b, sport, c))
+        need = max(need, _source_krav(b, sport, c), c.get(f"tier_{sport}_a_min_edge") or 0.0)
     return round(need, 6)
 
 
@@ -252,7 +260,7 @@ def classify(b: dict, src: str, sport: str, c: dict) -> tuple[str | None, list[s
         return None, [hb]
     s = _stopp(b)
     lo, hi = c["tier_c_odds"]
-    if e < c["tier_c_min_edge"] or e > c["tier_max_edge"] or not (lo <= o <= hi) or "sharp money mot oss" in s:
+    if e < min_edge(c, "c", sport) or e > c["tier_max_edge"] or not (lo <= o <= hi) or "sharp money mot oss" in s:
         return None, ["klarar inte C"]
     tier = "C"
     off = market_off(b, sport, c)
@@ -261,8 +269,8 @@ def classify(b: dict, src: str, sport: str, c: dict) -> tuple[str | None, list[s
     lo, hi = c["tier_b_odds"]
     if not (lo <= o <= hi):
         why.append(f"odds {o:.2f} utanför B {lo:.2f}–{hi:.2f}")
-    if e < c["tier_b_min_edge"]:
-        why.append(f"edge {e:.1%} < B {c['tier_b_min_edge']:.0%}")
+    if e < min_edge(c, "b", sport):
+        why.append(f"edge {e:.1%} < B {min_edge(c, 'b', sport):.0%}")
     if e > c["tier_b_max_edge"]:
         why.append(f"edge {e:.1%} > B {c['tier_b_max_edge']:.0%}")
     if not sharp_ref(b, sport):
@@ -282,6 +290,9 @@ def classify(b: dict, src: str, sport: str, c: dict) -> tuple[str | None, list[s
         why.append("stoppad av en regel")
     if not (lo <= o <= hi):
         why.append(f"odds {o:.2f} utanför A {lo:.2f}–{hi:.2f}")
+    a_min = c.get(f"tier_{sport}_a_min_edge")          # 21/12: fotboll A först från 5 % edge
+    if a_min is not None and e < a_min:
+        why.append(f"edge {e:.1%} < A {a_min:.0%}")
     if why:
         return tier, why
     return "A", []

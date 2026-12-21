@@ -120,3 +120,21 @@ def test_market_off_caps_at_c():
     assert classify(bet(marknad="1x2", spelare_id="match"), "spel", "fotboll", c)[0] in ("A", "B")
     assert classify(bet(marknad="shots_on_target"), "spel", "fotboll", c)[0] == "C"
     assert classify(bet(marknad="rebounds"), "skugga", "nba", C)[0] == "B"     # utan inställning: på
+
+
+def test_football_own_edge_floor():
+    """21/12: fotboll når C och B från 3 % edge; NBA behåller 4 % / 5 %."""
+    from propsbot import tiers
+    c = tiers.cfg({"tier_fotboll_c_min_edge": 0.03, "tier_fotboll_b_min_edge": 0.03})
+    b = {"edge": 0.035, "odds": 2.10, "pin_p": 0.49, "pin_stang_p": 0.49, "marknad": "1x2", "spelare_id": "match"}
+    assert tiers.classify(b, "skugga", "fotboll", c)[0] == "B"
+    assert tiers.classify(b, "skugga", "nba", c)[0] is None
+    assert tiers.krav_edge(b, "B", "skugga", "fotboll", c) == 0.03
+    assert tiers.krav_edge(b, "B", "skugga", "nba", c) == 0.05
+    assert tiers.classify({**b, "edge": 0.025}, "skugga", "fotboll", c)[0] is None
+    assert tiers.classify(b, "skugga", "fotboll", tiers.cfg({}))[0] is None      # utan inställning: som förut
+    ca = tiers.cfg({"tier_fotboll_c_min_edge": 0.03, "tier_fotboll_b_min_edge": 0.03, "tier_fotboll_a_min_edge": 0.05})
+    assert tiers.classify(b, "spel", "fotboll", ca) == ("B", ["edge 3.5% < A 5%"])            # 3–5 %: B
+    assert tiers.classify({**b, "edge": 0.06}, "spel", "fotboll", ca)[0] == "A"              # 5 % och uppåt: A
+    assert tiers.classify(b, "spel", "nba", ca)[0] is None                                    # NBA: 3,5 % når inte ens C
+    assert tiers.krav_edge({**b, "edge": 0.06}, "A", "spel", "fotboll", ca) >= 0.05          # spela från för A mot 5 %

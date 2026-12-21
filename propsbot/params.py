@@ -45,6 +45,8 @@ def all_params(settings_path: Path) -> dict:
         ("C Tier", f"edge ≥ {_pct(t['tier_c_min_edge'])}, odds {_odds(*t['tier_c_odds'])}",
          "Edge och statistik talar för spelet. Inga hårda spärrar (skadelista out/doubtful, startelva, orimlig edge, avvikande pris) "
          f"och inget sharp money mot oss. Edge över {_pct(t['tier_max_edge'])} räknas inte. Bara bokföring: visar om kraven för B/A är för skarpa."),
+        ("Fotboll: egna edgegolv", f"C och B från {_pct(t.get('tier_fotboll_b_min_edge') or t['tier_b_min_edge'])}, A från {_pct(t.get('tier_fotboll_a_min_edge') or t['tier_b_min_edge'])}",
+         "21/12: användarens beslut för mer underlag. Fotbollsspel med 3–5 % edge blir B (notis), 5 % och uppåt kan bli A. NBA behåller gränserna ovan."),
         ("B Tier", f"C + edge {_pct(t['tier_b_min_edge'])}–{_pct(t['tier_b_max_edge'])}, odds {_odds(*t['tier_b_odds'])}",
          "Fokus på CLV: Pinnacle (eller DraftKings där Pinnacle saknar marknaden) som referens, oddset har inte fallit, ingen annan skarp "
          "källa säger emot, Pinnacles gräns räcker, förväntad CLV ≥ 0 där den finns. Spelas, notis."),
