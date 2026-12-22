@@ -36284,16 +36284,16 @@
 "p_marknad": 0.4719502845560201,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797908514.3876045,
+"stangning_ts": 1797908863.6831174,
 "analys": {
-"p_stack": 0.4167,
+"p_stack": 0.4296,
 "p_modell_min": 0.1726,
 "minuter": 20.7,
 "minuter_sd": 9.2,
-"p_faktorer": 0.3803,
-"p_faktorer_ra": 0.2406,
+"p_faktorer": 0.3953,
+"p_faktorer_ra": 0.2719,
 "vantat_faktorer": 1.62,
-"p_betyg": 0.3844,
+"p_betyg": 0.3974,
 "p_betyg_ra": 0.3033,
 "vantat_betyg": 1.92,
 "minuter_faktorer": 21.0,
@@ -36320,18 +36320,18 @@
 "traff_mot_n": 2,
 "traff_hemmaborta": 0.417,
 "traff_hemmaborta_n": 12,
-"p_kalib": 0.3894,
-"p_blend": 0.3814,
+"p_kalib": 0.4032,
+"p_blend": 0.3941,
 "kalib_modell": "M0",
-"p_modell": 0.1578,
-"p_marknad": 0.3894,
-"p_slutlig": 0.3814,
+"p_modell": 0.1454,
+"p_marknad": 0.4032,
+"p_slutlig": 0.3941,
 "vantat": 1.33,
 "nb_r": 10,
 "modell_vikt": 0.03,
 "dq": 0.73,
 "matcher": 11,
-"nivajustering": 0.0,
+"nivajustering": 0.1,
 "logg": [
 {
 "ts": 1797822000.0,
@@ -36424,7 +36424,7 @@
 "minuter_sd_faktorer": 9.2,
 "ref": {
 "pin_p": null,
-"dk_p": 0.38940550502176535,
+"dk_p": 0.39951973714784184,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -36467,20 +36467,35 @@
 "under": 1.55
 },
 {
+"bolag": "us_bovada",
+"over": 2.3,
+"under": 1.588
+},
+{
 "bolag": "us_draftkings",
-"over": 2.34,
-"under": 1.56
+"over": 2.29,
+"under": 1.585
+},
+{
+"bolag": "us_espnbet",
+"over": 2.25,
+"under": 1.606
+},
+{
+"bolag": "us_fanduel",
+"over": 2.28,
+"under": 1.61
 }
 ]
 },
 "prognos": 1.3250111905292528,
-"analys_ts": 1797908514.458649,
+"analys_ts": 1797908863.7388294,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797889313.77308,
-"skarp_stang_p": 0.38940550502176535,
-"skarp_stang_ts": 1797908514.3037922,
+"skarp_stang_p": 0.40316317243018696,
+"skarp_stang_ts": 1797908863.5841658,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.38940550502176535,
+"dk_stang_p": 0.39951973714784184,
 "bolag_bokning": {
 "ts": 1797889313.8626254,
 "odds": {
@@ -36502,11 +36517,23 @@
 "dk_p": 0.4719502845560202
 },
 "bolag_stangning": {
-"ts": 1797908689.7826474,
+"ts": 1797908863.7483242,
 "odds": {
 "unibet": {
 "over": 2.33,
 "under": 1.55
+},
+"fanduel": {
+"over": 2.28,
+"under": 1.61
+},
+"draftkings": {
+"over": 2.29,
+"under": 1.585
+},
+"bovada": {
+"over": 2.3,
+"under": 1.588
 }
 },
 "pin_flyttad": false,
@@ -36514,18 +36541,21 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.39951973714784184,
+"fd_p": 0.4059942681031901,
+"bv_p": 0.39932820222175236
 },
-"bolag_stang_ts": 1797908689.7826474,
+"bolag_stang_ts": 1797908863.7483242,
 "skarp_verifierad": true,
 "skarp_status": null,
-"clv_skarp_pp": -4.537710367388686,
+"clv_skarp_pp": -3.161943626546526,
 "clv_pin_pp": null,
-"clv_dk_pp": -4.537710367388686,
-"clv_fd_pp": -1.6640248557668824,
-"clv_bv_pp": -1.808767011970125,
-"fd_stang_p": 0.4181423601379834,
-"bv_stang_p": 0.41669493857595097
+"clv_dk_pp": -3.526287154781038,
+"clv_fd_pp": -2.87883405924621,
+"clv_bv_pp": -3.5454406473899858,
+"fd_stang_p": 0.4059942681031901,
+"bv_stang_p": 0.39932820222175236
 },
 {
 "key": "nba1028754478|kevin porter jr|assists|3.5|paf|under",
@@ -37978,16 +38008,16 @@
 "p_marknad": 0.7342747826947698,
 "utfall": null,
 "resultat_enheter": null,
-"stangning_ts": 1797906539.4458454,
+"stangning_ts": 1797908863.6831174,
 "analys": {
-"p_stack": 0.5763,
+"p_stack": 0.5869,
 "p_modell_min": 0.7282,
 "minuter": 22.8,
 "minuter_sd": 5.2,
-"p_faktorer": 0.5887,
-"p_faktorer_ra": 0.6063,
+"p_faktorer": 0.6007,
+"p_faktorer_ra": 0.6546,
 "vantat_faktorer": 0.96,
-"p_betyg": 0.5895,
+"p_betyg": 0.6007,
 "p_betyg_ra": 0.6571,
 "vantat_betyg": 1.15,
 "minuter_faktorer": 17.0,
@@ -38014,18 +38044,18 @@
 "traff_mot_n": 0,
 "traff_hemmaborta": null,
 "traff_hemmaborta_n": 0,
-"p_kalib": 0.5885,
-"p_blend": 0.5904,
+"p_kalib": 0.5998,
+"p_blend": 0.6015,
 "kalib_modell": "M0",
-"p_modell": 0.7079,
-"p_marknad": 0.5885,
-"p_slutlig": 0.5904,
+"p_modell": 0.7057,
+"p_marknad": 0.5998,
+"p_slutlig": 0.6015,
 "vantat": 1.33,
 "nb_r": 8,
 "modell_vikt": 0.01,
 "dq": 0.2,
 "matcher": 1,
-"nivajustering": 0.0,
+"nivajustering": 0.01,
 "logg": [
 {
 "ts": 1797732000.0,
@@ -38049,7 +38079,7 @@
 "minuter_sd_faktorer": 5.2,
 "ref": {
 "pin_p": null,
-"dk_p": 0.5884803751962892,
+"dk_p": 0.5887695386704027,
 "pin_linje": null,
 "dk_linje": null,
 "pin_flyttad": false,
@@ -38092,20 +38122,40 @@
 "under": 2.25
 },
 {
+"bolag": "us_betmgm",
+"over": 1.5,
+"under": 2.45
+},
+{
+"bolag": "us_bovada",
+"over": 1.581,
+"under": 2.33
+},
+{
 "bolag": "us_draftkings",
-"over": 1.61,
-"under": 2.22
+"over": 1.613,
+"under": 2.23
+},
+{
+"bolag": "us_espnbet",
+"over": 1.606,
+"under": 2.25
+},
+{
+"bolag": "us_fanduel",
+"over": 1.617,
+"under": 2.28
 }
 ]
 },
 "prognos": 1.3304108624065636,
-"analys_ts": 1797906539.517112,
+"analys_ts": 1797908863.7388294,
 "modellversion": "2026-11-26-vikt0075",
 "prognos_ts": 1797898983.293566,
-"skarp_stang_p": 0.5884803751962892,
-"skarp_stang_ts": 1797906539.3702266,
+"skarp_stang_p": 0.5998361724493629,
+"skarp_stang_ts": 1797908863.5841658,
 "skarp_kalla": "skanning",
-"dk_stang_p": 0.5884803751962892,
+"dk_stang_p": 0.5887695386704027,
 "bolag_bokning": {
 "ts": 1797898983.4176557,
 "odds": {
@@ -38127,11 +38177,23 @@
 "dk_p": 0.5925731825588607
 },
 "bolag_stangning": {
-"ts": 1797908689.7826474,
+"ts": 1797908863.7483242,
 "odds": {
 "unibet": {
 "over": 1.58,
 "under": 2.25
+},
+"fanduel": {
+"over": 1.617,
+"under": 2.28
+},
+"draftkings": {
+"over": 1.613,
+"under": 2.23
+},
+"bovada": {
+"over": 1.581,
+"under": 2.33
 }
 },
 "pin_flyttad": false,
@@ -38139,17 +38201,21 @@
 "pin_linje": null,
 "dk_linje": null,
 "fd_linje": null,
-"bv_linje": null
+"bv_linje": null,
+"dk_p": 0.5887695386704027,
+"fd_p": 0.5924844992974181,
+"bv_p": 0.6048419646539955
 },
-"bolag_stang_ts": 1797908689.7826474,
-"skarp_verifierad": false,
+"bolag_stang_ts": 1797908863.7483242,
+"skarp_verifierad": true,
 "skarp_status": null,
-"clv_skarp_pp": -4.443101720877407,
+"clv_skarp_pp": -3.3075219955700286,
 "clv_pin_pp": null,
-"clv_dk_pp": -4.443101720877407,
-"clv_fd_pp": null,
-"clv_bv_pp": -2.4084669138071058,
-"bv_stang_p": 0.6088267232669922
+"clv_dk_pp": -4.414185373466051,
+"clv_fd_pp": -4.042689310764514,
+"clv_bv_pp": -2.806942775106769,
+"bv_stang_p": 0.6048419646539955,
+"fd_stang_p": 0.5924844992974181
 },
 {
 "key": "nba1028754450|terrence shannon jr|assists|2.5|paf",
