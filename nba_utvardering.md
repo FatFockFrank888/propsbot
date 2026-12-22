@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-22T03:13:55+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-22T03:16:48+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,7 +6,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 20 | 20 | 16 | 7 | 18 | +7.7 % | +18.7 % | 5.0 | 4.02 (+1.95…+5.61) | 4.41 | 0.70 | +80.0 % | 2.10 | – |
 | spel | 145 | 145 | 51 | 8 | 120 | +15.2 % | +18.4 % | 7.2 | 2.75 (+2.46…+3.23) | 2.67 | 0.87 | +76.8 % | 1.43 | – |
-| skugga | 486 | 486 | 61 | 8 | 399 | +1.0 % | +1.9 % | 13.7 | 1.35 (+1.04…+1.77) | 1.30 | 0.82 | +71.0 % | 1.81 | – |
+| skugga | 486 | 486 | 61 | 8 | 399 | +1.0 % | +1.9 % | 13.7 | 1.35 (+1.04…+1.77) | 1.31 | 0.82 | +71.1 % | 1.81 | – |
 | modelltest | 68 | 68 | 13 | 2 | 66 | -6.8 % | -7.3 % | 9.3 | -0.85 (–) | -0.95 | 0.81 | +33.8 % | 0.98 | 0.2905 / 0.2533 (66) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -22,7 +22,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | ra | **ok** | 54 | 1.09 (+0.82…+1.97) | +75.0 % | -18.8 % |
 | rebounds | **osäker** | 97 | 0.89 (-0.18…+1.42) | +71.7 % | -0.5 % |
 | steals | **ok** | 52 | 3.68 (+2.67…+4.11) | +84.6 % | +11.0 % |
-| threes | **osäker** | 75 | 0.35 (-0.18…+1.15) | +50.0 % | +18.9 % |
+| threes | **osäker** | 75 | 0.38 (-0.09…+1.18) | +50.7 % | +18.9 % |
 
 ## Skarp stängning per status
 
@@ -36,7 +36,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | spel | borttagen | 18 | 4.35 | -4.2 % |
 | spel | flyttad linje (för oss) | 1 | 11.54 | +77.0 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
-| skugga | ? | 363 | 1.16 | +3.3 % |
+| skugga | ? | 364 | 1.16 | +3.3 % |
 | skugga | borttagen | 71 | 1.85 | +1.8 % |
 | skugga | flyttad linje (för oss) | 33 | 5.28 | -30.0 % |
 | skugga | flyttad linje (mot oss) | 9 | -9.32 | +4.6 % |
