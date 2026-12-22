@@ -1,12 +1,12 @@
-# NBA – utvärdering på framåtriktad data (2026-12-22T00:37:38+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-22T00:41:20+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 20 | 20 | 16 | 7 | 18 | +7.7 % | +18.7 % | 5.0 | 3.89 (+1.58…+5.46) | 4.26 | 0.68 | +78.9 % | 2.21 | – |
-| spel | 140 | 140 | 51 | 8 | 120 | +15.2 % | +18.4 % | 7.2 | 2.76 (+2.45…+3.28) | 2.66 | 0.86 | +77.3 % | 1.52 | – |
-| skugga | 476 | 476 | 61 | 8 | 399 | +1.0 % | +1.9 % | 13.7 | 1.33 (+1.02…+1.82) | 1.28 | 0.81 | +70.9 % | 1.86 | – |
+| spel | 141 | 141 | 51 | 8 | 120 | +15.2 % | +18.4 % | 7.2 | 2.76 (+2.45…+3.28) | 2.66 | 0.86 | +77.3 % | 1.52 | – |
+| skugga | 478 | 478 | 61 | 8 | 399 | +1.0 % | +1.9 % | 13.7 | 1.33 (+1.02…+1.82) | 1.28 | 0.81 | +70.9 % | 1.86 | – |
 | modelltest | 68 | 68 | 13 | 2 | 66 | -6.8 % | -7.3 % | 9.3 | -0.85 (–) | -0.95 | 0.81 | +33.8 % | 0.98 | 0.2905 / 0.2533 (66) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
@@ -14,10 +14,10 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
 | assists | **ok** | 108 | 1.55 (+0.75…+1.78) | +69.0 % | +2.9 % |
-| blocks | **ok** | 40 | 5.61 (+4.58…+6.98) | +94.9 % | +25.5 % |
+| blocks | **ok** | 41 | 5.61 (+4.58…+6.98) | +94.9 % | +25.5 % |
 | pa | **osäker** | 29 | 1.32 (-0.58…+1.90) | +69.2 % | +20.6 % |
-| points | **ok** | 132 | 1.74 (+1.17…+3.10) | +79.8 % | +2.5 % |
-| pr | **osäker** | 37 | 1.39 (-0.71…+2.61) | +67.6 % | -3.1 % |
+| points | **ok** | 133 | 1.74 (+1.17…+3.10) | +79.8 % | +2.5 % |
+| pr | **osäker** | 38 | 1.39 (-0.71…+2.61) | +67.6 % | -3.1 % |
 | pra | **osäker** | 17 | 1.53 (-0.08…+2.42) | +62.5 % | -18.6 % |
 | ra | **ok** | 54 | 1.06 (+0.74…+1.96) | +73.5 % | -18.8 % |
 | rebounds | **osäker** | 94 | 0.87 (-0.30…+1.44) | +72.3 % | -0.5 % |
