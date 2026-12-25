@@ -1,28 +1,28 @@
-# NBA – utvärdering på framåtriktad data (2026-12-25T16:54:00+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-25T17:00:15+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| live | 26 | 26 | 22 | 8 | 25 | +10.2 % | +15.1 % | 5.0 | 4.29 (+2.51…+5.49) | 4.73 | 0.73 | +84.6 % | 2.72 | – |
-| spel | 211 | 211 | 73 | 11 | 196 | +4.0 % | +4.5 % | 15.4 | 2.77 (+2.51…+3.13) | 2.63 | 0.87 | +75.0 % | 1.50 | – |
-| skugga | 684 | 684 | 84 | 11 | 622 | -1.2 % | -0.5 % | 25.4 | 1.48 (+1.16…+1.82) | 1.35 | 0.80 | +71.1 % | 1.97 | – |
-| modelltest | 93 | 93 | 18 | 3 | 66 | -6.8 % | -7.3 % | 9.3 | -0.85 (–) | -0.95 | 0.81 | +33.8 % | 0.98 | 0.2905 / 0.2533 (66) |
+| live | 27 | 27 | 23 | 9 | 25 | +10.2 % | +15.1 % | 5.0 | 4.29 (+2.51…+5.49) | 4.73 | 0.73 | +84.6 % | 2.72 | – |
+| spel | 212 | 212 | 74 | 11 | 196 | +4.0 % | +4.5 % | 15.4 | 2.69 (+2.37…+3.03) | 2.55 | 0.87 | +74.0 % | 1.49 | – |
+| skugga | 684 | 684 | 84 | 11 | 622 | -1.2 % | -0.5 % | 25.4 | 1.46 (+1.15…+1.79) | 1.32 | 0.81 | +70.9 % | 1.97 | – |
+| modelltest | 93 | 93 | 18 | 3 | 66 | -6.8 % | -7.3 % | 9.3 | -0.93 (-2.30…-0.69) | -1.05 | 0.82 | +33.3 % | 0.97 | 0.2905 / 0.2533 (66) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 156 | 1.43 (+0.63…+1.51) | +64.2 % | -12.7 % |
-| blocks | **ok** | 56 | 5.52 (+4.95…+6.92) | +96.4 % | +13.2 % |
-| pa | **osäker** | 45 | 1.42 (-0.80…+1.49) | +68.3 % | +12.1 % |
-| points | **ok** | 179 | 1.96 (+1.36…+2.75) | +78.8 % | +2.2 % |
-| pr | **osäker** | 64 | 1.68 (-0.30…+2.37) | +74.6 % | -5.8 % |
-| pra | **ok** | 24 | 1.41 (+0.31…+2.33) | +59.1 % | +3.0 % |
-| ra | **ok** | 72 | 1.14 (+0.90…+1.87) | +75.4 % | -16.3 % |
-| rebounds | **osäker** | 137 | 0.85 (-0.03…+1.40) | +69.8 % | -4.6 % |
+| assists | **ok** | 156 | 1.29 (+0.42…+1.40) | +63.2 % | -12.7 % |
+| blocks | **ok** | 56 | 5.52 (+4.84…+6.88) | +96.4 % | +13.2 % |
+| pa | **osäker** | 45 | 1.42 (-0.76…+1.54) | +68.3 % | +12.1 % |
+| points | **ok** | 179 | 1.94 (+1.32…+2.68) | +78.4 % | +2.2 % |
+| pr | **osäker** | 64 | 1.71 (-0.05…+2.35) | +75.0 % | -5.8 % |
+| pra | **ok** | 24 | 1.40 (+0.35…+2.24) | +60.9 % | +3.0 % |
+| ra | **ok** | 74 | 1.14 (+0.89…+1.85) | +75.4 % | -16.3 % |
+| rebounds | **ok** | 137 | 0.89 (+0.12…+1.45) | +70.2 % | -4.6 % |
 | steals | **ok** | 76 | 4.11 (+2.87…+4.99) | +89.2 % | -0.5 % |
-| threes | **osäker** | 112 | 0.82 (-0.02…+1.97) | +52.9 % | +25.1 % |
+| threes | **osäker** | 112 | 0.79 (-0.02…+1.85) | +51.9 % | +25.1 % |
 
 ## Skarp stängning per status
 
@@ -32,15 +32,15 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 |---|---|---|---|---|
 | live | ? | 19 | 4.73 | +4.7 % |
 | live | borttagen | 7 | 3.11 | +27.7 % |
-| spel | ? | 172 | 2.61 | +7.6 % |
+| spel | ? | 176 | 2.53 | +7.6 % |
 | spel | borttagen | 24 | 4.00 | -29.2 % |
 | spel | flyttad linje (för oss) | 2 | 13.16 | +77.0 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
-| skugga | ? | 478 | 1.22 | -0.8 % |
+| skugga | ? | 488 | 1.20 | -0.8 % |
 | skugga | borttagen | 102 | 1.90 | -0.4 % |
 | skugga | flyttad linje (för oss) | 47 | 5.84 | -12.0 % |
 | skugga | flyttad linje (mot oss) | 13 | -7.90 | +16.1 % |
-| modelltest | ? | 55 | -0.95 | -0.8 % |
+| modelltest | ? | 59 | -1.05 | -0.8 % |
 | modelltest | borttagen | 13 | -0.43 | -37.1 % |
 
 ## Status per marknad
@@ -52,7 +52,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | pa | **insufficient_data** | – | – | – (–) | 0 | – |
 | points | **insufficient_data** | – | – | – (–) | 1 | +107.0 % |
 | pr | **insufficient_data** | – | – | – (–) | 2 | +5.0 % |
-| pra | **insufficient_data** | – | – | – (–) | 0 | – |
+| pra | **insufficient_data** | – | – | -2.30 (–) | 0 | – |
 | ra | **insufficient_data** | 0.3073 / 0.2326 (16) | – | -1.41 (–) | 2 | -100.0 % |
 | steals | **insufficient_data** | 0.2628 / 0.2832 (5) | – | 1.53 (–) | 10 | -32.3 % |
 | threes | **insufficient_data** | 0.3064 / 0.2589 (20) | – | -1.40 (–) | 5 | +33.0 % |
