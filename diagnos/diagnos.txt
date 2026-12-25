@@ -1,4 +1,4 @@
-Skanning 2026-12-25 20:52
+Skanning 2026-12-25 20:59
 Kambi unibet (ubse): OK, 26 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,8 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 19 ligor
-  OH Leuven – Westerlo: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1642401340/related
-Pinnacle: 30 matcher, matchlinjer för 22 av 26 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 30 matcher, matchlinjer för 23 av 26 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Aston Villa Or Leeds United,Draw Or Leeds United,Draw Or Aston Villa  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Aston Villa & Over 2.5,Aston Villa & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Leeds United & Over 2.5,Leeds United & Under 2.5  ->  används inte (lagmarknad)
@@ -20,7 +19,6 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Aston Villa To Win To Nil | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
   Aston Villa Goals | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4,5+  ->  används inte (lagmarknad)
   3-Way Handicap Aston Villa +1 | units=Regular | kategori=Team Props | deltagare=Aston Villa (+1),Draw - (Aston Villa +1),Leeds United (-1)  ->  används inte (lagmarknad)
-  3-Way Handicap Aston Villa +2 | units=Regular | kategori=Team Props | deltagare=Aston Villa (+2),Draw - (Aston Villa +2),Leeds United (-2)  ->  används inte (lagmarknad)
   Aston Villa Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
   Total Goals Odd/Even 1st Half | units=Regular | kategori=Team Props | deltagare=Odd,Even  ->  används inte (lagmarknad)
   Either Team To Score? 1st Half | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
@@ -70,11 +68,12 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Draw No Bet | units=Regular | kategori=Team Props | deltagare=Sheffield United,Middlesbrough  ->  används inte (lagmarknad)
   3-Way Handicap Sheffield United +2 | units=Regular | kategori=Team Props | deltagare=Sheffield United (+2),Draw - (Sheffield United +2),Middlesbrough (-2)  ->  används inte (lagmarknad)
   First Team To Score 1st Half | units=1st Goal | kategori=Team Props | deltagare=Sheffield United,Middlesbrough,Neither  ->  används inte (lagmarknad)
+  Sheffield United To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 0 anrop i dag
-Sides/totals: 22 matcher med Kambi + Pinnacle, 624 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 18 av 18; bästa edge +3.8% (Everton 1X2: 2), +2.6% (Kortrijk 1X2: 2), +2.1% (Stoke City 1X2: X)
+Sides/totals: 23 matcher med Kambi + Pinnacle, 649 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 19 av 19; bästa edge +3.8% (Everton 1X2: 2), +2.6% (Kortrijk 1X2: 2), +2.1% (Stoke City 1X2: X)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 166, dagsbudget 22 (andel 40%), förbrukat idag 0
-Tid: hämtning 185 s
+Tid: hämtning 174 s
 Marginal över alla matcher: uppmätt marginal: shots stege k=1.05 (6 spelare; marginal vid 3,00 ≈ 6%), shots_on_target stege k=1.16 (39 spelare; marginal vid 3,00 ≈ 19%)
   Aston Villa – Leeds United: modell eng.1, 27 spelare
   Sheffield United – Middlesbrough: modell eng.2, 29 spelare
@@ -93,11 +92,12 @@ Marginal över alla matcher: uppmätt marginal: shots stege k=1.05 (6 spelare; m
   Stoke City – Wrexham: modell eng.2, 26 spelare
   West Ham – Norwich City: modell eng.2, 29 spelare
   Kortrijk – Cercle Brugge: modell bel.1, 30 spelare
+  OH Leuven – Westerlo: modell bel.1, 27 spelare
   Hull City – Liverpool: modell eng.1, 29 spelare
   Standard de Liège – Union Saint-Gilloise: modell bel.1, 27 spelare
   RAAL La Louvière – SK Beveren: modell bel.1, 28 spelare
   Newcastle United – Manchester City: modell eng.1, 30 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.30, shots -0.70, shots_on_target -0.20
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.30, shots -0.70, shots_on_target -0.19
   Western Sydney Wanderers – Newcastle Jets FC: saknar matchlinjer från Pinnacle
   Aston Villa – Leeds United: väntade mål Pinnacle 2.74 mot Kambi 2.77 (kvot 0.989); uppmätt marginal: goal k=1.36, assist k=1.38
 Exempel uppmätt marginal: goal k=1.36, assist k=1.38
@@ -119,13 +119,13 @@ Exempel uppmätt marginal: goal k=1.36, assist k=1.38
   Wolves – Swansea City: saknar matchlinjer från Pinnacle
   West Ham – Norwich City: väntade mål Pinnacle 3.09 mot Kambi 3.19 (kvot 0.967); uppmätt marginal: goal k=1.49, assist k=1.34
   Kortrijk – Cercle Brugge: väntade mål Pinnacle 2.94 mot Kambi 2.92 (kvot 1.009); uppmätt marginal: goal k=1.28, assist k=1.19
-  OH Leuven – Westerlo: saknar matchlinjer från Pinnacle
+  OH Leuven – Westerlo: väntade mål Pinnacle 3.21 mot Kambi 3.23 (kvot 0.995); uppmätt marginal: goal k=1.33, assist k=1.22
   Hull City – Liverpool: väntade mål Pinnacle 3.21 mot Kambi 3.16 (kvot 1.015); uppmätt marginal: goal k=1.47, assist k=1.46, shots_on_target stege k=1.30 (6 spelare; marginal vid 3,00 ≈ 39%)
   Standard de Liège – Union Saint-Gilloise: väntade mål Pinnacle 3.02 mot Kambi 3.12 (kvot 0.968); uppmätt marginal: goal k=1.42, assist k=1.23
   RAAL La Louvière – SK Beveren: väntade mål Pinnacle 2.79 mot Kambi 2.70 (kvot 1.034); uppmätt marginal: goal k=1.27
   Newcastle United – Manchester City: väntade mål Pinnacle 3.22 mot Kambi 3.16 (kvot 1.019); uppmätt marginal: goal k=1.40, assist k=1.43, shots_on_target stege k=1.20 (6 spelare; marginal vid 3,00 ≈ 25%)
-Spelarmodell per 90 (fb2, skugga): 814 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, eng.1, eng.2
-Tid: modell och utvärdering 113 s
+Spelarmodell per 90 (fb2, skugga): 857 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, eng.1, eng.2
+Tid: modell och utvärdering 131 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 3050, goal 12105, shots 2882, shots_on_target 5381
 Kambi-marknader: assist='to give an assist (settled using opta data)':3050; goal='1st goalscorer':4240; goal='to score':4240; goal='to score at least 2 goals':2960; goal='to score at least 3 goals':616; goal='to score at least 4 goals':49; shots="player's shots (settled using opta data)":2882; shots_on_target="player's shots on target (settled using opta data)":5381
