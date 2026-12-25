@@ -1,4 +1,4 @@
-Skanning 2026-12-25 06:48
+Skanning 2026-12-25 07:01
 Kambi unibet (ubse): OK, 0 matcher i valda ligor
 Kambi paf (paf): OK, 0 matcher i valda ligor
 Kambi atg (atg): OK, 0 matcher i valda ligor
@@ -7,9 +7,7 @@ Kambi svenskaspel (svenskaspel): OK, 23 matcher i valda ligor
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 19 ligor
-  Everton – Sunderland: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1642162170/related
-  Blackburn Rovers – Birmingham: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1642449817/markets/related/straight
-Pinnacle: 27 matcher, matchlinjer för 18 av 23 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 27 matcher, matchlinjer för 20 av 23 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Aston Villa Or Leeds United,Draw Or Leeds United,Draw Or Aston Villa  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Aston Villa & Over 2.5,Aston Villa & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Leeds United & Over 2.5,Leeds United & Under 2.5  ->  används inte (lagmarknad)
@@ -73,16 +71,18 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   First Team To Score | units=1st Goal | kategori=Team Props | deltagare=Sheffield United,Middlesbrough,Neither  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 0 anrop i dag
-Sides/totals: 18 matcher med Kambi + Pinnacle, 498 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 0 av 0; bästa edge +2.8% (Stoke City under 2), +2.7% (Club Brugge 1X2: 2), +2.1% (Stoke City under 2.5)
+Sides/totals: 20 matcher med Kambi + Pinnacle, 560 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 0 av 0; bästa edge +2.8% (Stoke City under 2), +2.7% (Club Brugge 1X2: 2), +2.1% (Stoke City under 2.5)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 179, dagsbudget 22 (andel 40%), förbrukat idag 0
-Tid: hämtning 131 s
+Tid: hämtning 99 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.16 (31 spelare; marginal vid 3,00 ≈ 19%)
   Aston Villa – Leeds United: modell eng.1, 27 spelare
   Sheffield United – Middlesbrough: modell eng.2, 29 spelare
   Club Brugge – Sporting de Charleroi: modell bel.1, 26 spelare
   Tottenham – Bournemouth: modell eng.1, 30 spelare
   Fulham – Brighton: modell – hittar inte matchen hos ESPN
+  Everton – Sunderland: modell eng.1, 28 spelare
   Ipswich Town – Brentford: modell eng.1, 29 spelare
+  Blackburn Rovers – Birmingham: modell eng.2, 27 spelare
   Preston North End – Derby County: modell eng.2, 25 spelare
   Lincoln City – West Bromwich: modell eng.2, 32 spelare
   Charlton Athletic – Southampton: modell eng.2, 29 spelare
@@ -94,7 +94,7 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.16 (31
   Kortrijk – Cercle Brugge: modell bel.1, 30 spelare
   OH Leuven – Westerlo: modell bel.1, 27 spelare
   Hull City – Liverpool: modell eng.1, 29 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.32, shots -0.70, shots_on_target -0.20
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.33, shots -0.70, shots_on_target -0.22
   Western Sydney Wanderers – Newcastle Jets FC: saknar matchlinjer från Pinnacle
   Aston Villa – Leeds United: väntade mål Pinnacle 2.73 mot Kambi 2.74 (kvot 0.998); uppmätt marginal: goal k=1.35, assist k=1.37
 Exempel uppmätt marginal: goal k=1.35, assist k=1.37
@@ -103,9 +103,9 @@ Exempel uppmätt marginal: goal k=1.35, assist k=1.37
   Club Brugge – Sporting de Charleroi: väntade mål Pinnacle 3.68 mot Kambi 3.65 (kvot 1.009); uppmätt marginal: goal k=1.32
   Tottenham – Bournemouth: väntade mål Pinnacle 2.85 mot Kambi 2.81 (kvot 1.012); uppmätt marginal: goal k=1.55, assist k=1.52
   Fulham – Brighton: väntade mål Pinnacle 2.76 mot Kambi 2.83 (kvot 0.974); uppmätt marginal: goal k=1.43, assist k=1.44, shots_on_target stege k=1.16 (6 spelare; marginal vid 3,00 ≈ 19%)
-  Everton – Sunderland: saknar matchlinjer från Pinnacle
+  Everton – Sunderland: väntade mål Pinnacle 2.42 mot Kambi 2.45 (kvot 0.989); uppmätt marginal: goal k=1.32, assist k=1.33
   Ipswich Town – Brentford: väntade mål Pinnacle 3.16 mot Kambi 3.07 (kvot 1.030); uppmätt marginal: goal k=1.33, assist k=1.36, shots_on_target stege k=1.24 (6 spelare; marginal vid 3,00 ≈ 30%)
-  Blackburn Rovers – Birmingham: saknar matchlinjer från Pinnacle
+  Blackburn Rovers – Birmingham: väntade mål Pinnacle 2.81 mot Kambi 2.72 (kvot 1.031); uppmätt marginal: goal k=1.46, assist k=1.28
   Preston North End – Derby County: väntade mål Pinnacle 2.66 mot Kambi 2.58 (kvot 1.034); uppmätt marginal: goal k=1.34, assist k=1.20
   Lincoln City – West Bromwich: väntade mål Pinnacle 2.39 mot Kambi 2.50 (kvot 0.955); uppmätt marginal: goal k=1.51, assist k=1.34
   Charlton Athletic – Southampton: väntade mål Pinnacle 2.98 mot Kambi 2.98 (kvot 1.000); uppmätt marginal: goal k=1.58, assist k=1.41
@@ -118,8 +118,8 @@ Exempel uppmätt marginal: goal k=1.35, assist k=1.37
   Kortrijk – Cercle Brugge: väntade mål Pinnacle 2.94 mot Kambi 2.92 (kvot 1.009); uppmätt marginal: goal k=1.28, assist k=1.19
   OH Leuven – Westerlo: väntade mål Pinnacle 3.21 mot Kambi 3.23 (kvot 0.996); uppmätt marginal: goal k=1.33, assist k=1.21
   Hull City – Liverpool: väntade mål Pinnacle 3.15 mot Kambi 3.07 (kvot 1.026); uppmätt marginal: goal k=1.47, assist k=1.44
-Spelarmodell per 90 (fb2, skugga): 654 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, eng.1, eng.2
-Tid: modell och utvärdering 86 s
+Spelarmodell per 90 (fb2, skugga): 734 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: bel.1, eng.1, eng.2
+Tid: modell och utvärdering 123 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 2707, goal 10719, shots 2432, shots_on_target 4702
 Kambi-marknader: assist='to give an assist (settled using opta data)':2707; goal='1st goalscorer':3764; goal='to score':3764; goal='to score at least 2 goals':2659; goal='to score at least 3 goals':497; goal='to score at least 4 goals':35; shots="player's shots (settled using opta data)":2432; shots_on_target="player's shots on target (settled using opta data)":4702
