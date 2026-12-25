@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-25T22:11:08+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-25T22:19:08+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -7,7 +7,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | live | 27 | 27 | 23 | 9 | 25 | +10.2 % | +15.1 % | 5.0 | 4.17 (+2.37…+5.35) | 4.54 | 0.74 | +85.2 % | 2.61 | – |
 | spel | 214 | 214 | 74 | 11 | 200 | +3.0 % | +3.2 % | 15.4 | 2.64 (+2.25…+3.02) | 2.51 | 0.87 | +73.3 % | 1.46 | – |
 | skugga | 691 | 691 | 84 | 11 | 632 | -1.5 % | -0.7 % | 26.1 | 1.45 (+1.15…+1.78) | 1.31 | 0.81 | +71.3 % | 1.95 | – |
-| modelltest | 96 | 96 | 18 | 3 | 70 | -6.4 % | -6.7 % | 9.3 | -1.03 (-1.82…-0.69) | -0.94 | 0.81 | +32.5 % | 0.82 | 0.2914 / 0.2544 (70) |
+| modelltest | 96 | 96 | 18 | 3 | 70 | -6.4 % | -6.7 % | 9.3 | -0.99 (-1.56…-0.69) | -0.89 | 0.81 | +33.3 % | 0.81 | 0.2914 / 0.2544 (70) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
@@ -40,7 +40,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | skugga | borttagen | 105 | 1.92 | -0.4 % |
 | skugga | flyttad linje (för oss) | 48 | 5.77 | -12.0 % |
 | skugga | flyttad linje (mot oss) | 13 | -7.90 | +16.1 % |
-| modelltest | ? | 66 | -0.93 | -0.7 % |
+| modelltest | ? | 67 | -0.88 | -0.7 % |
 | modelltest | borttagen | 15 | -0.79 | -37.1 % |
 | modelltest | flyttad linje (för oss) | 1 | -1.52 | – |
 | modelltest | flyttad linje (mot oss) | 1 | -10.89 | – |
@@ -54,7 +54,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | pa | **insufficient_data** | – | – | – (–) | 0 | – |
 | points | **insufficient_data** | – | – | – (–) | 1 | +107.0 % |
 | pr | **insufficient_data** | – | – | – (–) | 2 | +5.0 % |
-| pra | **insufficient_data** | 0.3072 / 0.2712 (4) | – | -1.82 (–) | 0 | – |
+| pra | **insufficient_data** | 0.3072 / 0.2712 (4) | – | -1.56 (–) | 0 | – |
 | ra | **insufficient_data** | 0.3073 / 0.2326 (16) | – | -1.41 (–) | 2 | -100.0 % |
 | steals | **insufficient_data** | 0.2628 / 0.2832 (5) | – | 1.53 (–) | 10 | -32.3 % |
 | threes | **insufficient_data** | 0.3064 / 0.2589 (20) | – | -1.40 (–) | 5 | +33.0 % |
