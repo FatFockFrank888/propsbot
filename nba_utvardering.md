@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-27T16:02:18+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-27T16:07:32+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -7,7 +7,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | live | 30 | 30 | 26 | 10 | 28 | +12.6 % | +16.1 % | 5.0 | 4.05 (+2.37…+5.26) | 4.35 | 0.76 | +86.2 % | 2.76 | – |
 | spel | 234 | 234 | 81 | 13 | 224 | +3.4 % | +3.3 % | 15.4 | 2.68 (+2.31…+3.11) | 2.53 | 0.88 | +75.0 % | 1.48 | – |
 | skugga | 791 | 791 | 103 | 13 | 732 | -2.4 % | -1.6 % | 37.7 | 1.48 (+1.20…+1.79) | 1.34 | 0.81 | +71.6 % | 1.93 | – |
-| modelltest | 124 | 124 | 25 | 4 | 120 | -2.3 % | -2.7 % | 12.1 | -1.09 (-1.62…-0.73) | -0.88 | 0.77 | +33.9 % | 0.80 | 0.2882 / 0.2530 (120) |
+| modelltest | 125 | 125 | 26 | 5 | 120 | -2.3 % | -2.7 % | 12.1 | -1.09 (-1.62…-0.73) | -0.88 | 0.77 | +33.9 % | 0.80 | 0.2882 / 0.2530 (120) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
