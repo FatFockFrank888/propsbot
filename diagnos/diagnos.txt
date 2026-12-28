@@ -1,4 +1,4 @@
-Skanning 2026-12-28 22:42
+Skanning 2026-12-28 22:51
 Kambi unibet (ubse): OK, 19 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
@@ -7,8 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 19 ligor
-  Burnley – Lincoln City: Pinnacle FEL HTTP 403 för https://guest.api.arcadia.pinnacle.com/0.1/matchups/1642528331/related
-Pinnacle: 17 matcher, matchlinjer för 14 av 19 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 17 matcher, matchlinjer för 15 av 19 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Double Chance 1st Half | units=Regular | kategori=Team Props | deltagare=Wrexham Or Blackburn Rovers,Draw Or Blackburn Rovers,Draw Or Wrexham  ->  används inte (lagmarknad)
   Moneyline and Total Goals | units=Regular | kategori=Team Props | deltagare=Wrexham & Over 2.5,Wrexham & Under 2.5,Draw & Over 2.5,Draw & Under 2.5,Blackburn Rovers & Over 2.5,Blackburn Rovers & Under 2.5  ->  används inte (lagmarknad)
@@ -72,16 +71,17 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Draw No Bet 1st Half | units=Regular | kategori=Team Props | deltagare=Casa Pia,Famalicao  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 0 anrop i dag
-Sides/totals: 14 matcher med Kambi + Pinnacle, 400 linjer, 0 nya spel, 1 nya skuggspel, Smarkets-priser i 9 av 9; bästa edge +4.5% (West Bromwich 1X2: 2), +3.9% (Norwich City 1X2: 2), +1.2% (Millwall under 2.5)
+Sides/totals: 15 matcher med Kambi + Pinnacle, 425 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 10 av 10; bästa edge +4.5% (West Bromwich 1X2: 2), +3.9% (Norwich City 1X2: 2), +2.1% (Burnley 1X2: X)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 110, dagsbudget 26 (andel 40%), förbrukat idag 0
-PropLine: 3 anrop denna körning (361/1000 idag), 0 priser i bruk
-Tid: hämtning 136 s
+PropLine: 0 anrop denna körning (361/1000 idag), 0 priser i bruk
+Tid: hämtning 120 s
 Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.14 (28 spelare; marginal vid 3,00 ≈ 17%)
   Wrexham – Blackburn Rovers: modell eng.2, 30 spelare
   Casa Pia – Famalicão: modell por.1, 30 spelare
   Hull City – Leeds United: modell eng.1, 27 spelare
   Tottenham – Brighton: modell – hittar inte matchen hos ESPN
   West Bromwich – Preston North End: modell eng.2, 25 spelare
+  Burnley – Lincoln City: modell eng.2, 32 spelare
   Swansea City – Queens Park Rangers: modell eng.2, 29 spelare
   Norwich City – Charlton Athletic: modell eng.2, 29 spelare
   Derby County – Sheffield United: modell eng.2, 29 spelare
@@ -91,7 +91,7 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.14 (28
   Everton – Manchester City: modell eng.1, 29 spelare
   Southampton – West Ham: modell eng.2, 31 spelare
   Benfica – Sporting Lisbon: modell por.1, 28 spelare
-Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.42, goal -0.19, shots -0.70, shots_on_target -0.15
+Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.45, goal -0.21, shots -0.70, shots_on_target -0.16
   Melbourne Victory – Wellington Phoenix: saknar matchlinjer från Pinnacle
   Wrexham – Blackburn Rovers: väntade mål Pinnacle 2.54 mot Kambi 2.56 (kvot 0.992); uppmätt marginal: goal k=1.41, assist k=1.30, shots_on_target stege k=1.14 (7 spelare; marginal vid 3,00 ≈ 17%)
 Exempel uppmätt marginal: goal k=1.41, assist k=1.30, shots_on_target stege k=1.14 (7 spelare; marginal vid 3,00 ≈ 17%)
@@ -100,7 +100,7 @@ Exempel uppmätt marginal: goal k=1.41, assist k=1.30, shots_on_target stege k=1
   Tottenham – Brighton: väntade mål Pinnacle 2.75 mot Kambi 2.79 (kvot 0.985); uppmätt marginal: goal k=1.44, assist k=1.44, shots_on_target stege k=1.18 (6 spelare; marginal vid 3,00 ≈ 22%)
   West Bromwich – Preston North End: väntade mål Pinnacle 2.81 mot Kambi 2.92 (kvot 0.964); uppmätt marginal: goal k=1.36
   Watford – Wolves: saknar matchlinjer från Pinnacle
-  Burnley – Lincoln City: saknar matchlinjer från Pinnacle
+  Burnley – Lincoln City: väntade mål Pinnacle 2.62 mot Kambi 2.71 (kvot 0.965); uppmätt marginal: goal k=1.59, assist k=1.37
   Swansea City – Queens Park Rangers: väntade mål Pinnacle 2.94 mot Kambi 2.86 (kvot 1.028); uppmätt marginal: goal k=1.50, assist k=1.25
   Norwich City – Charlton Athletic: väntade mål Pinnacle 3.14 mot Kambi 3.16 (kvot 0.993); uppmätt marginal: goal k=1.42, assist k=1.24
   Derby County – Sheffield United: väntade mål Pinnacle 2.58 mot Kambi 2.59 (kvot 0.998); uppmätt marginal: goal k=1.36, assist k=1.19
@@ -111,8 +111,8 @@ Exempel uppmätt marginal: goal k=1.41, assist k=1.30, shots_on_target stege k=1
   Everton – Manchester City: väntade mål Pinnacle 3.13 mot Kambi 3.09 (kvot 1.013); uppmätt marginal: goal k=1.43, assist k=1.43
   Southampton – West Ham: väntade mål Pinnacle 3.20 mot Kambi 3.14 (kvot 1.018); uppmätt marginal: goal k=1.55, assist k=1.36
   Benfica – Sporting Lisbon: väntade mål Pinnacle 3.31 mot Kambi 3.21 (kvot 1.031); uppmätt marginal: goal k=1.61, assist k=1.44
-Spelarmodell per 90 (fb2, skugga): 532 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.1, eng.2, por.1
-Tid: modell och utvärdering 69 s
+Spelarmodell per 90 (fb2, skugga): 576 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.1, eng.2, por.1
+Tid: modell och utvärdering 57 s
 Bolag med spelarodds: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 Spelarodds per marknad: assist 1932, goal 8512, shots 1261, shots_on_target 3479
 Kambi-marknader: assist='to give an assist (settled using opta data)':1932; goal='1st goalscorer':3094; goal='to score':3094; goal='to score at least 2 goals':2002; goal='to score at least 3 goals':287; goal='to score at least 4 goals':35; shots="player's shots (settled using opta data)":1261; shots_on_target="player's shots on target (settled using opta data)":3479
