@@ -1,26 +1,26 @@
-# NBA – utvärdering på framåtriktad data (2026-12-28T00:59:04+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-28T01:02:41+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 32 | 32 | 28 | 10 | 29 | +15.3 % | +18.9 % | 5.0 | 3.52 (+1.52…+4.98) | 3.64 | 0.78 | +81.2 % | 2.41 | – |
-| spel | 249 | 249 | 87 | 13 | 229 | +2.0 % | +2.3 % | 15.4 | 2.65 (+2.29…+3.02) | 2.50 | 0.88 | +75.1 % | 1.53 | – |
-| skugga | 836 | 836 | 104 | 13 | 742 | -2.4 % | -1.6 % | 37.7 | 1.47 (+1.22…+1.77) | 1.35 | 0.82 | +72.0 % | 1.94 | – |
-| modelltest | 129 | 129 | 29 | 5 | 121 | -3.2 % | -3.1 % | 12.1 | -0.91 (-1.44…-0.03) | -0.65 | 0.77 | +35.9 % | 0.80 | 0.2869 / 0.2526 (121) |
+| spel | 249 | 249 | 87 | 13 | 229 | +2.0 % | +2.3 % | 15.4 | 2.66 (+2.30…+3.02) | 2.51 | 0.88 | +75.5 % | 1.53 | – |
+| skugga | 836 | 836 | 104 | 13 | 742 | -2.4 % | -1.6 % | 37.7 | 1.46 (+1.21…+1.76) | 1.34 | 0.81 | +71.8 % | 1.93 | – |
+| modelltest | 129 | 129 | 29 | 5 | 121 | -3.2 % | -3.1 % | 12.1 | -0.87 (-1.43…+0.14) | -0.60 | 0.78 | +36.4 % | 0.79 | 0.2869 / 0.2526 (121) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 183 | 1.25 (+0.39…+1.30) | +63.9 % | -14.3 % |
-| blocks | **ok** | 70 | 5.26 (+4.60…+6.52) | +95.6 % | +16.7 % |
+| assists | **ok** | 183 | 1.26 (+0.40…+1.32) | +64.1 % | -14.3 % |
+| blocks | **ok** | 70 | 5.20 (+4.52…+6.43) | +95.7 % | +16.7 % |
 | pa | **osäker** | 53 | 1.64 (-0.18…+1.84) | +73.6 % | +9.0 % |
-| points | **ok** | 217 | 1.90 (+1.39…+2.49) | +79.2 % | -1.2 % |
+| points | **ok** | 217 | 1.91 (+1.39…+2.49) | +79.3 % | -1.2 % |
 | pr | **ok** | 83 | 1.67 (+0.38…+2.24) | +74.1 % | -4.8 % |
 | pra | **ok** | 27 | 1.57 (+0.65…+2.42) | +65.4 % | +3.4 % |
-| ra | **ok** | 92 | 1.22 (+1.00…+1.74) | +75.3 % | -9.2 % |
-| rebounds | **ok** | 177 | 1.10 (+0.48…+1.92) | +73.5 % | -3.3 % |
+| ra | **ok** | 92 | 1.17 (+0.93…+1.70) | +74.2 % | -9.2 % |
+| rebounds | **ok** | 177 | 1.08 (+0.47…+1.85) | +73.3 % | -3.3 % |
 | steals | **ok** | 83 | 4.22 (+3.06…+4.98) | +90.2 % | -2.3 % |
 | threes | **osäker** | 132 | 0.46 (-0.36…+1.47) | +50.4 % | +15.9 % |
 
@@ -32,15 +32,15 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 |---|---|---|---|---|
 | live | ? | 25 | 3.64 | +12.0 % |
 | live | borttagen | 7 | 3.11 | +27.7 % |
-| spel | ? | 211 | 2.48 | +5.8 % |
-| spel | borttagen | 26 | 4.06 | -35.4 % |
+| spel | ? | 214 | 2.49 | +5.8 % |
+| spel | borttagen | 27 | 4.05 | -35.4 % |
 | spel | flyttad linje (för oss) | 2 | 13.16 | +77.0 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
-| skugga | ? | 616 | 1.19 | -3.2 % |
-| skugga | borttagen | 127 | 1.89 | -0.3 % |
+| skugga | ? | 619 | 1.18 | -3.2 % |
+| skugga | borttagen | 130 | 1.87 | -0.3 % |
 | skugga | flyttad linje (för oss) | 55 | 5.87 | -1.4 % |
 | skugga | flyttad linje (mot oss) | 13 | -7.90 | +16.1 % |
-| modelltest | ? | 97 | -0.52 | +4.3 % |
+| modelltest | ? | 98 | -0.47 | +4.3 % |
 | modelltest | borttagen | 26 | -1.35 | -28.7 % |
 | modelltest | flyttad linje (för oss) | 2 | 0.07 | +89.0 % |
 | modelltest | flyttad linje (mot oss) | 3 | -10.33 | -100.0 % |
@@ -50,7 +50,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | Marknad | Status | Brier modell / marknad (n) | Skillnad 95 % | CLV pe (95 %) modelltest | LIVE avgjorda | LIVE ROI flat |
 |---|---|---|---|---|---|---|
 | assists | **insufficient_data** | 0.2727 / 0.2564 (24) | – | -0.61 (–) | 1 | +66.0 % |
-| blocks | **insufficient_data** | 0.2306 / 0.2449 (4) | -0.0803…+0.0146 | 3.77 (+1.44…+4.67) | 4 | +107.8 % |
+| blocks | **insufficient_data** | 0.2306 / 0.2449 (4) | -0.0803…+0.0146 | 3.85 (+1.44…+4.62) | 4 | +107.8 % |
 | pa | **insufficient_data** | – | – | – (–) | 0 | – |
 | points | **insufficient_data** | – | – | – (–) | 2 | +98.5 % |
 | pr | **insufficient_data** | – | – | – (–) | 3 | -30.0 % |
