@@ -1,11 +1,11 @@
-# NBA – utvärdering på framåtriktad data (2026-12-29T01:13:20+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-29T01:19:33+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 32 | 32 | 28 | 10 | 31 | +7.8 % | +12.0 % | 5.0 | 3.52 (+1.52…+4.98) | 3.64 | 0.78 | +81.2 % | 2.41 | – |
-| spel | 257 | 257 | 91 | 14 | 246 | +1.7 % | +1.8 % | 16.7 | 2.61 (+2.26…+2.98) | 2.46 | 0.88 | +75.4 % | 1.53 | – |
+| spel | 257 | 257 | 91 | 14 | 246 | +1.7 % | +1.8 % | 16.7 | 2.62 (+2.28…+2.99) | 2.47 | 0.89 | +75.5 % | 1.52 | – |
 | skugga | 875 | 875 | 108 | 14 | 823 | -1.6 % | -0.8 % | 37.7 | 1.44 (+1.17…+1.72) | 1.31 | 0.82 | +71.5 % | 1.90 | – |
 | modelltest | 129 | 129 | 29 | 5 | 125 | -1.9 % | -2.1 % | 12.1 | -0.87 (-1.47…+0.21) | -0.60 | 0.78 | +36.4 % | 0.79 | 0.2859 / 0.2516 (125) |
 
@@ -16,7 +16,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | assists | **ok** | 188 | 1.28 (+0.44…+1.33) | +64.5 % | -12.2 % |
 | blocks | **ok** | 72 | 5.18 (+4.51…+6.38) | +95.8 % | +15.8 % |
 | pa | **osäker** | 56 | 1.62 (-0.03…+1.79) | +74.5 % | +10.4 % |
-| points | **ok** | 230 | 1.88 (+1.35…+2.40) | +78.5 % | +0.2 % |
+| points | **ok** | 230 | 1.89 (+1.37…+2.38) | +78.6 % | +0.2 % |
 | pr | **ok** | 89 | 1.70 (+0.55…+2.27) | +74.7 % | -4.4 % |
 | pra | **ok** | 27 | 1.60 (+0.74…+2.39) | +66.7 % | -0.7 % |
 | ra | **ok** | 95 | 1.00 (+0.46…+1.58) | +71.6 % | -9.6 % |
@@ -32,7 +32,7 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 |---|---|---|---|---|
 | live | ? | 25 | 3.64 | +3.1 % |
 | live | borttagen | 7 | 3.11 | +27.7 % |
-| spel | ? | 221 | 2.44 | +4.8 % |
+| spel | ? | 222 | 2.45 | +4.8 % |
 | spel | borttagen | 27 | 4.05 | -30.4 % |
 | spel | flyttad linje (för oss) | 2 | 13.16 | +77.0 % |
 | spel | flyttad linje (mot oss) | 2 | -9.05 | +8.0 % |
