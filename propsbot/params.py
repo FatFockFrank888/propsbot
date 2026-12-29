@@ -58,12 +58,12 @@ def all_params(settings_path: Path) -> dict:
         ("Livenotiser (Mina spel)", s.get("live_ntfy_topic") or "vanliga kanalen",
          "Plingarna under match för dina spel (mål, straff, rött kort, returer, poäng, vunnet/förlorat) i en egen kanal (live_ntfy_topic), "
          "så att den kan ha ett eget ljud i ntfy-appen."),
-        ("Insats (A/B)", f"flat 1–3u, 1u = {_pct(t['tier_unit'])} av kassan",
-         f"1u standard. 2u high: edge ≥ {_pct(t['tier_2u_edge'])}. 3u maxbet: edge {_pct(t['tier_3u_edge'])}–{_pct(t['tier_3u_max_edge'])} "
-         "med Pinnacle som referens och sharp money med oss (högre edge är oftast fel i linjen). Ingen Kelly."),
-        ("Kelly-skugga (A/B/C)", "¼ Kelly, tak 2 % (2u), bara bokföring",
-         "Varje tier-spel får kelly_pct och kelly_u (¼ Kelly på bokförd sannolikhet, 1u = 1 %). Styr inte units eller "
-         "notiser: insatsen är flat 1–3u. Jämförs i tools/quant_report.py (docs/PLAN.md fas 6)."),
+        ("Insats (A/B)", (f"{t['tier_stake_min_kr']:.0f} kr på alla spel" if t["tier_stake_min_kr"] == t["tier_stake_max_kr"]
+                          else f"{t['tier_stake_min_kr']:.0f}–{t['tier_stake_max_kr']:.0f} kr, ¼ Kelly-skalad")
+         + f", 1u = {_pct(t['tier_unit'])} av kassan ({t['bankroll']:.0f} kr)",
+         "Lika insats tills fördelen är bevisad (29/12). Hoppa över spelet om oddset är under spela från."),
+        ("Topp-urval (märkning)", ", ".join(f"{k} högst {v[0]} per dag, {v[1]} ≥ {v[2]:g}" for k, v in t["tier_topp"].items()) or "av",
+         "Märker dagens bästa A/B-spel vid bokning (fältet topp i tiers.json). Styr inte notiser, utvärderas 29/1 2027."),
         ("Tak (A/B)", "inga", "Inga dags- eller matchbudgetar (18/11): du väljer själv vilka spel du tar. Alla A- och B-spel räknas som spelade."),
         ("Odds Alert (oddsvakt)", ("på" if ov["oddsvakt_on"] else "av") + f", läsning var {ov['oddsvakt_poll_s']} s, "
          f"{ov['oddsvakt_bekrafta']} läsningar i rad, högst en notis per spel och {ov['oddsvakt_cooldown_s'] // 60} min",

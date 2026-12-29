@@ -14,6 +14,9 @@ grupp) får högst ett spel. Nivåerna rättas var för sig, så att vi ser om t
   A Tier  B + klarar ALLA våra parametrar (NBA: LIVE-kraven i live.py; fotboll: alla regler = regelspel),
           odds tier_a_odds (1,60–3,50). Spelas. Notis för nya spel i A och B (tier_notify, 18/11).
 
+Insats (29/12): settings.json har 40 kr på alla spel (min = mid = max), 1 % av kassan 4 000 kr. Modellen nedan
+gäller när beloppen skiljer sig åt.
+
 Insats (28/11): kontinuerlig 15–45 kr (stake_kr), inte längre flata 1–3u-hinkar. ¼ Kelly (kelly_pct, tak
 2 % av kassan) skalas linjärt mellan tier_stake_min_kr (15) och ett tak. Taket är tier_stake_max_kr (45)
 bara vid samma villkor som gamla 3u-maxbetet (edge mellan tier_3u_edge/tier_3u_max_edge, Pinnacle som
@@ -74,6 +77,8 @@ DEFAULTS = {
     # bekräftad sharp money når aldrig toppen): då är taket tier_stake_mid_kr istället.
     "tier_stake_min_kr": 15.0, "tier_stake_mid_kr": 30.0, "tier_stake_max_kr": 45.0,
     "bankroll": 1000,   # för att räkna om kr-insatsen till u (bokföringens enhet)
+    # 29/12: dagens topp-urval, bara märkning (styr inte notiser). sport: [högst antal per dag, fält, golv]
+    "tier_topp": {},
 }
 
 # Spärrar som gör spelet ospelbart i alla nivåer (fel i underlaget eller spelaren spelar inte).
@@ -397,6 +402,18 @@ def _result_u(tb: dict, src_b: dict) -> float | None:
     return 0.0
 
 
+def markera_topp(tb: dict, bets: list[dict], c: dict, now: float) -> None:
+    """29/12: märk spelet som topp-spel (tb["topp"]) när det bokas, om fältet når golvet och dagens platser inte är
+    slut. Bestäms bara av det som är känt vid bokningen, så att urvalet kan utvärderas utan efterklokhet."""
+    n, falt, golv = (c.get("tier_topp") or {}).get(tb["sport"], (0, "edge", 0.0))
+    v = tb.get(falt)
+    if tb["tier"] not in ("A", "B") or tb.get("topp") or v is None or v < golv or (tb.get("avspark") or 0) <= now:
+        return
+    dag = _day(tb["avspark"])
+    if sum(1 for b in bets if b is not tb and b.get("topp") and b["sport"] == tb["sport"] and _day(b["avspark"]) == dag) < n:
+        tb["topp"] = True
+
+
 def update(root: Path, settings: dict, now: float | None = None, sports: tuple = ("nba", "fotboll"),
            log=print) -> dict:
     """Klassa nya spel, uppgradera, synka resultat. Returnerar {"book", "new_a": [...]}."""
@@ -444,6 +461,8 @@ def update(root: Path, settings: dict, now: float | None = None, sports: tuple =
             tb["id"] = old["id"]
             if old.get("notis"):
                 tb["notis"] = True
+            if old.get("topp"):
+                tb["topp"] = True
         else:
             tb["id"] = len(book.bets) + 1
         if b.get("notis"):        # källan har redan skickat notis (gamla LIVE-notisen) – ingen dubblett
@@ -457,6 +476,7 @@ def update(root: Path, settings: dict, now: float | None = None, sports: tuple =
             book.bets.append(tb)
             n_new += 1
         by_ident[ident] = tb
+        markera_topp(tb, book.bets, c, now)
     # A-spel utan notis före start (nya, uppgraderade eller misslyckade förra körningen – skickas igen)
     nt = set(c["tier_notify"])
     new_a = [tb for tb in book.bets if tb["tier"] in nt and tb.get("spelad") and not tb.get("notis")

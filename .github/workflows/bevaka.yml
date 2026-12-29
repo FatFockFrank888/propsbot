@@ -61,6 +61,12 @@ jobs:
           [ "$ok" = 1 ] || { echo "::error::Datagrenen gick inte att hämta - körningen avbryts, inget sparas"; exit 1; }
           git worktree add state data
           [ -s state/tiers.json ] || { echo "::error::tiers.json saknas i datagrenen - körningen avbryts"; exit 1; }
+          # Engångsåterställning av bokföringen före 15/12 (tools/aterstall_1512.py). Hoppas över när den är gjord.
+          if [ ! -f state/aterstalld_1512.txt ]; then
+            { git fetch -q --depth 1 origin d9a62565738f4af747eb1fedc7ef5e532782cc7f && git worktree add -q --detach gammal FETCH_HEAD \
+              && python tools/aterstall_1512.py gammal state; } || echo "::warning::Återställningen misslyckades, försöker igen nästa körning"
+            git worktree remove --force gammal 2>/dev/null || true
+          fi
           # Fotbollens stora SQLite-logg sparas inte.
           printf '.cache_odds/\n/*.sqlite\n' > state/.gitignore
 
