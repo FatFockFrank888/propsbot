@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-29T22:30:55+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-29T22:38:26+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
