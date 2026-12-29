@@ -50,11 +50,17 @@ jobs:
         run: |
           git config user.name "propsbot"
           git config user.email "propsbot@users.noreply.github.com"
-          if git fetch --depth 1 origin data:data 2>/dev/null; then
-            git worktree add state data
-          else
-            git worktree add --orphan -b data state
-          fi
+          # Går läget inte att hämta avbryts körningen. Börja ALDRIG om från tomt: 15/12 hängde hämtningen,
+          # körningen startade tom och skrev över all bokföring.
+          ok=0
+          for i in 1 2 3 4 5; do
+            if timeout 120 git fetch --depth 1 origin data:data; then ok=1; break; fi
+            echo "försök $i att hämta datagrenen misslyckades"
+            sleep "${VANTA:-15}"
+          done
+          [ "$ok" = 1 ] || { echo "::error::Datagrenen gick inte att hämta - körningen avbryts, inget sparas"; exit 1; }
+          git worktree add state data
+          [ -s state/tiers.json ] || { echo "::error::tiers.json saknas i datagrenen - körningen avbryts"; exit 1; }
           # Fotbollens stora SQLite-logg sparas inte.
           printf '.cache_odds/\n/*.sqlite\n' > state/.gitignore
 
@@ -80,6 +86,13 @@ jobs:
         if: always()
         run: |
           cd state
+          # Spärr: har bokföringen krympt till under hälften är något fel. Spara inte.
+          old=$(git cat-file -s HEAD:tiers.json 2>/dev/null || echo 0)
+          new=$(stat -c %s tiers.json 2>/dev/null || echo 0)
+          if [ $((new * 2)) -lt "$old" ]; then
+            echo "::error::tiers.json krympte från $old till $new byte - läget sparas inte"
+            exit 1
+          fi
           git add -A
           git commit -q -m "läge $(date -u +%FT%TZ)" || echo "inget nytt"
           # Har grenen ändrats under körningen läggs vårt läge ovanpå (vid krock vinner vårt nyare läge).
