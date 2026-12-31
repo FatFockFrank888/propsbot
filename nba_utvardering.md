@@ -1,4 +1,4 @@
-# NBA – utvärdering på framåtriktad data (2026-12-31T20:42:51+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-31T21:01:27+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
@@ -6,15 +6,15 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 128 | 128 | 108 | 48 | 125 | -0.4 % | +1.1 % | 6.8 | 2.91 (+2.28…+3.54) | 2.87 | 0.86 | +83.5 % | 2.20 | – |
 | spel | 1097 | 1097 | 383 | 58 | 1051 | +5.8 % | +4.5 % | 16.7 | 2.50 (+2.26…+2.75) | 2.41 | 0.85 | +77.9 % | 2.13 | – |
-| skugga | 3440 | 3440 | 423 | 58 | 3270 | +1.4 % | +1.4 % | 49.8 | 1.17 (+1.01…+1.35) | 0.97 | 0.80 | +69.5 % | 1.81 | – |
+| skugga | 3440 | 3440 | 423 | 58 | 3270 | +1.4 % | +1.4 % | 49.8 | 1.17 (+1.01…+1.35) | 0.97 | 0.80 | +69.4 % | 1.81 | – |
 | modelltest | 1316 | 1316 | 185 | 27 | 1251 | +3.4 % | +3.3 % | 38.5 | -0.16 (-0.47…+0.23) | -0.21 | 0.81 | +44.7 % | 1.48 | 0.2751 / 0.2455 (753) |
 
 ## Marknadsstatus för LIVE (marknadsbaserade spel mot skarp stängning)
 
 | Marknad | Status | Spel | CLV pe skarp (95 %) | Slog | ROI flat |
 |---|---|---|---|---|---|
-| assists | **ok** | 758 | 1.36 (+0.80…+1.46) | +69.8 % | -0.5 % |
-| blocks | **ok** | 141 | 4.47 (+3.52…+5.59) | +92.8 % | +11.0 % |
+| assists | **ok** | 758 | 1.35 (+0.80…+1.45) | +69.7 % | -0.5 % |
+| blocks | **ok** | 141 | 4.50 (+3.59…+5.62) | +92.9 % | +11.0 % |
 | pa | **osäker** | 153 | 1.17 (-0.05…+1.26) | +67.3 % | +9.1 % |
 | points | **ok** | 1316 | 1.45 (+0.91…+1.46) | +71.3 % | +0.9 % |
 | pr | **ok** | 272 | 1.65 (+0.90…+1.92) | +74.3 % | +3.3 % |
@@ -22,7 +22,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | ra | **ok** | 302 | 0.98 (+0.29…+1.20) | +69.2 % | +2.2 % |
 | rebounds | **ok** | 848 | 1.13 (+0.88…+1.45) | +71.7 % | -4.1 % |
 | steals | **ok** | 231 | 4.53 (+3.63…+5.79) | +93.0 % | +16.8 % |
-| threes | **ok** | 535 | 0.90 (+0.43…+1.25) | +63.0 % | +12.3 % |
+| threes | **ok** | 535 | 0.90 (+0.43…+1.25) | +62.9 % | +12.3 % |
 
 ## Skarp stängning per status
 
@@ -35,12 +35,12 @@ Verifierad = referensens notering högst 60 min före start. Flyttad linje = vå
 | live | flyttad linje (för oss) | 2 | 7.04 | -14.0 % |
 | live | flyttad linje (mot oss) | 2 | 3.55 | -100.0 % |
 | live | verifierad | 16 | 2.48 | +12.9 % |
-| spel | ? | 641 | 2.62 | +8.4 % |
+| spel | ? | 642 | 2.63 | +8.4 % |
 | spel | borttagen | 124 | 3.27 | -10.9 % |
 | spel | flyttad linje (för oss) | 51 | 4.87 | +2.3 % |
 | spel | flyttad linje (mot oss) | 17 | -4.30 | -26.1 % |
 | spel | verifierad | 234 | 1.74 | +8.4 % |
-| skugga | ? | 1850 | 0.89 | +0.7 % |
+| skugga | ? | 1854 | 0.90 | +0.7 % |
 | skugga | borttagen | 498 | 1.71 | -0.4 % |
 | skugga | flyttad linje (för oss) | 332 | 5.09 | +13.1 % |
 | skugga | flyttad linje (mot oss) | 81 | -4.91 | -8.0 % |
