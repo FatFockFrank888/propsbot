@@ -1,11 +1,11 @@
-# NBA – utvärdering på framåtriktad data (2026-12-31T02:29:35+00:00)
+# NBA – utvärdering på framåtriktad data (2026-12-31T02:40:08+00:00)
 
 Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare × match × marknad.
 
 | Bokföring | Rader | Prestationer | Matcher | Dagar | Avgjorda | ROI flat | ROI modell | Max DD (u) | CLV pe skarp (95 %) | CLV pe skarp verifierad | Verifierad täckning | Slog skarp stängning | CLV pe mot Unibets stängning | Brier modell / marknad (n) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | live | 127 | 127 | 107 | 47 | 122 | +0.5 % | +2.4 % | 6.8 | 2.88 (+2.23…+3.53) | 2.87 | 0.87 | +83.3 % | 2.21 | – |
-| spel | 1085 | 1085 | 376 | 57 | 1040 | +5.8 % | +4.6 % | 16.7 | 2.49 (+2.24…+2.75) | 2.40 | 0.85 | +77.8 % | 2.12 | – |
+| spel | 1086 | 1086 | 376 | 57 | 1040 | +5.8 % | +4.6 % | 16.7 | 2.49 (+2.24…+2.75) | 2.40 | 0.85 | +77.8 % | 2.12 | – |
 | skugga | 3394 | 3394 | 414 | 57 | 3210 | +1.2 % | +1.1 % | 49.8 | 1.18 (+1.01…+1.35) | 0.98 | 0.81 | +69.4 % | 1.81 | – |
 | modelltest | 1315 | 1315 | 185 | 27 | 1218 | +4.0 % | +3.9 % | 38.5 | -0.15 (-0.46…+0.24) | -0.21 | 0.81 | +44.8 % | 1.52 | 0.2747 / 0.2451 (720) |
 
@@ -22,7 +22,7 @@ Bara bokförda prognoser (gjorda före matchen). Unika prestationer = spelare ×
 | ra | **ok** | 299 | 1.00 (+0.32…+1.26) | +69.4 % | +2.9 % |
 | rebounds | **ok** | 838 | 1.13 (+0.86…+1.46) | +71.6 % | -4.3 % |
 | steals | **ok** | 229 | 4.61 (+3.79…+5.86) | +93.3 % | +17.4 % |
-| threes | **ok** | 524 | 0.90 (+0.43…+1.26) | +63.0 % | +12.4 % |
+| threes | **ok** | 525 | 0.90 (+0.43…+1.26) | +63.0 % | +12.4 % |
 
 ## Skarp stängning per status
 
