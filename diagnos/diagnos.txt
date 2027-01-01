@@ -1,5 +1,5 @@
-Skanning 2027-01-01 00:23
-Kambi unibet (ubse): OK, 22 matcher i valda ligor
+Skanning 2027-01-01 00:38
+Kambi unibet (ubse): OK, 23 matcher i valda ligor
 Kambi paf (paf): OK
 Kambi atg (atg): OK
 Kambi leovegas (leose): OK
@@ -7,7 +7,7 @@ Kambi svenskaspel (svenskaspel): OK
 Kambi expekt (expektse): OK
 Kambi betmgm (betmgmse): OK
 Pinnacle: OK, 20 ligor
-Pinnacle: 14 matcher, matchlinjer för 12 av 22 Kambi-matcher, 0 spelarodds som används
+Pinnacle: 16 matcher, matchlinjer för 13 av 23 Kambi-matcher, 0 spelarodds som används
 Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Bristol City Goals 1st Half | units=Regular | kategori=Team Props | deltagare=0,1,2,3,4+  ->  används inte (lagmarknad)
   Both Teams To Score? | units=Regular | kategori=Team Props | deltagare=Yes,No  ->  används inte (lagmarknad)
@@ -71,13 +71,13 @@ Pinnacles specialmarknader (beskrivning -> tolkning), exempel:
   Correct Score 1st Half | units=Regular | kategori=Team Props | deltagare=Birmingham City 0, Portsmouth 0,Birmingham City 0, Portsmouth 1,Birmingham City 0, Portsmouth 2,Birmingham City 0, Portsmouth 3,Birmingham City 1, Portsmouth 0,Birmingham City 1, Portsmouth 1,Birmingham City 1, Portsmouth 2,Birmingham City 1, Portsmouth 3,Birmingham City 2, Portsmouth 0,Birmingham City 2, Portsmouth 1,Birmingham City 2, Portsmouth 2,Birmingham City 2, Portsmouth 3,Birmingham City 3, Portsmouth 0,Birmingham City 3, Portsmouth 1,Birmingham City 3, Portsmouth 2,Birmingham City 3, Portsmouth 3  ->  används inte (lagmarknad)
 Sides rättning: SportScore 0 anrop i dag
 Sides rättning: API-Football 0 anrop i dag
-Sides/totals: 12 matcher med Kambi + Pinnacle, 324 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 6 av 6; bästa edge +15.0% (Middlesbrough 1X2: 2), +2.3% (Middlesbrough handikapp +2), +1.9% (Watford 1X2: 1)
+Sides/totals: 13 matcher med Kambi + Pinnacle, 357 linjer, 0 nya spel, 0 nya skuggspel, Smarkets-priser i 6 av 6; bästa edge +15.0% (Middlesbrough 1X2: 2), +2.3% (Middlesbrough handikapp +2), +1.9% (Watford 1X2: 1)
 Fotboll extra bolag: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 491, dagsbudget 15 (andel 40%), förbrukat idag 0
-PropLine: 2 anrop denna körning (4/1000 idag), 0 priser i bruk
+PropLine: 15 anrop denna körning (19/1000 idag), 0 priser i bruk
 OddsPapi: 0 matcher hämtade, 0 med bet365-marknader, 0 med lagnamn, 0 startar inom 6 h; våra 2 matcher inom fönstret, 0 matchade mot våra, 0 med aktiva spelarpriser; 2 ligagrupper hoppades över
 OddsPapi: 0 anrop denna körning (2/230 i 2027-01), 0 bet365-priser sparade
-Tid: hämtning 108 s
-Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.14 (34 spelare; marginal vid 3,00 ≈ 17%)
+Tid: hämtning 121 s
+Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.14 (38 spelare; marginal vid 3,00 ≈ 17%)
   Bristol City – West Ham: modell eng.2, 31 spelare
   Birmingham – Portsmouth: modell eng.2, 28 spelare
   Swansea City – Charlton Athletic: modell eng.2, 29 spelare
@@ -90,6 +90,7 @@ Marginal över alla matcher: uppmätt marginal: shots_on_target stege k=1.14 (34
   Burnley – Sheffield United: modell eng.2, 29 spelare
   Leeds United – Everton: modell eng.1, 26 spelare
   Cagliari – Genoa: modell ita.1, 28 spelare
+  Brighton – Manchester United: modell – hittar inte matchen hos ESPN
 Modellens nivåavvikelse mot marknaden (log-odds, dras bort): assist -0.70, goal -0.32, shots -0.61, shots_on_target -0.25
   Auckland FC – Adelaide United: saknar matchlinjer från Pinnacle
   Western Sydney Wanderers – Macarthur FC: saknar matchlinjer från Pinnacle
@@ -110,11 +111,12 @@ Exempel uppmätt marginal: goal k=1.61, assist k=1.37
   Wellington Phoenix – Newcastle Jets FC: saknar matchlinjer från Pinnacle
   Sydney FC – Brisbane Roar: saknar matchlinjer från Pinnacle
   Cagliari – Genoa: väntade mål Pinnacle 2.16 mot Kambi 2.22 (kvot 0.974); uppmätt marginal: goal k=1.44, assist k=1.46, shots_on_target stege k=1.17 (16 spelare; marginal vid 3,00 ≈ 21%)
+  Brighton – Manchester United: väntade mål Pinnacle 3.28 mot Kambi 3.17 (kvot 1.036); uppmätt marginal: goal k=1.49, assist k=1.46
 Spelarmodell per 90 (fb2, skugga): 498 spelare med takt per 90, 0 gamla ESPN-utdrag kompletterade med minuter/position (högst 150 per körning), ligor med positionssnitt: eng.1, eng.2, ita.1
-Tid: modell och utvärdering 34 s
+Tid: modell och utvärdering 43 s
 Bolag med spelarodds: atg, paf, svenskaspel, unibet
-Spelarodds per marknad: assist 1068, goal 4520, shots 255, shots_on_target 1952
-Kambi-marknader: assist='to give an assist (settled using opta data)':1068; goal='1st goalscorer':1656; goal='to score':1656; goal='to score at least 2 goals':1060; goal='to score at least 3 goals':140; goal='to score at least 4 goals':8; shots="player's shots (settled using opta data)":255; shots_on_target='next shot on target, no sot no bet (settled using opta data) (1)':16; shots_on_target="player's shots on target (settled using opta data)":1936
+Spelarodds per marknad: assist 1184, goal 4868, shots 536, shots_on_target 2152
+Kambi-marknader: assist='to give an assist (settled using opta data)':1184; goal='1st goalscorer':1772; goal='to score':1772; goal='to score at least 2 goals':1160; goal='to score at least 3 goals':156; goal='to score at least 4 goals':8; shots="player's shots (settled using opta data)":536; shots_on_target='next shot on target, no sot no bet (settled using opta data) (1)':24; shots_on_target="player's shots on target (settled using opta data)":2128
 Pinnacle har inga spelarprops här – använder linjejustering mot Pinnacles matchlinjer.
 CLV-signal: 0 ben släppta (Pinnacle rör sig åt vårt håll)
 Startelvor: 0 spelbara ben klara, 0 väntar på startelvan, 0 stoppade (inte i startelvan)
