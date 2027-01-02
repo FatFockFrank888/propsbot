@@ -1,13 +1,13 @@
-NBA-skanning 2027-01-02 03:11
+NBA-skanning 2027-01-02 03:52
 Kambi NBA: 7 matcher, bolag: atg, betmgm, expekt, leovegas, paf, svenskaspel, unibet
 NBA tid: Kambi-props 1409 s
 Pinnacle NBA: 7 matcher, 0 spelarodds (9 s)
-Kalshi: 226 likvida linjer av 602 öppna marknader
+Kalshi: 84 likvida linjer av 413 öppna marknader
 Kalshi: 0 linjer kopplade till matcher
 DK/FD: 0 nya hämtningar, 0 odds i bruk (inga), krediter kvar 483, dagsbudget 15 (andel 60%), förbrukat idag 5
 SportsGameOdds NBA: väntar (sparar kvoten, ett anrop var 90:e minut)
-DraftKings via ESPN: 0 matcher, 0 spelarodds (referens)
-Stängningsarkiv (Pinnacle/DK): 0 tvåsidiga linjer noterade, 0 rader arkiverade
+DraftKings via ESPN: 1 matcher, 206 spelarodds (referens)
+Stängningsarkiv (Pinnacle/DK): 103 tvåsidiga linjer noterade, 0 rader arkiverade
 NBA namnexempel Charlotte Hornets: Kambi ['brandon miller', 'christian anderson jr', 'craig porter jr', 'dennis schroder', 'donovan mitchell', 'evan mobley'] | Pinnacle []
 NBA linjer: 0 med samma linje hos Pinnacle, 0 flyttade från närliggande linje, 0 kombolinjer (PRA/PR/RA/PA) räknade ur Pinnacles poäng/returer/assist
 NBA-odds (unibet/pinnacle) per marknad: unibet:assists 64, unibet:pa 64, unibet:points 70, unibet:pr 70, unibet:pra 64, unibet:ra 64, unibet:rebounds 70, unibet:threes 60
@@ -17,24 +17,51 @@ NBA-modell: 7 matcher hos ESPN, 173 spelare, 0 nya boxscores, 100 skadade (out/d
 NBA-modell nivåavvikelse (dras bort): 
 NBA faktormodell nivåavvikelse: –
 NBA minutmodell (skugga): medel cv² 0.096, spread från Pinnacle för 7 av 7 matcher; stackning: _alla b_m -0.04 b_k 1.20 (n 753), assists b_m +0.05 b_k 1.20 (n 118), blocks b_m +0.01 b_k 1.17 (n 13), pa b_m -0.03 b_k 0.98 (n 25), points b_m +0.01 b_k 1.20 (n 166), pr b_m -0.09 b_k 0.94 (n 61), pra b_m -0.05 b_k 0.82 (n 96), ra b_m -0.01 b_k 1.20 (n 55), rebounds b_m -0.06 b_k 0.99 (n 135), steals b_m -0.07 b_k 1.07 (n 14), threes b_m -0.10 b_k 1.05 (n 70)
-NBA-modelltest: 0 spelbara enligt den kalibrerade modellen av 0 ben med modell (19298 rader i kalibreringsloggen)
-NBA analyssida: 0 ben med analys
+NBA-modelltest: 0 spelbara enligt den kalibrerade modellen av 172 ben med modell (19384 rader i kalibreringsloggen)
+NBA analyssida: 172 ben med analys
 NBA CLV-signal: 0 ben släppta
 NBA lagnyheter: 132 spelare på skadelistan, 0 ben stoppade, 0 markerade (questionable)
-NBA spelregler: stoppade {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
-NBA: 0 spelbara ben av 0
+NBA spelregler: stoppade {'edge': 2, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0} (modelltest {'edge': 0, 'spelare': 0, 'oddsfall': 0, 'sharp': 0, 'fotboll': 0})
+NBA: 0 spelbara ben av 172
 NBA LIVE: 0 spel uppfyller live-kraven, 0 nya bokförda live
-NBA skarp stängning: 0 spel uppdaterade
+NBA skarp stängning: 1 spel uppdaterade
 NBA: hittar inte Walker Kessler i boxscore (New Orleans Pelicans – Los Angeles Lakers) – väntar
+NBA rättad: Daniss Jenkins threes över 1.5 -> förlorad (5)
+NBA rättad: RJ Barrett assists över 4.5 -> förlorad (5)
+NBA rättad: Keaton Wagler assists över 2.5 -> förlorad (2)
+NBA rättad: Ausar Thompson steals över 1.5 -> vunnen (1)
 NBA: hittar inte Baba Miller i boxscore (Cleveland Cavaliers – LA Clippers) – väntar
 NBA: hittar inte Walker Kessler i boxscore (New Orleans Pelicans – Los Angeles Lakers) – väntar
+NBA rättad: Jalen Suggs rebounds över 4.5 -> vunnen (4)
+NBA rättad: Nikola Vucevic pr över 16.5 -> vunnen (21)
+NBA rättad: Wendell Carter Jr. assists över 1.5 -> vunnen (3)
+NBA rättad: Brandon Ingram ra över 7.5 -> förlorad (2)
 NBA: hittar inte Julian Champagnie i boxscore (Washington Wizards – San Antonio Spurs) – väntar
+NBA rättad: Ausar Thompson rebounds över 7.5 -> förlorad (10)
+NBA rättad: Collin Murray-Boyles points över 16.5 -> förlorad (28)
 NBA: hittar inte Stephon Castle i boxscore (Washington Wizards – San Antonio Spurs) – väntar
-NBA struken (ej hittad): Kevin Durant (Golden State Warriors – Houston Rockets)
-NBA kalibrering: 8 nya rättade ben; _alla M0 (n 17823, test 5347, vinst +0.0000), assists M0 (n 1562, test 469, vinst +0.0000), pa M0 (n 2310, test 693, vinst +0.0000), points M0 (n 2467, test 741, vinst +0.0000), pr M0 (n 2929, test 879, vinst +0.0000), pra M0 (n 2442, test 733, vinst +0.0000), ra M0 (n 1789, test 537, vinst +0.0000), rebounds M0 (n 1990, test 597, vinst +0.0000), steals M0 (n 592, test 178, vinst +0.0000), threes M0 (n 1454, test 437, vinst +0.0000)
+NBA rättad: RJ Barrett assists över 4.5 -> förlorad (5)
+NBA rättad: Daniss Jenkins threes över 1.5 -> förlorad (5)
+NBA: hittar inte Jakob Poeltl i boxscore (Toronto Raptors – LA Clippers) – väntar
+NBA rättad: Aaron Gordon points över 13.5 -> förlorad (9)
+NBA rättad: Keaton Wagler assists över 2.5 -> förlorad (2)
+NBA rättad: Paul Reed points över 9.5 -> vunnen (2)
+NBA rättad: Anthony Black threes över 1.5 -> vunnen (1)
+NBA rättad: Immanuel Quickley points över 16.5 -> vunnen (19)
+NBA rättad: Desmond Bane rebounds över 3.5 -> vunnen (7)
+NBA rättad: Allen Graves threes över 1.5 -> förlorad (1)
+NBA rättad: Duncan Robinson assists över 2.5 -> vunnen (3)
+NBA rättad: Ja'Kobe Walter rebounds över 3.5 -> förlorad (4)
+NBA rättad: Jalen Duren assists över 1.5 -> förlorad (3)
+NBA rättad: Isaiah Joe steals över 1.5 -> vunnen (1)
+NBA rättad: Tristan da Silva threes över 2.5 -> vunnen (1)
+NBA rättad: Brook Lopez threes över 1.5 -> vunnen (0)
+NBA rättad: Max Strus pa över 11.5 -> vunnen (13)
+NBA rättad: Kevin Huerter rebounds över 2.5 -> vunnen (1)
+NBA rättad: Daniss Jenkins threes över 1.5 -> förlorad (5)
+NBA kalibrering: 265 nya rättade ben; _alla M0 (n 18088, test 5427, vinst +0.0000), assists M0 (n 1592, test 478, vinst +0.0000), pa M0 (n 2342, test 703, vinst +0.0000), points M0 (n 2500, test 750, vinst +0.0000), pr M0 (n 2972, test 892, vinst +0.0000), pra M0 (n 2479, test 744, vinst +0.0000), ra M0 (n 1817, test 546, vinst +0.0000), rebounds M0 (n 2019, test 606, vinst +0.0000), steals M0 (n 599, test 180, vinst +0.0000), threes M0 (n 1479, test 444, vinst +0.0000)
 NBA LIVE-status per marknad (skarp CLV, marknadsspel): assists ok, blocks ok, pa osäker, points ok, pr ok, pra ok, ra ok, rebounds ok, steals ok, threes ok
 NBA modellstatus per marknad (modelltest, styr inte): assists shadow, blocks insufficient_data, pa insufficient_data, points degraded, pr degraded, pra degraded, ra shadow, rebounds degraded, steals insufficient_data, threes degraded
-  NBA sides rättad: Toronto Raptors – LA Clippers Toronto Raptors vinner (inkl. förlängning) -> vunnen (130–95)
-  NBA sides rättad: Detroit Pistons – Orlando Magic Orlando Magic vinner (inkl. förlängning) -> förlorad (119–104)
-NBA sides/totals: 7 matcher med Kambi + Pinnacle, 54 linjer, 0 nya spel, 1 nya skuggspel, 0 över stoppade (utklassning); bästa edge +4.0% (totala poäng under 232.5), +0.3% (totala poäng över 225.5), +0.2% (Chicago Bulls vinner (inkl. förlängning))
+  NBA sides rättad: Milwaukee Bucks – Philadelphia 76ers totala poäng över 228.5 -> förlorad (101–113)
+NBA sides/totals: 7 matcher med Kambi + Pinnacle, 56 linjer, 0 nya spel, 0 nya skuggspel, 0 över stoppade (utklassning); bästa edge +0.8% (totala poäng under 219.5), +0.7% (totala poäng under 218.5), +0.4% (totala poäng under 217.5)
 NBA sides: Kambis marknader moneyline - including overtime -> ml; point spread - including overtime -> spread; total points - including overtime -> game_total
